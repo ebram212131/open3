@@ -11,6 +11,7 @@ mod settings;
 mod shell;
 mod systray;
 mod winfile;
+mod wm;
 
 use gtk4::prelude::*;
 use gtk4::*;
@@ -34,6 +35,15 @@ fn main() {
     // Initialise the keyboard layout module early so the first Win+Space
     // press works without a round-trip to the settings panel.
     kbdlayout::init();
+
+    // Spawn the built-in EWMH window manager in a background thread.
+    // Open31 is its own WM: GTK4 needs MapRequest / ConfigureRequest to
+    // be granted and the EWMH atoms (_NET_SUPPORTED, _NET_ACTIVE_WINDOW,
+    // _NET_CLIENT_LIST) to be set, otherwise top-level windows never
+    // appear and xdotool / AT-SPI can't find the focus. This makes the
+    // AppImage usable as a real session from GDM/LightDM/SDDM/startx
+    // without needing mutter / openbox on the host.
+    wm::spawn();
 
     let app = gtk4::Application::builder()
         .application_id("org.open31.Desktop")
@@ -59,6 +69,10 @@ fn main() {
             .default_height(600)
             .build();
         win.add_css_class("main31");
+        // Force a minimum size so the WM cannot shrink us to 1x1 when it
+        // grants our MapRequest without a ConfigureNotify back.
+        win.set_default_size(800, 600);
+        win.set_size_request(640, 480);
 
         // ---- Program Manager shell ----
         let (root_box, _pm) = progman::ProgramManager::build();

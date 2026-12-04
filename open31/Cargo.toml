@@ -1,8 +1,8 @@
 [package]
 name = "open31"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
-description = "Open31 - a Windows 3.1-style desktop shell for Linux, built from real reverse engineering of the Windows 3.11 retail binaries"
+description = "Open31 - a Windows 3.1-style desktop shell for Linux (with a built-in EWMH window manager), built from real reverse engineering of the Windows 3.11 retail binaries"
 license = "MIT"
 
 [dependencies]
@@ -10,6 +10,10 @@ gtk4 = "0.10"
 vte4 = "0.9"
 # Audio: rodio wraps cpal+symphonia and gives a robust high-level sink.
 rodio = "0.20"
+# Window manager: open31 spawns a tiny EWMH WM in a background thread so
+# it can be a real session desktop (GDM/LightDM/SDDM/startx) without
+# needing an external WM like mutter or openbox.
+x11rb = "0.13"
 
 [profile.release]
 opt-level = 2

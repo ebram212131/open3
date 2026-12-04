@@ -18,9 +18,10 @@ project owner for personal study.
 ```
 open3/
 ├── open31/                     ← Rust + GTK4 desktop shell (the binary)
-│   ├── Cargo.toml              ← open31 v0.2.0 (gtk4, vte4, rodio)
+│   ├── Cargo.toml              ← open31 v0.2.1 (gtk4, vte4, rodio, x11rb)
 │   ├── src/
-│   │   ├── main.rs             ← Application entry, actions, systray attach, kbd hook
+│   │   ├── main.rs             ← Application entry, actions, systray attach, kbd hook, spawns WM
+│   │   ├── wm.rs               ← Built-in EWMH window manager (pure Rust x11rb) — MapRequest/ConfigureRequest/_NET_*
 │   │   ├── progman.rs          ← Program Manager shell + groups + File menu (Run/Log Off/Exit)
 │   │   ├── shell.rs            ← Win31Window (titlebar/sysmenu/min/max), MDI on GtkFixed
 │   │   ├── winfile.rs          ← File Manager: tree+list, Open With, associations, right-click
@@ -47,7 +48,9 @@ open3/
 │   ├── assets/
 │   │   ├── icons/              ← 32×32 PNG icons rendered from PROGMAN.EXE / MORICONS.DLL
 │   │   └── sounds/             ← CHIMES/CHORD/DING/RINGIN/RINGOUT.WAV (KWAJ-expanded)
-│   ├── open31.desktop          ← XDG desktop entry
+│   ├── open31.desktop          ← XDG desktop entry (for Application menu)
+│   ├── open31-session          ← session wrapper: locates AppImage, sets env, execs it (used by xsessions + startx)
+│   ├── open31-session.desktop  ← XSession entry: shows up in GDM/LightDM/SDDM/LXDM login pickers
 │   └── bin/open31              ← Prebuilt x86_64 ELF (fallback when cargo is unavailable)
 │
 ├── re_out/                     ← REA + rizin analysis outputs (v0.1 decompiled artifacts)

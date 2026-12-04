@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=XSession
+Name=Open31
+GenericName=Windows 3.1-style desktop
+Comment=A Windows 3.1 desktop for Linux (Rust + GTK4), built from real reverse engineering. Bundles its own EWMH window manager so it works as a real session.
+Exec=/opt/open31/bin/open31-session
+TryExec=/opt/open31/bin/open31-session
+Icon=open31
+Keywords=windows 3.1;program manager;file manager;orca;accessibility;
