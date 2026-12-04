@@ -1,0 +1,81 @@
+            ;-- entry0:
+            0000:2f69     xor   bp, bp
+            0000:2f6b     push  bp
+            0000:2f6c     call  far 0x0000:0xffff
+            0000:2f71     or    ax, ax
+        ,=< 0000:2f73     jz    0x2fc3
+        |   0000:2f75     add   cx, 0x100
+       ,==< 0000:2f79     jb    0x2fc3
+       ||   0000:2f7b     mov   word [0xb0], cx
+       ||   0000:2f7f     mov   word [0xb2], si
+       ||   0000:2f83     mov   word [0xb4], di
+       ||   0000:2f87     mov   word [0xb6], bx
+       ||   0000:2f8b     mov   word [0xb8], es
+       ||   0000:2f8f     mov   word [0xba], dx
+       ||   0000:2f93     xor   ax, ax
+       ||   0000:2f95     push  ax
+       ||   0000:2f96     call  far 0x0000:0xffff
+       ||   0000:2f9b     push  word [0xb4]
+       ||   0000:2f9f     call  far 0x0000:0xffff
+       ||   0000:2fa4     or    ax, ax
+      ,===< 0000:2fa6     jz    0x2fc3
+      |||   0000:2fa8     push  word [0xb4]
+      |||   0000:2fac     push  word [0xb2]
+      |||   0000:2fb0     push  word [0xb8]
+      |||   0000:2fb4     push  word [0xb6]
+      |||   0000:2fb8     push  word [0xba]
+      |||   0000:2fbc     call  0x2731
+      |||   0000:2fbf     push  ax
+      |||   0000:2fc0     call  0x2f53
+      ```-> 0000:2fc3     mov   al, 0xff
+            0000:2fc5     push  ax
+            0000:2fc6     call  0x2f53
+            0000:2fc9     popa
+            0000:2fca     add   byte [bp+di*1], al
+            0000:2fcc     add   bp, sp
+            0000:2fce     and   word [bp+di*1], ax
+            0000:2fd0     add   al, ch
+            0000:2fd2     add   byte [bp+di*1], al
+            0000:2fd4     add   word [bp+si*1+0x21], sp
+            0000:2fd7     add   ax, word [bx+si*1]
+            0000:2fd9     imul  ax, word [bx+si*1], 0x03
+            0000:2fdc     add   word [bp+di*1+0x25], dx
+            0000:2fdf     add   ax, word [bx+si*1]
+            0000:2fe1     insb
+            0000:2fe2     add   byte [bp+di*1], al
+            0000:2fe4     add   word [bx+si*1+0x20], sp
+            0000:2fe7     add   ax, word [bx+si*1]
+            0000:2fe9     outsb
+            0000:2fea     add   byte [bp+di*1], al
+            0000:2fec     add   word [bx+si*1+0x22], bp
+            0000:2fef     add   word [bx+si*1], ax
+        ,=< 0000:2ff1     jnle  0x2ff3
+        `-> 0000:2ff3     add   ax, word [bx+di*1]
+            0000:2ff5     lea   sp, word [bp+si*1]
+            0000:2ff7     add   word [bx+si*1], ax
+            0000:2ff9     add   byte [bx+si*1], 0x03
+            0000:2ffc     add   word [si+0x1b], dx
+            0000:2fff     add   word [bx+si*1], ax
+            0000:3001     add   word [bx+si*1], 0x103                  ; [0x103:2]=0
+            0000:3005     aaa
+            0000:3006     and   ax, 0x03
+        ,=< 0000:3009     jno   0x300b
+        `-> 0000:300b     add   ax, word [bx+di*1]
+            0000:300d     inc   dx
+            0000:300e     and   ax, 0x03
+        ,=< 0000:3011     jb    0x3013
+        `-> 0000:3013     add   ax, word [bx+di*1]
+            0000:3015     or    bx, word [di]
+            0000:3017     add   ax, word [bx+si*1]
+            0000:3019     add   byte [bp+di*1], al
+            0000:301c     add   word [bp+si*1], bp
+            0000:301e     and   ax, word [bx+di*1]
+            0000:3020     add   byte [di], al
+            0000:3022     add   byte [bp+di*1], al
+            0000:3024     add   word [bp+di*1], bx
+            0000:3026     sbb   al, byte [bx+di*1]
+            0000:3028     add   byte [bx], al
+            0000:302a     add   byte [bp+di*1], al
+            0000:302c     add   dx, bp
+            0000:302e     pop   ss
+            0000:302f     add   al, byte [bx+si*1]

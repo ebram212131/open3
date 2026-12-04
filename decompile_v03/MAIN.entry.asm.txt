@@ -1,0 +1,82 @@
+            ;-- entry0:
+            ;-- segment.code_seg_108:
+            0000:06c0     inc   bp                                     ; RELOC 16  ; [00] -rwx segment size 7723 named code_seg_108
+            0000:06c1     push  bp
+            0000:06c2     mov   bp, sp
+            0000:06c4     push  ds
+            0000:06c5     push  di
+            0000:06c6     push  cx
+            0000:06c7     push  es
+            0000:06c8     push  si
+        ,=< 0000:06c9     jcxz  0x6d5
+        |   0000:06cb     push  0x00
+        |   0000:06cd     push  0x00
+        |   0000:06cf     push  cx
+        |   0000:06d0     call  far 0x0000:0xffff
+        `-> 0000:06d5     call  far 0xffff:0x0000                      ; 0xffff0
+            0000:06da     lea   sp, word [bp-0x02]
+            0000:06dd     pop   ds
+            0000:06de     pop   bp
+            0000:06df     dec   bp
+            0000:06e0     ret   far
+            0000:06e1     add   byte [si-0x6f28], cl
+            0000:06e5     inc   bp
+            0000:06e6     push  bp
+            0000:06e7     mov   bp, sp
+            0000:06e9     push  ds
+            0000:06ea     mov   ds, ax
+            0000:06ec     push  si
+            0000:06ed     push  di
+            0000:06ee     mov   ax, word [0xde0]                       ; [0xde0:2]=0x568b
+            0000:06f1     mov   bx, word [0xde2]                       ; [0xde2:2]=0xc90c
+            0000:06f5     mov   cx, word [0xde4]                       ; [0xde4:2]=0xcca
+            0000:06f9     mov   dx, word [0xde6]                       ; [0xde6:2]=0xc800
+            0000:06fd     clc
+            0000:06fe     int   0x21
+            0000:0700     mov   word [0xde0], ax
+            0000:0703     mov   word [0xde2], bx
+            0000:0707     mov   word [0xde4], cx
+            0000:070b     mov   word [0xde6], dx
+            0000:070f     mov   ax, 0x00
+        ,=< 0000:0712     jnb   0x716
+        |   0000:0714     not   ax
+        `-> 0000:0716     pop   di
+            0000:0717     pop   si
+            0000:0718     lea   sp, word [bp-0x02]
+            0000:071b     pop   ds
+            0000:071c     pop   bp
+            0000:071d     dec   bp
+            0000:071e     ret   far
+            0000:071f     mov   ax, ds
+            0000:0721     nop
+            0000:0722     inc   bp
+            0000:0723     push  bp
+            0000:0724     mov   bp, sp
+            0000:0726     push  ds
+            0000:0727     mov   ds, ax
+            0000:0729     mov   ah, 0x2f                               ; '/'
+            0000:072b     call  far 0x0000:0xffff
+            0000:0730     mov   dx, es
+            0000:0732     mov   ax, bx
+            0000:0734     lea   sp, word [bp-0x02]
+            0000:0737     pop   ds
+            0000:0738     pop   bp
+            0000:0739     dec   bp
+            0000:073a     ret   far
+            0000:073b     mov   ax, ds
+            0000:073d     nop
+            0000:073e     inc   bp
+            0000:073f     push  bp
+            0000:0740     mov   bp, sp
+            0000:0742     push  ds
+            0000:0743     mov   ds, ax
+            0000:0745     push  ds
+            0000:0746     push  dx
+            0000:0747     mov   ds, word [bp+0x08]
+            0000:074a     mov   dx, word [bp+0x06]
+            0000:074d     mov   ah, 0x1a
+            0000:074f     call  far 0x0000:0x006c                      ; 0x6c
+            0000:0754     pop   dx
+            0000:0755     pop   ds
+            0000:0756     lea   sp, word [bp-0x02]
+            0000:0759     pop   ds

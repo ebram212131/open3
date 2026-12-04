@@ -1,86 +1,62 @@
 #!/bin/bash
-# open31-session — wrapper that starts the Open31 desktop.
+# open31-session — display-manager entry point for Open31 (v0.3).
 #
-# This is the entry point used by:
+# This is the script the session .desktop file runs:
 #   * Display managers (GDM / LightDM / SDDM / LXDM) — they look up
-#     /usr/share/xsessions/open31.desktop which calls this script.
+#     xsessions/open31-session.desktop which calls this script.
 #   * `startx` — put `exec open31-session` in ~/.xinitrc.
 #
-# It finds the AppImage (system-wide install at /opt/open31, or anywhere
-# on $PATH), makes it executable, sets up the bare-minimum environment
-# GTK4 + ALSA + XKB need to run without a host GTK theme, and execs it.
-# Open31 spawns its own built-in EWMH window manager in a background
-# thread, so it does NOT need mutter / openbox / kwin on the host.
-
+# v0.3 project decision: the AppImage embeds the official FUSE 3 runtime
+# (static libfuse 3.15.0; picks fusermount3 OR fusermount from $PATH), so this
+# script execs the AppImage DIRECTLY. There is deliberately NO smart launcher
+# and NO --appimage-extract-and-run fallback any more.
 set -e
 
-# ---- locate the AppImage -----------------------------------------------------
-OPEN31=""
-for candidate in \
-    /opt/open31/Open31-x86_64.AppImage \
-    /opt/open31/Open31.AppImage \
-    "$HOME/Open31-x86_64.AppImage" \
-    "$HOME/Applications/Open31-x86_64.AppImage" \
-    "$(command -v Open31-x86_64.AppImage 2>/dev/null)" \
-    "$(command -v Open31.AppImage 2>/dev/null)"; do
-    if [ -n "$candidate" ] && [ -f "$candidate" ]; then
-        OPEN31="$candidate"
-        break
-    fi
-done
-
+# ---- locate the AppImage ------------------------------------------------------
+OPEN31="${OPEN31_APPIMAGE:-}"
 if [ -z "$OPEN31" ]; then
+    for candidate in \
+        /opt/open31/Open31-x86_64.AppImage \
+        "$HOME/.local/share/open31/Open31-x86_64.AppImage" \
+        "$HOME/Applications/Open31-x86_64.AppImage" \
+        "$HOME/Open31-x86_64.AppImage" \
+        "$(command -v Open31-x86_64.AppImage 2>/dev/null)" \
+        "$(command -v Open31.AppImage 2>/dev/null)"; do
+        if [ -n "$candidate" ] && [ -f "$candidate" ]; then
+            OPEN31="$candidate"
+            break
+        fi
+    done
+fi
+
+if [ -z "$OPEN31" ] || [ ! -f "$OPEN31" ]; then
     echo "open31-session: Open31 AppImage not found." >&2
-    echo "  Install it at /opt/open31/Open31-x86_64.AppImage" >&2
-    echo "  or put it on \$PATH." >&2
+    echo "  Install it via install.sh (system: /opt/open31, user: ~/.local/share/open31)" >&2
+    echo "  or export OPEN31_APPIMAGE=/path/to/Open31-x86_64.AppImage." >&2
     exit 1
 fi
 
 chmod +x "$OPEN31" 2>/dev/null || true
 
-# ---- environment -------------------------------------------------------------
-# Make sure XDG dirs exist (GTK looks up settings, icons, themes here).
+# ---- environment --------------------------------------------------------------
+# XDG dirs (GTK looks up settings, icons, themes here).
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
 
-# Append our bundled share dir to XDG_DATA_DIRS so GTK can find its
-# modules even on a minimal host (the AppRun inside the AppImage also
-# sets this, but setting it here lets host tools see Open31 too).
 export XDG_DATA_DIRS="/usr/local/share:/usr/share:${XDG_DATA_DIRS:-}"
 
-# XKB: default to US layout if the user has nothing set. The Open31
-# Keyboard control panel lets them add more later.
+# XKB: default to US layout if the user has nothing set. The Open31 Keyboard
+# control panel lets them add more later.
 : "${XKB_DEFAULT_LAYOUT:=us}"
 export XKB_DEFAULT_LAYOUT
 
 # PulseAudio / PipeWire: let the audio backend find the session bus.
 unset PULSE_COOKIE 2>/dev/null || true
 
-# Some display managers (notably GDM under Wayland) start X sessions under
-# XDG_SESSION_TYPE=x11 already. If we are on a Wayland host, force X11
-# because Open31 is an X11 desktop.
+# Open31 is an X11 desktop (its built-in WM uses x11rb).
 export GDK_BACKEND=x11
 export QT_QPA_PLATFORM=xcb 2>/dev/null || true
 
-# ---- run ---------------------------------------------------------------------
-# If AppImage FUSE mounting is not available (e.g. some LXC containers),
-# fall back to extracting and running AppRun directly.
-if [ -w / ] && command -v fusermount >/dev/null 2>&1; then
-    # Root has FUSE — just run the AppImage.
-    exec "$OPEN31"
-else
-    # Try AppImage first; on FUSE failure, extract and run.
-    "$OPEN31" 2>&1 &
-    OPEN31_PID=$!
-    # Wait briefly — if it dies immediately, extract and retry.
-    if ! kill -0 "$OPEN31_PID" 2>/dev/null; then
-        echo "open31-session: AppImage failed to mount (no FUSE?); extracting..." >&2
-        EXTRACT_DIR="${TMPDIR:-/tmp}/open31-extracted-$$"
-        mkdir -p "$EXTRACT_DIR"
-        cd "$EXTRACT_DIR"
-        "$OPEN31" --appimage-extract >/dev/null 2>&1
-        exec ./squashfs-root/AppRun
-    fi
-    wait "$OPEN31_PID"
-fi
+# ---- run -----------------------------------------------------------------------
+exec "$OPEN31" "$@"

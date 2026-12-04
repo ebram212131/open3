@@ -1,116 +1,46 @@
-# Open31 — نصب سریع (فارسی)
+# نصب Open31 نسخه ۰.۳
 
-این پوشه شامل همه چیز برای اجرای Open31 روی هر توزیع لینوکس x86_64 است.
+این پوشه ابزار نصب/حذف/به‌روزرسانی Open31 است. از نسخه ۰.۳ به بعد:
 
-## محتویات
+- **اپ‌ایمیج با رانتایم رسمی FUSE 3 ساخته می‌شود** (libfuse 3.15 استاتیک؛
+  `fusermount3` یا `fusermount` را خودکار پیدا می‌کند) — یعنی روی فدورا و
+  اوبونتوهای جدید بدون نصب libfuse2 مستقیم اجرا می‌شود.
+- **اسمارت لانچر حذف شد** و **هیچ‌جا از extract-and-run استفاده نمی‌شود**؛
+  `.desktop` ها مستقیماً به خود اپ‌ایمیج یا اسکریپت سشن اشاره می‌کنند.
+- **بدون روت هم نصب می‌شود**: اگر `install.sh` را بدون sudo اجرا کنید، خودکار
+  برای همین کاربر در `~/.local` نصب می‌کند.
 
-| فایل | توضیح |
-|------|-------|
-| `Open31-v0.2.2-x86_64.AppImage` | AppImage اصلی (شامل GTK4 + VTE + ALSA) |
-| `install.sh` | اسکریپت نصب (سیستمی یا کاربری) |
-| `uninstall.sh` | حذف کامل |
-| `update.sh` | بازنشانی شورتکات‌ها پس از آپدیت AppImage |
-| `open31-launch` | لانچر هوشمند (رفع مشکل segfault در فدورا) |
-| `open31.desktop` | نمونه فایل دسکتاپ برای منوی برنامه‌ها |
-| `README.md` | همین فایل |
-
-## نصب سریع
+## استفاده
 
 ```bash
-# حالت پیشنهادی (سیستمی، با sudo):
-sudo ./install.sh
-
-# یا حالت کاربری (بدون sudo):
-./install.sh --user
-
-# اگه Node.js + npx برای React هم می‌خواید:
-sudo ./install.sh --with-nodejs
+sudo ./install.sh          # نصب سیستمی در /opt/open31
+./install.sh               # بدون روت: نصب کاربری در ~/.local/share/open31
+./install.sh update        # به‌روزرسانی نصب موجود
+./install.sh uninstall     # حذف کامل
 ```
 
-بعد از نصب:
-- برای اجرای عادی: تایپ کنید `open31`
-- برای استفاده به عنوان جلسه لاگین: از لاگ‌اوت کنید، در صفحه ورود
-  دکمه چرخ‌دنده (⚙) رو بزنید و **Open31** رو انتخاب کنید.
+چه چیزهایی نصب می‌شود؟
 
-## رفع مشکل segfault در فدورا
+| مسیر | توضیح |
+| --- | --- |
+| `$PREFIX/Open31-x86_64.AppImage` | خود اپلیکیشن (پیشوند: `/opt/open31` یا `~/.local/share/open31`) |
+| `$PREFIX/bin/open31-session` | اسکریپت سشن برای ورود از GDM/LightDM/SDDM/LXDM و startx |
+| `xsessions/open31-session.desktop` | انتخاب «Open31» در صفحه لاگین |
+| `applications/open31.desktop` | آیکون Open31 در منوی برنامه‌های گنوم/کیدی‌ای/میت |
+| `hicolor/256x256/apps/open31.png` | آیکون برنامه |
 
-در فدورا ۳۶+ فقط fuse3 نصبه، اما AppImage نوع ۲ به fuse2 نیاز داره.
-لانچر `open31-launch` خودکار این رو تشخیص می‌ده و:
+پیش‌نیاز: فقط بستهٔ `fuse3` (در توزیع‌های امروزی معمولاً از قبل نصب است).
 
-1. اول AppImage رو مستقیم اجرا می‌کنه.
-2. اگه segfault شد (کد ۱۳۹ یا ۱۳۴)، به `--appimage-extract-and-run`
-   سوییچ می‌کنه که اصلاً FUSE لازم نداره.
-3. اگه اون هم شکست خورد، AppImage رو یک بار به `~/.cache/open31/extracted/`
-   extract می‌کنه و بعد `AppRun` رو مستقیم اجرا می‌کنه.
+## میان‌برهای دسکتاپ (.desktop)
 
-پس Open31 روی فدورا بدون نصب fuse2 هم کار می‌کنه.
+از نسخه ۰.۳ گروه **Desktop Shortcuts** داخل Open31 همه فایل‌های `.desktop` سیستم
+(گنوم/کیدی‌ای/میت/فلگپک) را هم نشان می‌دهد و شورتکات‌های جدیدی که با
+File → New… می‌سازید به شکل فایل واقعی `.desktop` در
+`~/.local/share/applications/open31-*.desktop` ذخیره می‌شوند — پس در گنوم و
+کیدی‌ای و میت هم دیده می‌شوند.
 
-اگه می‌خواید FUSE mount کار کنه (سرعت بالاتر):
-```bash
-sudo dnf install fuse-libs
-```
+## اجرا با NVIDIA GPU
 
-## پشتیبانی از ویندو منیجرها
-
-Open31 ویندو منیجر (EWMH) خودش رو به صورت داخلی داره (با `x11rb` در Rust).
-بنابراین:
-
-- به عنوان **جلسه لاگین** در GDM/LightDM/SDDM/LXDM بدون نیاز به mutter/openbox/kwin کار می‌کنه.
-- به عنوان **برنامه عادی** داخل هر WM موجود (GNOME، KDE، XFCE، i3، Sway،
-  Openbox، …) هم کار می‌کنه. ویندو منیجر داخلی فقط روی صفحه root فعال
-  می‌شه و تداخلی با WM هاست نداره.
-
-## آپدیت
-
-وقتی AppImage جدید دانلود کردید:
-
-```bash
-# کپی AppImage جدید روی قدیمی
-sudo cp Open31-vNEW-x86_64.AppImage /opt/open31/Open31-x86_64.AppImage
-sudo chmod +x /opt/open31/Open31-x86_64.AppImage
-
-# بازنشانی شورتکات‌ها
-sudo /opt/open31/bin/open31-update
-# یا:
-sudo ./update.sh
-```
-
-## حذف
-
-```bash
-sudo ./uninstall.sh         # حالت سیستمی
-./uninstall.sh              # حالت کاربری
-```
-
-تنظیمات کاربر در `~/.config/open31/` نگه داشته می‌شن. برای حذف کامل:
-```bash
-rm -rf ~/.config/open31
-```
-
-## نصب React (npx)
-
-اگه موقع نصب `--with-nodejs` رو گذاشتید، Node.js + npm + npx نصب می‌شن.
-سپس:
-
-```bash
-npx create-react-app my-app
-cd my-app && npm start
-```
-
-اگه نصب نکردید، می‌تونید بعداً نصب کنید:
-
-```bash
-# با apt (دبیان/اوبونتو):
-sudo apt install nodejs npm
-
-# یا با nvm (بدون روت):
-curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
-. ~/.nvm/nvm.sh
-nvm install --lts
-```
-
-## اطلاعات بیشتر
-
-- ریپو: https://github.com/ebram212131/open3
-- راهنمای کامل نصب: `docs/INSTALL.md` در ریپو
-- راهنمای توسعه‌دهنده: `agents.md` در ریپو
+اگر `nvidia-smi` روی سیستم باشد، در دیالوگ Run و در منوی File مدیر فایل،
+گزینهٔ **Run with NVIDIA GPU** اضافه می‌شود (offload واقعی PRIME با متغیرهای
+`__NV_PRIME_RENDER_OFFLOAD` و `__GLX_VENDOR_LIBRARY_NAME=nvidia`).

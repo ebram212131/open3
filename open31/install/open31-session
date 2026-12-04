@@ -1,0 +1,62 @@
+#!/bin/bash
+# open31-session — display-manager entry point for Open31 (v0.3).
+#
+# This is the script the session .desktop file runs:
+#   * Display managers (GDM / LightDM / SDDM / LXDM) — they look up
+#     xsessions/open31-session.desktop which calls this script.
+#   * `startx` — put `exec open31-session` in ~/.xinitrc.
+#
+# v0.3 project decision: the AppImage embeds the official FUSE 3 runtime
+# (static libfuse 3.15.0; picks fusermount3 OR fusermount from $PATH), so this
+# script execs the AppImage DIRECTLY. There is deliberately NO smart launcher
+# and NO --appimage-extract-and-run fallback any more.
+set -e
+
+# ---- locate the AppImage ------------------------------------------------------
+OPEN31="${OPEN31_APPIMAGE:-}"
+if [ -z "$OPEN31" ]; then
+    for candidate in \
+        /opt/open31/Open31-x86_64.AppImage \
+        "$HOME/.local/share/open31/Open31-x86_64.AppImage" \
+        "$HOME/Applications/Open31-x86_64.AppImage" \
+        "$HOME/Open31-x86_64.AppImage" \
+        "$(command -v Open31-x86_64.AppImage 2>/dev/null)" \
+        "$(command -v Open31.AppImage 2>/dev/null)"; do
+        if [ -n "$candidate" ] && [ -f "$candidate" ]; then
+            OPEN31="$candidate"
+            break
+        fi
+    done
+fi
+
+if [ -z "$OPEN31" ] || [ ! -f "$OPEN31" ]; then
+    echo "open31-session: Open31 AppImage not found." >&2
+    echo "  Install it via install.sh (system: /opt/open31, user: ~/.local/share/open31)" >&2
+    echo "  or export OPEN31_APPIMAGE=/path/to/Open31-x86_64.AppImage." >&2
+    exit 1
+fi
+
+chmod +x "$OPEN31" 2>/dev/null || true
+
+# ---- environment --------------------------------------------------------------
+# XDG dirs (GTK looks up settings, icons, themes here).
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
+
+export XDG_DATA_DIRS="/usr/local/share:/usr/share:${XDG_DATA_DIRS:-}"
+
+# XKB: default to US layout if the user has nothing set. The Open31 Keyboard
+# control panel lets them add more later.
+: "${XKB_DEFAULT_LAYOUT:=us}"
+export XKB_DEFAULT_LAYOUT
+
+# PulseAudio / PipeWire: let the audio backend find the session bus.
+unset PULSE_COOKIE 2>/dev/null || true
+
+# Open31 is an X11 desktop (its built-in WM uses x11rb).
+export GDK_BACKEND=x11
+export QT_QPA_PLATFORM=xcb 2>/dev/null || true
+
+# ---- run -----------------------------------------------------------------------
+exec "$OPEN31" "$@"

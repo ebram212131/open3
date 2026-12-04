@@ -30,6 +30,10 @@ pub struct GroupDef {
     pub items: Vec<ItemDef>,
 }
 
+thread_local! {
+    static GLOBAL_PM: RefCell<Option<Rc<ProgramManager>>> = RefCell::new(None);
+}
+
 pub fn groups() -> Vec<GroupDef> {
     vec![
         GroupDef {
@@ -179,10 +183,68 @@ pub fn groups() -> Vec<GroupDef> {
         GroupDef {
             title: "Desktop Shortcuts",
             icon: "windows",
-            items: user_desktop_shortcuts(),
+            items: desktop_shortcut_items(),
         },
         GroupDef { title: "StartUp", icon: "windows", items: vec![] },
     ]
+}
+
+/// The v0.3 "Desktop Shortcuts" group = **real `.desktop` files**:
+///
+/// 1. every launcher the other desktop environments (GNOME / KDE / MATE /
+///    XFCE / Flatpak) installed on this machine — see `shortcuts::collect_entries()`;
+/// 2. shortcuts created inside Open31, which are written as `open31-*.desktop`
+///    files into `~/.local/share/applications` (so GNOME/KDE/MATE see them too);
+/// 3. the legacy `~/.config/open31/shortcuts.ini` entries from v0.2, still
+///    honoured for backwards compatibility.
+fn desktop_shortcut_items() -> Vec<ItemDef> {
+    let mut v: Vec<ItemDef> = Vec::new();
+
+    // --- 1 + 2: all visible .desktop launchers, deduplicated ---
+    let user_dir = crate::shortcuts::user_applications_dir();
+    for entry in crate::shortcuts::collect_entries() {
+        // Open31-created shortcuts (open31-*.desktop) get the classic Win3.1
+        // icon; system launchers get the Linux icon.
+        let is_ours = entry
+            .path
+            .file_name()
+            .map(|n| n.to_string_lossy().starts_with("open31-"))
+            .unwrap_or(false)
+            && entry.path.parent().map(|p| p == user_dir).unwrap_or(false);
+        let icon = if is_ours { "windows" } else { "linux" };
+        let title: &'static str =
+            std::boxed::Box::leak(entry.name.clone().into_boxed_str());
+        let cmd: &'static str = std::boxed::Box::leak(entry.exec.into_boxed_str());
+        v.push(ItemDef {
+            title,
+            icon,
+            kind: ItemKind::Linux(cmd.to_string()),
+        });
+    }
+
+    // --- 3: legacy shortcuts.ini (read-only, backwards compatible) ---
+    let path = crate::settings::config_dir().join("shortcuts.ini");
+    if let Ok(s) = std::fs::read_to_string(&path) {
+        for line in s.lines() {
+            let line = line.trim();
+            if let Some((k, val)) = line.split_once('=') {
+                let k = k.trim();
+                let val = val.trim();
+                if !k.is_empty() && !val.is_empty() {
+                    let title: &'static str =
+                        std::boxed::Box::leak(k.to_string().into_boxed_str());
+                    let cmd: &'static str =
+                        std::boxed::Box::leak(val.to_string().into_boxed_str());
+                    v.push(ItemDef {
+                        title,
+                        icon: "windows",
+                        kind: ItemKind::Linux(cmd.to_string()),
+                    });
+                }
+            }
+        }
+    }
+    v
 }
 
 /// Detected Linux applications brought into a Program Manager group, for
@@ -225,37 +287,6 @@ fn linux_apps_in_category(candidates: &[(&'static str, &'static str)]) -> Vec<It
             kind: ItemKind::Linux((*cmd).to_string()),
         })
         .collect()
-}
-
-/// User-configurable "Desktop Shortcuts" group. Reads
-/// `~/.config/open31/shortcuts.ini`:
-///
-/// ```ini
-/// [shortcut]
-/// Firefox=firefox
-/// My Folder=nautilus /home/user/Documents
-/// ```
-fn user_desktop_shortcuts() -> Vec<ItemDef> {
-    let path = crate::settings::config_dir().join("shortcuts.ini");
-    let mut v = vec![];
-    if let Ok(s) = std::fs::read_to_string(&path) {
-        for line in s.lines() {
-            let line = line.trim();
-            if let Some((k, val)) = line.split_once('=') {
-                let k = k.trim();
-                let val = val.trim();
-                if !k.is_empty() && !val.is_empty() {
-                    // SAFETY: leak to get a 'static — these live for the
-                    // program lifetime, OK. Use the fully-qualified path so
-                    // `Box` resolves to std::boxed::Box, not gtk4::Box.
-                    let title: &'static str = std::boxed::Box::leak(k.to_string().into_boxed_str());
-                    let cmd: &'static str = std::boxed::Box::leak(val.to_string().into_boxed_str());
-                    v.push(ItemDef { title, icon: "windows", kind: ItemKind::Linux(cmd.to_string()) });
-                }
-            }
-        }
-    }
-    v
 }
 
 fn command_exists(bin: &str) -> bool {
@@ -307,6 +338,10 @@ impl ProgramManager {
             groups_ui: RefCell::new(Vec::new()),
         });
 
+        // remember the shell globally so dialogs (File→New…) can refresh
+        // the Desktop Shortcuts group after creating a .desktop file
+        GLOBAL_PM.with(|s| *s.borrow_mut() = Some(pm.clone()));
+
         // create the group windows
         let mut x = 24i32;
         let mut y = 12i32;
@@ -325,6 +360,11 @@ impl ProgramManager {
 
     fn menubar() -> gtk4::Widget {
         let file = gio::Menu::new();
+        // v0.3: File→New… (classic first item of the Win 3.1 File menu) —
+        // creates a REAL .desktop file (shortcuts.rs) shown in Desktop
+        // Shortcuts + GNOME/KDE/MATE application menus.
+        file.append(Some("New..."), Some("app.new-item"));
+        file.append_section(None, &gio::Menu::new());
         file.append(Some("Run..."), Some("app.run-dialog"));
         file.append(Some("Log Off..."), Some("app.logoff"));
         file.append(Some("Exit Windows..."), Some("app.exit-windows"));
@@ -357,20 +397,7 @@ impl ProgramManager {
         let win = Win31Window::new(g.title, g.icon, &self.desktop, 24, 12);
         win.resize(200, 168);
 
-        let flow = FlowBox::new();
-        flow.set_orientation(Orientation::Horizontal);
-        flow.set_min_children_per_line(2);
-        flow.set_max_children_per_line(3);
-        flow.set_selection_mode(SelectionMode::Single);
-        flow.set_valign(Align::Start);
-        flow.set_hexpand(true);
-        crate::a11y::set_label(&flow, &format!("Program items of group {}", g.title));
-
-        for item in &g.items {
-            let child = self.make_item(item);
-            flow.insert(&child, -1);
-        }
-
+        let flow = build_group_flowbox(g);
         {
             let flow2 = flow.clone();
             flow.connect_child_activated(move |_fb, child| {
@@ -381,23 +408,161 @@ impl ProgramManager {
         win.set_content(&flow);
         win
     }
+}
 
-    fn make_item(&self, item: &ItemDef) -> FlowBoxChild {
-        let child = FlowBoxChild::new();
-        child.add_css_class("item31");
-        let b = gtk4::Box::new(Orientation::Vertical, 2);
-        let img = gtk4::Image::from_file(icon_path(item.icon));
-        img.set_pixel_size(32);
-        let lbl = gtk4::Label::new(Some(item.title));
-        lbl.add_css_class("iconlabel31");
-        lbl.set_justify(Justification::Center);
-        lbl.set_ellipsize(gtk4::pango::EllipsizeMode::End);
-        b.append(&img);
-        b.append(&lbl);
-        crate::a11y::set_label(&child, &format!("Program item {}: press Enter or double-click to start", item.title));
-        child.set_child(Some(&b));
-        child
+/// Build the FlowBox of program items for a group window.
+/// Shared by `ProgramManager::create_group` and
+/// `refresh_desktop_shortcuts_group` (v0.3).
+fn build_group_flowbox(g: &GroupDef) -> gtk4::FlowBox {
+    let flow = FlowBox::new();
+    flow.set_orientation(Orientation::Horizontal);
+    flow.set_min_children_per_line(2);
+    flow.set_max_children_per_line(3);
+    flow.set_selection_mode(SelectionMode::Single);
+    flow.set_valign(Align::Start);
+    flow.set_hexpand(true);
+    crate::a11y::set_label(&flow, &format!("Program items of group {}", g.title));
+    for item in &g.items {
+        let child = make_group_item(item);
+        flow.insert(&child, -1);
     }
+    flow
+}
+
+fn make_group_item(item: &ItemDef) -> FlowBoxChild {
+    let child = FlowBoxChild::new();
+    child.add_css_class("item31");
+    let b = gtk4::Box::new(Orientation::Vertical, 2);
+    let img = gtk4::Image::from_file(icon_path(item.icon));
+    img.set_pixel_size(32);
+    let lbl = gtk4::Label::new(Some(item.title));
+    lbl.add_css_class("iconlabel31");
+    lbl.set_justify(Justification::Center);
+    lbl.set_ellipsize(gtk4::pango::EllipsizeMode::End);
+    b.append(&img);
+    b.append(&lbl);
+    crate::a11y::set_label(&child, &format!("Program item {}: press Enter or double-click to start", item.title));
+    child.set_child(Some(&b));
+    child
+}
+
+/// Rebuild the **Desktop Shortcuts** group window in place (v0.3).
+/// Called after File→New… writes a new `open31-*.desktop` file so the new
+/// shortcut appears immediately without a restart.
+pub fn refresh_desktop_shortcuts_group() {
+    GLOBAL_PM.with(|pm| {
+        let pm = match pm.borrow().as_ref() {
+            Some(pm) => pm.clone(),
+            None => return,
+        };
+        let gdef = match groups().iter().find(|g| g.title == "Desktop Shortcuts") {
+            Some(g) => GroupDef { title: g.title, icon: g.icon, items: desktop_shortcut_items() },
+            None => return,
+        };
+        for win in pm.groups_ui.borrow().iter() {
+            if win.title.text() == "Desktop Shortcuts" {
+                // clear the old FlowBox, then rebuild from the fresh scan
+                while let Some(c) = win.content.first_child() {
+                    win.content.remove(&c);
+                }
+                let flow = build_group_flowbox(&gdef);
+                {
+                    let flow2 = flow.clone();
+                    flow.connect_child_activated(move |_fb, child| {
+                        let idx = child.index();
+                        activate_group_item(&flow2, idx);
+                    });
+                }
+                win.set_content(&flow);
+            }
+        }
+    });
+}
+
+/// File→New… — the classic "New Program Object" dialog (v0.3).
+/// Creates a real `.desktop` file via `shortcuts::create_desktop_file` and
+/// refreshes the Desktop Shortcuts group. Group creation is a placeholder
+/// (program groups are built into the shell, like Windows Setup placeholders).
+pub fn new_item_dialog() {
+    let win = crate::main_window();
+    crate::audio::play(crate::audio::DING);
+    let dlg = gtk4::Dialog::builder().title("New Program Object").modal(true);
+    let dlg = if let Some(w) = &win { dlg.transient_for(w) } else { dlg };
+    let dlg = dlg.build();
+    dlg.add_button("Cancel", ResponseType::Cancel);
+    dlg.add_button("OK", ResponseType::Ok);
+
+    let content = dlg.content_area();
+    let boxv = gtk4::Box::new(Orientation::Vertical, 6);
+
+    let lbl = Label::new(Some("Create a new program item. The shortcut is saved\nas a .desktop file in your Applications folder."));
+    lbl.set_xalign(0.0);
+    boxv.append(&lbl);
+
+    let radio_item = CheckButton::with_label("Program Item");
+    radio_item.set_active(true);
+    crate::a11y::set_label(&radio_item, "Create a new program item shortcut as a .desktop file");
+    let radio_group = CheckButton::with_label("Group");
+    radio_group.set_group(Some(&radio_item));
+    crate::a11y::set_label(&radio_group, "Create a new program group (not available in this build)");
+    boxv.append(&radio_item);
+    boxv.append(&radio_group);
+
+    let name_lbl = Label::new(Some("Description:"));
+    name_lbl.set_xalign(0.0);
+    let name = Entry::new();
+    crate::a11y::set_label(&name, "Shortcut description shown in the Desktop Shortcuts group");
+    let cmd_lbl = Label::new(Some("Command line:"));
+    cmd_lbl.set_xalign(0.0);
+    let cmd = Entry::new();
+    crate::a11y::set_label(&cmd, "Linux command line this shortcut launches");
+    boxv.append(&name_lbl);
+    boxv.append(&name);
+    boxv.append(&cmd_lbl);
+    boxv.append(&cmd);
+
+    content.set_margin_top(10);
+    content.set_margin_bottom(10);
+    content.set_margin_start(10);
+    content.set_margin_end(10);
+    content.append(&boxv);
+
+    let n2 = name.clone();
+    let c2 = cmd.clone();
+    let d2 = dlg.clone();
+    name.connect_activate(move |_| {
+        c2.grab_focus();
+        let _ = &d2;
+    });
+
+    let n3 = name.clone();
+    let c3 = cmd.clone();
+    let r3 = radio_group.clone();
+    dlg.connect_response(move |d, r| {
+        if r == ResponseType::Ok {
+            if r3.is_active() {
+                crate::audio::play(crate::audio::DING);
+                shell_message("Program groups are built into this build of Open31.\nOnly Program Items can be created.");
+            } else {
+                match crate::shortcuts::create_desktop_file(&n3.text(), &c3.text()) {
+                    Ok(path) => {
+                        crate::a11y::announce(&format!(
+                            "Shortcut {} created as {}",
+                            n3.text(),
+                            path.display()
+                        ));
+                        refresh_desktop_shortcuts_group();
+                    }
+                    Err(e) => {
+                        crate::audio::play(crate::audio::DING);
+                        shell_message(&format!("Cannot create shortcut.\n{e}"));
+                    }
+                }
+            }
+        }
+        d.destroy();
+    });
+    dlg.show();
 }
 
 fn activate_group_item(flow: &FlowBox, idx: i32) {

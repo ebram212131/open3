@@ -11,6 +11,11 @@ included or distributed** — only observable facts and extracted UI
 assets (icons, sounds) from the retail disks, used as permitted by the
 project owner for personal study.
 
+**Current version: v0.3.0** — Desktop Shortcuts group is powered by real
+`.desktop` files, File→New… creates `.desktop` files, Run dialog + File
+Manager offer **Run with NVIDIA GPU** (only when `nvidia-smi` exists),
+the AppImage embeds the official **FUSE 3 runtime**, and the installer
+handles install/uninstall/update with an automatic user-mode fallback.
 ---
 
 ## 1. Repository layout
@@ -18,13 +23,15 @@ project owner for personal study.
 ```
 open3/
 ├── open31/                     ← Rust + GTK4 desktop shell (the binary)
-│   ├── Cargo.toml              ← open31 v0.2.1 (gtk4, vte4, rodio, x11rb)
+│   ├── Cargo.toml              ← open31 v0.3.0 (gtk4, vte4, rodio, x11rb)
 │   ├── src/
-│   │   ├── main.rs             ← Application entry, actions, systray attach, kbd hook, spawns WM
+│   │   ├── main.rs             ← Application entry, actions, Run dialog (+NVIDIA checkbox), spawns WM
 │   │   ├── wm.rs               ← Built-in EWMH window manager (pure Rust x11rb) — MapRequest/ConfigureRequest/_NET_*
-│   │   ├── progman.rs          ← Program Manager shell + groups + File menu (Run/Log Off/Exit)
+│   │   ├── progman.rs          ← Program Manager shell + groups + File menu (New/Run/Log Off/Exit) + new_item_dialog
 │   │   ├── shell.rs            ← Win31Window (titlebar/sysmenu/min/max), MDI on GtkFixed
-│   │   ├── winfile.rs          ← File Manager: tree+list, Open With, associations, right-click
+│   │   ├── winfile.rs          ← File Manager: tree+list, Open With, associations, right-click, Run/Run-with-NVIDIA
+│   │   ├── nvidia.rs           ← NEW in 0.3: PRIME render-offload launcher (nvidia-smi gate)
+│   │   ├── shortcuts.rs        ← NEW in 0.3: XDG .desktop engine (scan/parse/create)
 │   │   ├── a11y.rs             ← AT-SPI labels + Orca toggle (Win+Alt+S) + live region
 │   │   ├── audio.rs            ← rodio WAV playback; STARTUP/SHUTDOWN/DING mapping
 │   │   ├── kbdlayout.rs        ← XKB layout list + Win+Space cycle + announce
@@ -48,10 +55,18 @@ open3/
 │   ├── assets/
 │   │   ├── icons/              ← 32×32 PNG icons rendered from PROGMAN.EXE / MORICONS.DLL
 │   │   └── sounds/             ← CHIMES/CHORD/DING/RINGIN/RINGOUT.WAV (KWAJ-expanded)
-│   ├── open31.desktop          ← XDG desktop entry (for Application menu)
-│   ├── open31-session          ← session wrapper: locates AppImage, sets env, execs it (used by xsessions + startx)
-│   ├── open31-session.desktop  ← XSession entry: shows up in GDM/LightDM/SDDM/LXDM login pickers
+│   ├── open31.desktop          ← XDG desktop entry template (for Application menu)
+│   ├── open31-session          ← session wrapper: locates the FUSE3 AppImage, sets env, EXECs it directly
+│   ├── open31-session.desktop  ← XSession entry template: shows up in GDM/LightDM/SDDM/LXDM login pickers
 │   └── bin/open31              ← Prebuilt x86_64 ELF (fallback when cargo is unavailable)
+│
+├── open31/install/             ← Installer bundle (v0.3: install/uninstall/update)
+│   ├── install.sh              ← auto system/user (no root → user), .desktop + xsessions + icon, NO extract-and-run
+│   ├── uninstall.sh            ← remove everything (keeps ~/.config/open31)
+│   ├── update.sh               ← refresh an existing install with a newer AppImage
+│   ├── open31-session          ← copy shipped into the bundle
+│   ├── open31.png              ← icon for the installer
+│   └── README.fa.md            ← Persian install guide
 │
 ├── re_out/                     ← REA + rizin analysis outputs (v0.1 decompiled artifacts)
 │   ├── PROGMAN.{info,segments,exports,imports,strings,code.asm,entry.asm}.txt
@@ -70,6 +85,10 @@ open3/
 │
 ├── decompile_v02/              ← Fresh REA + rizin 0.9.1 run for the v0.2 release
 │   └── *.strings.txt / *.resources.txt / *.exports.txt   (re-derived)
+│
+├── decompile_v03/              ← NEW in 0.3: fresh REA fact dump made BEFORE the
+│   │                             0.3 feature work ("اول دیکامپایل بعد اد کن")
+│   └── <NAME>.{info,strings,resources,exports,segments,entry.asm}.txt
 │
 ├── ne_resources/               ← NE-format resources recovered (menus/dialogs/strings)
 │   ├── PROGMAN.{menus,dialogs,strings,resources}.txt
@@ -159,11 +178,17 @@ Or just source `scripts/env.sh` which exports all of the above.
 
 ## 3. The RE pipeline (REA + rizin)
 
-The project ships with pre-extracted artifacts in `re_out/` and
-`ne_resources/`, but you can refresh them at any time:
+The project ships with pre-extracted artifacts in `re_out/`,
+`ne_resources/` and `decompile_v03/`, but you can refresh them at any
+time. The decompile tool is installed as the local **rea skill**:
 
 ```bash
-# Install rizin (static binary — no root needed)
+# rea CLI + static rizin, installed as a reusable agent skill:
+REA=/home/z/my-project/skills/rea/node_modules/.bin/rea
+export REA_RIZIN_COMMAND=/home/z/my-project/skills/rea/bin/bin/rizin
+# (see /home/z/my-project/skills/rea/SKILL.md — rea v7.x from github.com/morluto/rea)
+
+# Install rizin standalone (static binary — no root needed)
 curl -L -o rizin.tar.xz https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1-static-x86_64.tar.xz
 tar xf rizin.tar.xz
 export PATH="$PWD/bin:$PATH"
@@ -172,7 +197,9 @@ export REA_RIZIN_COMMAND="$PWD/bin/rizin"
 # Install rea-agents (the npm CLI; safe to use `bunx rea-agents@latest`)
 npm install --global rea-agents    # or: bunx rea-agents@latest <cmd>
 
-# Refresh all .EXE/.CPL facts
+# Refresh all .EXE/.CPL facts (the v0.3 run lives in decompile_v03/;
+# the full script that produced it is scripts/decompile_v03.sh — run it
+# BEFORE feature work, per the project owner: "first decompile, then add")
 for f in PROGMAN WINFILE CARDFILE WRITE CALC CLOCK NOTEPAD SND MAIN; do
   B="windows_bin/$f.EXE"; [ -f "$B" ] || B="windows_bin/$f.CPL"
   [ -f "$B" ] || continue
@@ -292,7 +319,7 @@ png=eog "%f"
 pdf=evince "%f"
 ```
 
-### `~/.config/open31/shortcuts.ini`
+### `~/.config/open31/shortcuts.ini`  (LEGACY — still read, not written)
 
 ```ini
 [shortcut]
@@ -301,6 +328,53 @@ My Folder=nautilus /home/user/Documents
 ```
 
 Items appear in the **Desktop Shortcuts** program group.
+
+### Desktop Shortcuts group — real `.desktop` files (NEW in 0.3)
+
+The group is powered by `src/shortcuts.rs`:
+
+1. It lists **every visible `.desktop` launcher** found in the standard XDG
+   application directories — the user dir
+   (`$XDG_DATA_HOME/applications`, i.e. `~/.local/share/applications`),
+   `/usr/local/share/applications`, `/usr/share/applications` and the
+   environment-specific dirs of **GNOME / KDE / MATE**
+   (`/usr/share/applications/kde4`, `/usr/share/mate/applications`,
+   `/usr/share/gnome/applications`, `/usr/share/applnk`) plus Flatpak
+   exports and anything on `$XDG_DATA_DIRS`. Entries are deduplicated by
+   desktop-file id, user dirs win (same merge order XDG menus use).
+   Hidden entries (`NoDisplay=`, `Hidden=`, `Type≠Application`, missing
+   `TryExec`) are skipped.
+2. Shortcuts **created inside Open31 are themselves `.desktop` files**:
+   File→New… (“New Program Object”) writes
+   `~/.local/share/applications/open31-<slug>.desktop` (Description →
+   `Name=`, Command line → `Exec=`) — so GNOME/KDE/MATE menus see them
+   too. After creating, `progman::refresh_desktop_shortcuts_group()`
+   rebuilds the group window in place.
+3. The v0.2 `shortcuts.ini` entries above are still shown (read-only
+   backwards compatibility).
+
+Exec field codes (`%f %F %u %U %i %c %k …`) are stripped on launch;
+Open31 starts shortcuts without file arguments.
+
+### Run with NVIDIA GPU (NEW in 0.3)
+
+`src/nvidia.rs` gates everything on **`nvidia-smi` found in $PATH**
+(project-owner requirement: show the entry only when NVIDIA is really
+installed). When present:
+
+- The **Run dialog** (File→Run… / Ctrl+R) gains a
+  `Run with NVIDIA GPU` checkbox.
+- The **File Manager** File menu and right-click menu gain **Run** and
+  **Run with NVIDIA GPU** for the focused executable (execute bits or
+  `.AppImage` extension; the list shows those files with type `EXEC`).
+- Launching wraps the command with `env __NV_PRIME_RENDER_OFFLOAD=1
+  __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only`
+  — exactly what `prime-run` sets (NVIDIA PRIME render offload).
+  `env` is used because `glib::spawn_command_line_async` splits argv
+  itself and never invokes a shell.
+- The `fm.*` actions are registered once on the File Manager content box,
+  so the menu bar and the right-click popover share the same enabled
+  state (this also fixed the dead menu-bar entries from 0.2).
 
 ---
 
@@ -338,7 +412,7 @@ Program groups in v0.2 (in desktop order):
 | **Linux Office**     | LibreOffice Writer/Calc/Impress/Draw/Base/Math, AbiWord, Gnumeric, Evince, Okular, GIMP, Inkscape, Blender (installed-only) |
 | **Linux Multimedia** | VLC, mpv, Totem, Audacity, Brasero, Cheese, OBS, Kdenlive, Rhythmbox, Spotify (installed-only) |
 | Linux Apps           | catch-all detected Linux apps (Firefox, GIMP, Nautilus, etc.)         |
-| **Desktop Shortcuts**| user-defined, from `~/.config/open31/shortcuts.ini`                   |
+| **Desktop Shortcuts**| all visible `.desktop` launchers of the machine (GNOME/KDE/MATE/system + Flatpak), shortcuts created via File→New… (`open31-*.desktop`), plus legacy `shortcuts.ini` |
 | StartUp              | (empty by default; user can populate)                                |
 
 Detection: `which <first token of cmd>` succeeds → item shown.
@@ -397,9 +471,25 @@ Detection: `which <first token of cmd>` succeeds → item shown.
 
 ---
 
-## 10. AppImage packaging
+## 10. AppImage packaging (FUSE 3) + installer
 
-The release ships a single **AppImage** that bundles:
+The release ships a single **AppImage** that embeds the official
+**FUSE 3 runtime** so it mounts on modern distros where only libfuse3
+exists (Fedora 36+, Ubuntu 23.04+, Arch…). There is **no smart launcher
+and no --appimage-extract-and-run fallback** anywhere — removed in v0.3
+by project decision.
+
+Toolchain (fetched automatically by `scripts/build_appimage.sh`):
+
+- **appimagetool** — latest `continuous` build from
+  `github.com/AppImage/appimagetool` (FUSE3-compatible).
+- **runtime** — `type2-runtime` `continuous` `runtime-x86_64`, compiled
+  against static libfuse 3.15.0 with the `mount.c` patch that searches
+  `$PATH` for `fusermount3` OR `fusermount`. `build_appimage.sh` passes
+  it via `--runtime-file` and VERIFIES the embedded runtime by grepping
+  for the `$FUSERMOUNT_PROG` marker in the final AppImage.
+
+The AppImage bundles:
 
 - the `open31` release binary,
 - `assets/icons/*.png` + `assets/sounds/*.WAV`,
@@ -413,15 +503,32 @@ Build it:
 
 ```bash
 scripts/build_appimage.sh
-# → download/Open31-v0.2.0-x86_64.AppImage
+# → download/Open31-v0.3.0-x86_64.AppImage (embeds the FUSE 3 runtime)
 ```
 
-Run it on any x86_64 Linux with FUSE:
+Run it on any x86_64 Linux with the fuse3 helper (present by default on
+current distros):
 
 ```bash
-chmod +x Open31-v0.2.0-x86_64.AppImage
-./Open31-v0.2.0-x86_64.AppImage
+chmod +x Open31-v0.3.0-x86_64.AppImage
+./Open31-v0.3.0-x86_64.AppImage
 ```
+
+### install/ — install / uninstall / update (v0.3)
+
+`open31/install/install.sh` (with `uninstall.sh` + `update.sh`) installs
+real files — **never extract-and-run**:
+
+1. AppImage → `$PREFIX/Open31-x86_64.AppImage`
+   (system `$PREFIX=/opt/open31`, user `$PREFIX=~/.local/share/open31`).
+2. Session script → `$PREFIX/bin/open31-session` (execs the AppImage
+directly; no launcher).
+3. XSession entry → `xsessions/open31-session.desktop` (GDM/LightDM/SDDM/LXDM).
+4. Application entry → `applications/open31.desktop` (`Exec=` points at
+the AppImage itself).
+5. Icon → hicolor + desktop/icon cache refresh.
+6. **No root → automatic user install** (`~/.local/...`) — the owner
+requirement "if install runs without root it must install for the user".
 
 For display-manager / startx integration, see `docs/INSTALL.md`.
 

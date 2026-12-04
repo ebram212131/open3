@@ -1,0 +1,83 @@
+            ;-- entry0:
+            0000:28d3     xor   bp, bp
+            0000:28d5     push  bp
+            0000:28d6     call  far 0x0000:0xffff
+            0000:28db     or    ax, ax
+        ,=< 0000:28dd     jz    0x2944
+        |   0000:28df     mov   word [0x4be], es
+        |   0000:28e3     add   cx, 0x100
+       ,==< 0000:28e7     jb    0x2944
+       ||   0000:28e9     mov   word [0x490], cx
+       ||   0000:28ed     mov   word [0x492], si
+       ||   0000:28f1     mov   word [0x494], di
+       ||   0000:28f5     mov   word [0x496], bx
+       ||   0000:28f9     mov   word [0x498], es
+       ||   0000:28fd     mov   word [0x49a], dx
+       ||   0000:2901     call  far 0x0000:0xffff
+       ||   0000:2906     call  far 0x0000:0xffff
+       ||   0000:290b     call  far 0x0000:0xffff
+       ||   0000:2910     xor   ax, ax
+       ||   0000:2912     push  ax
+       ||   0000:2913     call  far 0x0000:0xffff
+       ||   0000:2918     push  word [0x494]
+       ||   0000:291c     call  far 0x0000:0xffff
+       ||   0000:2921     or    ax, ax
+      ,===< 0000:2923     jz    0x2944
+      |||   0000:2925     push  word [0x494]
+      |||   0000:2929     push  word [0x492]
+      |||   0000:292d     push  word [0x498]
+      |||   0000:2931     push  word [0x496]
+      |||   0000:2935     push  word [0x49a]
+      |||   0000:2939     call  far 0x0000:0xffff
+      |||   0000:293e     push  ax
+      |||   0000:293f     call  far 0x0000:0xffff
+      ```-> 0000:2944     mov   al, 0xff
+            0000:2946     push  ax
+            0000:2947     call  far 0x0000:0xffff
+            ;-- entry109:
+        ,=< 0000:294c     jmp   0x2f26                                 ; RELOC 32 
+        |   0000:294f ~   add   byte [di-0x75], dl                     ; RELOC 32 
+        |   ;-- entry108:
+        |   0000:2950     push  bp                                     ; RELOC 32 
+        |   0000:2951     mov   bp, sp
+        |   0000:2953     push  di
+        |   0000:2954     push  si
+        |   0000:2955     push  bx
+        |   0000:2956     xor   di, di
+        |   0000:2958     mov   ax, word [bp+0x08]
+        |   0000:295b     or    ax, ax
+       ,==< 0000:295d     jnl   0x2970
+       ||   0000:295f     inc   di
+       ||   0000:2960     mov   dx, word [bp+0x06]
+       ||   0000:2963     neg   ax
+       ||   0000:2965     neg   dx
+       ||   0000:2967     sbb   ax, 0x00
+       ||   0000:296a     mov   word [bp+0x08], ax
+       ||   0000:296d     mov   word [bp+0x06], dx
+       `--> 0000:2970     mov   ax, word [bp+0x0c]
+        |   0000:2973     or    ax, ax
+       ,==< 0000:2975     jnl   0x2988
+       ||   0000:2977     inc   di
+       ||   0000:2978     mov   dx, word [bp+0x0a]
+       ||   0000:297b     neg   ax
+       ||   0000:297d     neg   dx
+       ||   0000:297f     sbb   ax, 0x00
+       ||   0000:2982     mov   word [bp+0x0c], ax
+       ||   0000:2985     mov   word [bp+0x0a], dx
+       `--> 0000:2988     or    ax, ax
+       ,==< 0000:298a     jnz   0x29a1
+       ||   0000:298c     mov   cx, word [bp+0x0a]
+       ||   0000:298f     mov   ax, word [bp+0x08]
+       ||   0000:2992     xor   dx, dx
+       ||   0000:2994     div   cx
+       ||   0000:2996     mov   bx, ax
+       ||   0000:2998     mov   ax, word [bp+0x06]
+       ||   0000:299b     div   cx
+       ||   0000:299d     mov   dx, bx
+      ,===< 0000:299f     jmp   0x29d9
+      |`--> 0000:29a1     mov   bx, ax
+      | |   0000:29a3     mov   cx, word [bp+0x0a]
+      | |   0000:29a6     mov   dx, word [bp+0x08]
+      | |   0000:29a9     mov   ax, word [bp+0x06]
+      | |   0000:29ac     shr   bx, 0x01
+      | |   0000:29ae     rcr   cx, 0x01

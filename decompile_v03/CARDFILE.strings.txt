@@ -1,0 +1,106 @@
+     paddr      vaddr len size section type  string                                           
+----------------------------------------------------------------------------------------------
+0x00003412 0x00003412   5    6         ascii Modem
+0x00003418 0x00003418   6    7         ascii Prefix
+0x0000341f 0x0000341f   9   10         ascii UsePrefix
+0x00003429 0x00003429   5    6         ascii Modem
+0x0000342f 0x0000342f   6    7         ascii Prefix
+0x00003438 0x00003438   9   10         ascii UsePrefix
+0x00003444 0x00003444   9   10         ascii UsePrefix
+0x00003452 0x00003452   8    9         ascii COM1,T,2
+0x0000345c 0x0000345c   6    7         ascii m\ro\rq\r
+0x00003468 0x00003468   4    5         ascii COMx
+0x0000346d 0x0000346d   5    6         ascii ATH0\r
+0x00003473 0x00003473   5    6         ascii COMx:
+0x00003479 0x00003479   9   10         ascii 300,n,8,1
+0x00003483 0x00003483   5    6         ascii Ports
+0x00003489 0x00003489   4    5         ascii ATDx
+0x0000348e 0x0000348e   7    8         ascii Package
+0x00003498 0x00003498   5    6         ascii %s.%s
+0x0000349e 0x0000349e   4    5         ascii "%s"
+0x000034a3 0x000034a3   4    5         ascii "%s"
+0x000034a8 0x000034a8   4    5         ascii "%s"
+0x000034ae 0x000034ae  31   32         ascii %s\protocol\StdFileEditing\verb
+0x000034e8 0x000034e8   8    9         ascii Cardfile
+0x000034f2 0x000034f2   4    5         ascii Card
+0x000034f8 0x000034f8   7    8         ascii Windows
+0x00003500 0x00003500   6    7         ascii Device
+0x00003508 0x00003508   8    9         ascii Cardfile
+0x0000351a 0x0000351a  19   20         ascii commdlg_FindReplace
+0x0000352e 0x0000352e  12   13         ascii commdlg_help
+0x0000353b 0x0000353b   7    8         ascii DISPLAY
+0x00003543 0x00003543  10   11         ascii ObjectLink
+0x0000354e 0x0000354e   6    7         ascii Native
+0x00003555 0x00003555   9   10         ascii OwnerLink
+0x00003560 0x00003560   7    8         ascii listbox
+0x00003568 0x00003568   6    7         ascii static
+0x0000356f 0x0000356f   6    7         ascii static
+0x00003576 0x00003576   9   10         ascii scrollbar
+0x00003594 0x00003594   4    5         ascii edit
+0x000035a2 0x000035a2   8    9         ascii SaveName
+0x000035ae 0x000035ae   6    7         ascii Static
+0x000035b6 0x000035b6  14   15         ascii StdFileEditing
+0x000035c8 0x000035c8  33   34         ascii %s\protocol\StdFileEditing\server
+0x000035ea 0x000035ea  14   15         ascii RegisterPenApp
+0x000035fc 0x000035fc   4    5         ascii intl
+0x00003602 0x00003602   8    9         ascii iMeasure
+0x00003618 0x00003618   5    6         ascii %d %s
+0x0000361f 0x0000361f   7    8         ascii %s - %s
+0x00003627 0x00003627   6    7         ascii M/d/yy
+0x0000362e 0x0000362e   6    7         ascii d/M/yy
+0x00003635 0x00003635   6    7         ascii yy/M/d
+0x0000363c 0x0000363c   7    8         ascii M/dd/yy
+0x00003644 0x00003644   7    8         ascii dd/M/yy
+0x0000364c 0x0000364c   7    8         ascii yy/M/dd
+0x00003654 0x00003654   7    8         ascii MM/d/yy
+0x0000365c 0x0000365c   7    8         ascii d/MM/yy
+0x00003664 0x00003664   7    8         ascii yy/MM/d
+0x0000366c 0x0000366c   8    9         ascii MM/dd/yy
+0x00003675 0x00003675   8    9         ascii dd/MM/yy
+0x0000367e 0x0000367e   8    9         ascii yy/MM/dd
+0x00003687 0x00003687   8    9         ascii M/d/yyyy
+0x00003690 0x00003690   8    9         ascii d/M/yyyy
+0x00003699 0x00003699   8    9         ascii yyyy/M/d
+0x000036a2 0x000036a2   9   10         ascii M/dd/yyyy
+0x000036ac 0x000036ac   9   10         ascii dd/M/yyyy
+0x000036b6 0x000036b6   9   10         ascii yyyy/M/dd
+0x000036c0 0x000036c0   9   10         ascii MM/d/yyyy
+0x000036ca 0x000036ca   9   10         ascii d/MM/yyyy
+0x000036d4 0x000036d4   9   10         ascii yyyy/MM/d
+0x000036de 0x000036de  10   11         ascii MM/dd/yyyy
+0x000036e9 0x000036e9  10   11         ascii dd/MM/yyyy
+0x000036f4 0x000036f4  10   11         ascii yyyy/MM/dd
+0x000036ff 0x000036ff   5    6         ascii iDate
+0x00003707 0x00003707   5    6         ascii sDate
+0x0000370d 0x0000370d   6    7         ascii d/M/yy
+0x00003714 0x00003714  10   11         ascii sShortDate
+0x00003722 0x00003722   5    6         ascii s1159
+0x0000372b 0x0000372b   5    6         ascii s2359
+0x00003731 0x00003731   5    6         ascii iTime
+0x00003739 0x00003739   5    6         ascii sTime
+0x0000373f 0x0000373f   7    8         ascii iTLzero
+0x00003749 0x00003749   8    9         ascii sDecimal
+0x00003794 0x00003794   8    9         ascii sDecimal
+0x000037a5 0x000037a5   8    9         ascii %d%c%02d
+0x000037c4 0x000037c4   9   10         ascii Clipboard
+0x000037ce 0x000037ce   4    5         ascii Undo
+0x000037d3 0x000037d3   6    7         ascii BITMAP
+0x000037e6 0x000037e6   4    5         ascii Edit
+0x000037ee 0x000037ee   4    5         ascii %02d
+0x000037f6 0x000037f6  10   11         ascii %s%c%02d%s
+0x00003801 0x00003801   4    5         ascii %02d
+0x00003809 0x00003809   4    5         ascii %02d
+0x00003811 0x00003811   4    5         ascii %04d
+0x00003816 0x00003816  10   11         ascii %s%c%s%c%s
+0x00003821 0x00003821  10   11         ascii %s%c%s%c%s
+0x0000382c 0x0000382c  10   11         ascii %s%c%s%c%s
+0x0000384e 0x0000384e   6    7         ascii d/M/yy
+0x0000386e 0x0000386e   5    6         ascii %s %s
+0x00003876 0x00003876  17   18         ascii ValidateFileWrite
+0x0000389c 0x0000389c  13   14         ascii _C_FILE_INFO=
+0x00003914 0x00003914  24   25         ascii <<NMSG>>C RUNTIME ERROR 
+0x0000392f 0x0000392f  25   26         ascii R6000\r\n- stack overflow\r\n
+0x0000394b 0x0000394b  30   31         ascii R6003\r\n- integer divide by 0\r\n
+0x0000396c 0x0000396c  43   44         ascii R6009\r\n- not enough space for environment\r\n
+0x0000399f 0x0000399f  15   16         ascii run-time error 
+0x000039b1 0x000039b1  44   45         ascii R6002\r\n- floating-point support not loaded\r\n

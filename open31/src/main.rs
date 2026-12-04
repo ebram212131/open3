@@ -6,9 +6,11 @@ mod apps;
 mod audio;
 mod file_assoc;
 mod kbdlayout;
+mod nvidia;
 mod progman;
 mod settings;
 mod shell;
+mod shortcuts;
 mod systray;
 mod winfile;
 mod wm;
@@ -105,6 +107,11 @@ fn main() {
         let act_run = gio::SimpleAction::new("run-dialog", None);
         act_run.connect_activate(|_, _| run_dialog());
         app.add_action(&act_run);
+
+        // ---- File→New… (v0.3): create a shortcut as a real .desktop file ----
+        let act_new = gio::SimpleAction::new("new-item", None);
+        act_new.connect_activate(|_, _| progman::new_item_dialog());
+        app.add_action(&act_new);
 
         let act_exit = gio::SimpleAction::new("exit-windows", None);
         act_exit.connect_activate(|_, _| shutdown_dialog());
@@ -283,6 +290,17 @@ fn run_dialog() {
     let entry = Entry::new();
     a11y::set_label(&entry, "Program to run; type a Linux command");
     boxv.append(&entry);
+    // ---- v0.3: "Run with NVIDIA GPU" checkbox, ONLY when nvidia-smi exists
+    let nvidia_cb = CheckButton::with_label(crate::nvidia::MENU_LABEL);
+    let nvidia_ok = nvidia::available();
+    if nvidia_ok {
+        a11y::set_label(
+            &nvidia_cb,
+            "Run with NVIDIA GPU using PRIME render offload",
+        );
+        crate::a11y::announce("NVIDIA GPU detected; Run with NVIDIA available");
+        boxv.append(&nvidia_cb);
+    }
     content.set_margin_top(10);
     content.set_margin_bottom(10);
     content.set_margin_start(10);
@@ -291,18 +309,30 @@ fn run_dialog() {
     entry.grab_focus();
     let dlg2 = dlg.clone();
     let e2 = entry.clone();
+    let nv2 = nvidia_cb.clone();
     entry.connect_activate(move |_| {
         let cmd = e2.text().trim().to_string();
         if !cmd.is_empty() {
+            let cmd = if nv2.is_active() {
+                nvidia::wrap_command(&cmd)
+            } else {
+                cmd
+            };
             progman::launch_external(&cmd);
         }
         dlg2.destroy();
     });
     let e3 = entry.clone();
+    let nv3 = nvidia_cb.clone();
     dlg.connect_response(move |d, r| {
         if r == ResponseType::Ok {
             let cmd = e3.text().trim().to_string();
             if !cmd.is_empty() {
+                let cmd = if nv3.is_active() {
+                    nvidia::wrap_command(&cmd)
+                } else {
+                    cmd
+                };
                 progman::launch_external(&cmd);
             }
         }
@@ -475,7 +505,7 @@ fn about_dialog() {
             DialogFlags::MODAL,
             MessageType::Info,
             ButtonsType::Ok,
-            "Open31 0.2.0\n\nA Windows 3.1-style desktop for Linux, built from real\nreverse engineering of the Windows 3.11 retail binaries\n(PROGMAN.EXE, WINFILE.EXE, KRNL386.EXE, CARDFILE.EXE,\nWRITE.EXE) using REA, rizin and Ghidra.\n\nRust + GTK4 (gtk4-rs) - sounds and icons extracted\nfrom the original floppy images.\n\nNew in 0.2: Display/Keyboard/Mouse/Network panels,\nCardfile (.CRD) + Write (.WRI) ports, system tray\nwith network status, Win+Space layout announcement,\nfile associations + Open With, Linux program groups\n(Internet / Games / Programming / Preferences / Office /\nMultimedia), Desktop Shortcuts group, Log Off menu.",
+            "Open31 0.3.0\n\nA Windows 3.1-style desktop for Linux, built from real\nreverse engineering of the Windows 3.11 retail binaries\n(PROGMAN.EXE, WINFILE.EXE, KRNL386.EXE, CARDFILE.EXE,\nWRITE.EXE) using REA, rizin and Ghidra.\n\nRust + GTK4 (gtk4-rs) - sounds and icons extracted\nfrom the original floppy images.\n\nNew in 0.3: Desktop Shortcuts group shows the .desktop\nfiles of GNOME/KDE/MATE and friends, new shortcuts are\nsaved as real .desktop files (File - New...), Run dialog\nand File Manager gain Run with NVIDIA GPU (when nvidia-smi\nis present), FUSE 3 AppImage packaging, installer with\ninstall/uninstall/update and automatic user fallback.\n\nNew in 0.2: Display/Keyboard/Mouse/Network panels,\nCardfile (.CRD) + Write (.WRI) ports, system tray\nwith network status, Win+Space layout announcement,\nfile associations + Open With, Linux program groups\n(Internet / Games / Programming / Preferences / Office /\nMultimedia), Desktop Shortcuts group, Log Off menu.",
         );
         dlg.set_title(Some("About Open31"));
         dlg.connect_response(|d, _r| d.destroy());

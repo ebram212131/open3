@@ -1,0 +1,82 @@
+            ;-- entry0:
+            0000:2f33     xor   bp, bp
+            0000:2f35     push  bp
+            0000:2f36     call  far 0x0000:0xffff
+            0000:2f3b     or    ax, ax
+        ,=< 0000:2f3d     jz    0x2fa4
+        |   0000:2f3f     mov   word [0x34e], es
+        |   0000:2f43     add   cx, 0x100
+       ,==< 0000:2f47     jb    0x2fa4
+       ||   0000:2f49     mov   word [0x320], cx
+       ||   0000:2f4d     mov   word [0x322], si
+       ||   0000:2f51     mov   word [0x324], di
+       ||   0000:2f55     mov   word [0x326], bx
+       ||   0000:2f59     mov   word [0x328], es
+       ||   0000:2f5d     mov   word [0x32a], dx
+       ||   0000:2f61     call  far 0x0000:0xffff
+       ||   0000:2f66     call  far 0x0000:0xffff
+       ||   0000:2f6b     call  far 0x0000:0xffff
+       ||   0000:2f70     xor   ax, ax
+       ||   0000:2f72     push  ax
+       ||   0000:2f73     call  far 0x0000:0xffff
+       ||   0000:2f78     push  word [0x324]
+       ||   0000:2f7c     call  far 0x0000:0xffff
+       ||   0000:2f81     or    ax, ax
+      ,===< 0000:2f83     jz    0x2fa4
+      |||   0000:2f85     push  word [0x324]
+      |||   0000:2f89     push  word [0x322]
+      |||   0000:2f8d     push  word [0x328]
+      |||   0000:2f91     push  word [0x326]
+      |||   0000:2f95     push  word [0x32a]
+      |||   0000:2f99     call  far 0x0000:0xffff
+      |||   0000:2f9e     push  ax
+      |||   0000:2f9f     call  far 0x0000:0xffff
+      ```-> 0000:2fa4     mov   al, 0xff
+            0000:2fa6     push  ax
+            0000:2fa7     call  far 0x0000:0xffff
+            ;-- entry60:
+            0000:2fac     mov   ax, ds                                 ; RELOC 32 
+            0000:2fae     nop
+            0000:2faf     inc   bp
+            0000:2fb0     push  bp
+            0000:2fb1     mov   bp, sp
+            0000:2fb3     push  ds
+            0000:2fb4     mov   ds, ax
+            0000:2fb6     mov   word [0x373], ds
+            0000:2fba     mov   ax, 0x3500
+            0000:2fbd     test  word cs:[0x11], 0x01
+        ,=< 0000:2fc4     jz    0x2fcd
+        |   0000:2fc6     call  far 0x0000:0xffff
+       ,==< 0000:2fcb     jmp   0x2fcf
+       |`-> 0000:2fcd     int   0x21
+       `--> 0000:2fcf     mov   word [0x33a], bx
+            0000:2fd3     mov   word [0x33c], es
+            0000:2fd7     push  cs
+            0000:2fd8     pop   ds
+            0000:2fd9     mov   ax, 0x2500
+            0000:2fdc     mov   dx, 0xa34
+            0000:2fdf     test  word cs:[0x11], 0x01
+        ,=< 0000:2fe6     jz    0x2fef
+        |   0000:2fe8     call  far 0x0000:0x00a7                      ; 0xa7
+       ,==< 0000:2fed     jmp   0x2ff1
+       |`-> 0000:2fef     int   0x21
+       `--> 0000:2ff1     push  ss
+            0000:2ff2     pop   ds
+            0000:2ff3     mov   cx, word [0x7fe]                       ; [0x7fe:2]=0x6544
+        ,=< 0000:2ff7     jcxz  0x3027
+        |   0000:2ff9     mov   es, word [0x34e]                       ; [0x34e:2]=0
+        |   0000:2ffd     mov   si, word es:[0x2c]
+        |   0000:3002     lds   ax, dword [0x800]
+        |   0000:3006     mov   dx, ds
+        |   0000:3008     xor   bx, bx
+        |   0000:300a     call  far dword ss:[0x7fc]
+       ,==< 0000:300f     jnb   0x3016
+       ||   0000:3011     push  ss
+       ||   0000:3012     pop   ds
+      ,===< 0000:3013     jmp   entry82
+      |`--> 0000:3016     lds   ax, dword ss:[0x804]
+      | |   0000:301b     mov   dx, ds
+      | |   0000:301d     mov   bx, 0x03
+      | |   0000:3020     call  far dword ss:[0x7fc]
+      | |   0000:3025     push  ss
+      | |   0000:3026     pop   ds

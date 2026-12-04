@@ -1,0 +1,205 @@
+     paddr      vaddr len size section type    string                                            
+-------------------------------------------------------------------------------------------------
+0x00003fba 0x00003fba   4    5         ascii   boot
+0x00003fc0 0x00003fc0  10   11         ascii   SYSTEM.INI
+0x00003fcc 0x00003fcc   9   10         ascii   SETUP.INF
+0x00003fd6 0x00003fd6  12   13         ascii   SCRNSAVE.EXE
+0x00003fec 0x00003fec   7    8         ascii   windows
+0x00003ff4 0x00003ff4   6    7         ascii   colors
+0x00003ffc 0x00003ffc   7    8         ascii   devices
+0x00004004 0x00004004   5    6         ascii   fonts
+0x0000400a 0x0000400a   5    6         ascii   ports
+0x00004010 0x00004010   4    5         ascii   intl
+0x00004016 0x00004016   7    8         ascii   Desktop
+0x0000401e 0x0000401e   4    5         ascii   .FOT
+0x00004024 0x00004024   8    9         ascii   TrueType
+0x0000402e 0x0000402e   7   14         utf16le LT\djpv
+0x00004046 0x00004046  11   12         ascii   control.hlp
+0x00004052 0x00004052  12   13         ascii   printman.hlp
+0x00004060 0x00004060   9   10         ascii   CplApplet
+0x0000410e 0x0000410e   4    5         ascii   %s%s
+0x00004113 0x00004113  11   12         ascii   control.ini
+0x0000411f 0x0000411f   4    5         ascii   %s%s
+0x00004124 0x00004124   9   10         ascii   ShellHelp
+0x0000412e 0x0000412e  12   13         ascii   commdlg_help
+0x0000413b 0x0000413b  18   19         ascii   commdlg_FileNameOK
+0x0000414e 0x0000414e   5    6         ascii   MOUSE
+0x00004170 0x00004170   7    8         ascii   cpArrow
+0x00004178 0x00004178  10   11         ascii   Background
+0x00004183 0x00004183  12   13         ascii   AppWorkspace
+0x00004190 0x00004190   6    7         ascii   Window
+0x00004197 0x00004197  10   11         ascii   WindowText
+0x000041a2 0x000041a2   4    5         ascii   Menu
+0x000041a7 0x000041a7   8    9         ascii   MenuText
+0x000041b0 0x000041b0  11   12         ascii   ActiveTitle
+0x000041bc 0x000041bc  13   14         ascii   InactiveTitle
+0x000041ca 0x000041ca   9   10         ascii   TitleText
+0x000041d4 0x000041d4  12   13         ascii   ActiveBorder
+0x000041e1 0x000041e1  14   15         ascii   InactiveBorder
+0x000041f0 0x000041f0  11   12         ascii   WindowFrame
+0x000041fc 0x000041fc   9   10         ascii   Scrollbar
+0x00004206 0x00004206  10   11         ascii   ButtonFace
+0x00004211 0x00004211  12   13         ascii   ButtonShadow
+0x0000421e 0x0000421e  10   11         ascii   ButtonText
+0x00004229 0x00004229   8    9         ascii   GrayText
+0x00004232 0x00004232   7    8         ascii   Hilight
+0x0000423a 0x0000423a  11   12         ascii   HilightText
+0x00004246 0x00004246  17   18         ascii   InactiveTitleText
+0x00004258 0x00004258  13   14         ascii   ButtonHilight
+0x00004266 0x00004266   7    8         ascii   DISPLAY
+0x00004304 0x00004304   4    8         utf16le @@@@
+0x00004382 0x00004382   5   10         utf16le \t\n\v\f\r
+0x000043ec 0x000043ec  13   14         ascii   color schemes
+0x000043fa 0x000043fa   7    8         ascii   current
+0x00004402 0x00004402  13   14         ascii   Custom Colors
+0x00004412 0x00004412   6    7         ascii   OEMBIN
+0x0000441a 0x0000441a   6    7         ascii   ColorA
+0x00004424 0x00004424   4    5         ascii   %lX,
+0x00004438 0x00004438   4    5         ascii   %lX,
+0x0000443d 0x0000443d   6    7         ascii   FFFFFF
+0x00004444 0x00004444   4    5         ascii   %lX,
+0x00004449 0x00004449   8    9         ascii   0,ffffff
+0x000044c4 0x000044c4   8    9         ascii   TTEnable
+0x000044ce 0x000044ce   6    7         ascii   TTOnly
+0x000044db 0x000044db   4    5         ascii   .fon
+0x000044e0 0x000044e0  16   17         ascii   AaBbCcXxYyZz 123
+0x000044f4 0x000044f4   7    8         ascii   fontdir
+0x000044fc 0x000044fc   4    4         ascii   SZDD
+0x00004505 0x00004505   7    8         ascii   %s (%s)
+0x0000450d 0x0000450d   7    8         ascii   FONTRES
+0x00004528 0x00004528  10   11         ascii   %s%s%s%s%s
+0x00004534 0x00004534   8    9         ascii   iCountry
+0x0000453d 0x0000453d   5    6         ascii   iDate
+0x00004543 0x00004543   5    6         ascii   iTime
+0x00004549 0x00004549   7    8         ascii   iTLZero
+0x00004551 0x00004551   9   10         ascii   iCurrency
+0x0000455b 0x0000455b  11   12         ascii   iCurrDigits
+0x00004567 0x00004567   8    9         ascii   iNegCurr
+0x00004570 0x00004570   6    7         ascii   iLzero
+0x00004577 0x00004577   7    8         ascii   iDigits
+0x0000457f 0x0000457f   8    9         ascii   iMeasure
+0x00004588 0x00004588   5    6         ascii   s1159
+0x0000458e 0x0000458e   5    6         ascii   s2359
+0x00004594 0x00004594   9   10         ascii   sCurrency
+0x0000459e 0x0000459e   9   10         ascii   sThousand
+0x000045a8 0x000045a8   8    9         ascii   sDecimal
+0x000045b1 0x000045b1   5    6         ascii   sDate
+0x000045b7 0x000045b7   5    6         ascii   sTime
+0x000045bd 0x000045bd   5    6         ascii   sList
+0x000045c3 0x000045c3  10   11         ascii   sShortDate
+0x000045ce 0x000045ce   9   10         ascii   sLongDate
+0x000045d8 0x000045d8   9   10         ascii   sLanguage
+0x000045e2 0x000045e2   8    9         ascii   sCountry
+0x000045eb 0x000045eb   9   10         ascii   iDayLzero
+0x000045f5 0x000045f5   9   10         ascii   iMonLzero
+0x000045ff 0x000045ff   8    9         ascii   iCentury
+0x00004608 0x00004608   4    5         ascii   %s%s
+0x0000460d 0x0000460d   5    6         ascii   %s %s
+0x00004613 0x00004613   6    7         ascii   (%s%s)
+0x0000461a 0x0000461a   5    6         ascii   -%s%s
+0x00004620 0x00004620   5    6         ascii   %s-%s
+0x00004626 0x00004626   5    6         ascii   %s%s-
+0x0000462c 0x0000462c   6    7         ascii   (%s%s)
+0x00004633 0x00004633   5    6         ascii   -%s%s
+0x00004639 0x00004639   5    6         ascii   %s-%s
+0x0000463f 0x0000463f   5    6         ascii   %s%s-
+0x00004645 0x00004645   6    7         ascii   -%s %s
+0x0000464c 0x0000464c   6    7         ascii   -%s %s
+0x00004653 0x00004653   6    7         ascii   %s %s-
+0x00004662 0x00004662   4    5         ascii   %s 1
+0x00004667 0x00004667   4    5         ascii   1 %s
+0x0000466c 0x0000466c   8    9         ascii   keyboard
+0x00004676 0x00004676  15   16         ascii   keyboard.tables
+0x00004686 0x00004686   4    5         ascii   %02d
+0x000046d8 0x000046d8   5   20         utf32le ,./:,
+0x000046ec 0x000046ec  19   20         ascii   dddd, MMMM dd, yyyy
+0x0000473c 0x0000473c   6    7         ascii   M/d/yy
+0x00004798 0x00004798  13   14         ascii   Other Country
+0x000047dc 0x000047dc   5   20         utf32le ,./:,
+0x000047f0 0x000047f0  18   19         ascii   dddd, MMMM d, yyyy
+0x00004840 0x00004840   6    7         ascii   M/d/yy
+0x000048f0 0x000048f0  19   20         ascii   %02d%s%02d%s%02d %s
+0x00004904 0x00004904  17   18         ascii   %d%s%02d%s%02d %s
+0x00004916 0x00004916   8    9         ascii   1%s234%s
+0x0000491f 0x0000491f  10   11         ascii   %s%s%s%s%s
+0x0000492a 0x0000492a  17   18         ascii   %s%s %s%s %s%s %s
+0x00004940 0x00004940   7    8         ascii   country
+0x00004948 0x00004948   8    9         ascii   language
+0x00004951 0x00004951  12   13         ascii   language.dll
+0x0000495e 0x0000495e  16   17         ascii   boot.description
+0x0000496f 0x0000496f   4    5         ascii   type
+0x00004974 0x00004974   5    6         ascii   nodll
+0x0000497a 0x0000497a   6    7         ascii   usadll
+0x00004981 0x00004981  12   13         ascii   keyboard.dll
+0x0000498e 0x0000498e   8    9         ascii   NewTable
+0x0000499e 0x0000499e  11   12         ascii   00:00-11:59
+0x000049aa 0x000049aa  11   12         ascii   12:00-23:59
+0x000049b6 0x000049b6  11   12         ascii   00:00-23:59
+0x000049c2 0x000049c2  11   12         ascii   00:00-11:59
+0x000049ce 0x000049ce  11   12         ascii   12:00-23:59
+0x000049da 0x000049da  11   12         ascii   00:00-23:59
+0x000049e6 0x000049e6   8    9         ascii   KEYBOARD
+0x000049ef 0x000049ef   8    9         ascii   SetSpeed
+0x000049f8 0x000049f8  16   17         ascii   DoubleClickSpeed
+0x00004a09 0x00004a09  16   17         ascii   SwapMouseButtons
+0x00004a1a 0x00004a1a   8    9         ascii   Previous
+0x00004a24 0x00004a24   7    8         ascii   Network
+0x00004a89 0x00004a89  23   24         ascii   %d %d %d %d %d %d %d %d
+0x00004aad 0x00004aad   9   10         ascii   IWLIB.DLL
+0x00004ab7 0x00004ab7   8    9         ascii   SCRNSAVE
+0x00004ae1 0x00004ae1   4    5         ascii   ,1.5
+0x00004af1 0x00004af1   4    5         ascii   Even
+0x00004afa 0x00004afa   4    5         ascii   None
+0x00004aff 0x00004aff   4    5         ascii   Mark
+0x00004b04 0x00004b04   5    6         ascii   Space
+0x00004b16 0x00004b16  10   11         ascii   Xon / Xoff
+0x00004b21 0x00004b21   8    9         ascii   Hardware
+0x00004b2a 0x00004b2a   4    5         ascii   None
+0x00004b34 0x00004b34   6    7         ascii   386Enh
+0x00004b3c 0x00004b3c   9   10         ascii   COM%dBase
+0x00004b46 0x00004b46   8    9         ascii   COM%dIrq
+0x00004b50 0x00004b50   5    6         ascii   COM1:
+0x00004b56 0x00004b56  33   34         ascii    \v#\v&\v)\v,\v/\v2\v5\v8\v;\v>\vA\vF\vI\vL\vO\vn
+0x00004b94 0x00004b94  22   22         ascii   Q\vV\vZ\v_\vd\vj\vl\vn\vr\vt\vv\v
+0x00004bb8 0x00004bb8   4    5         ascii   03F8
+0x00004bbd 0x00004bbd   4    5         ascii   02F8
+0x00004bc2 0x00004bc2   4    5         ascii   03E8
+0x00004bc7 0x00004bc7   4    5         ascii   02E8
+0x00004bcc 0x00004bcc   4    5         ascii   02E0
+0x00004bd3 0x00004bd3   4    5         ascii   %04X
+0x00004bdf 0x00004bdf  17   18         ascii   \f"\f'\f,\f1\fDosPrint
+0x00004bf2 0x00004bf2  11   12         ascii   CONTROL.INF
+0x00004bfe 0x00004bfe   4    5         ascii   .DRV
+0x00004c0c 0x00004c0c   6    7         ascii   button
+0x00004c1e 0x00004c1e   6    7         ascii   %s%s%s
+0x00004c25 0x00004c25   6    7         ascii   %s%s%s
+0x00004c2c 0x00004c2c   6    7         ascii   %s%s%s
+0x00004c33 0x00004c33   7    8         ascii   listbox
+0x00004c3b 0x00004c3b   5    6         ascii   %s\t%s
+0x00004c48 0x00004c48  12   13         ascii   PrinterPorts
+0x00004c56 0x00004c56   6    7         ascii   device
+0x00004c66 0x00004c66   7    8         ascii   spooler
+0x00004c6e 0x00004c6e  12   13         ascii   oemsetup.inf
+0x00004c7b 0x00004c7b  13   14         ascii   EXTDEVICEMODE
+0x00004c89 0x00004c89  10   11         ascii   DEVICEMODE
+0x00004c94 0x00004c94  10   11         ascii   DevInstall
+0x00004c9f 0x00004c9f  11   12         ascii   pscript.drv
+0x00004caf 0x00004caf   9   10         ascii   io.device
+0x00004cb9 0x00004cb9   5    6         ascii   LPT1:
+0x00004cbf 0x00004cbf  24   25         ascii   DeviceNotSelectedTimeout
+0x00004cd8 0x00004cd8  24   25         ascii   TransmissionRetryTimeout
+0x00004cf1 0x00004cf1   9   10         ascii   ,%s,%d,%d
+0x00004cff 0x00004cff   8    9         ascii   %s,%s,%s
+0x00004d08 0x00004d08   9   10         ascii   io.device
+0x00004d12 0x00004d12   5    6         ascii   DDRV 
+0x00004d18 0x00004d18  12   13         ascii   %s,"%s","%s"
+0x00004d25 0x00004d25  38   39         ascii   %sPSCRIPT.DRV,%s,"%s","DEVICESPECIFIC"
+0x00004d4c 0x00004d4c   5    6         ascii   *.DR?
+0x00004d52 0x00004d52   5    6         ascii   *.WP?
+0x00004d60 0x00004d60  12   13         ascii   io.dependent
+0x00004d6d 0x00004d6d   4    5         ascii    :%d
+0x00004d72 0x00004d72  11   12         ascii   PSCRIPT.DRV
+0x00004d9e 0x00004d9e   5    6         ascii   Disks
+0x00004da4 0x00004da4   8    9         ascii   OEMDisks
+0x00004db2 0x00004db2   9   10         ascii   installed
+0x00004dbe 0x00004dbe  11   12         ascii   *.dr?;*.wp?

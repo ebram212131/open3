@@ -1,0 +1,85 @@
+            ;-- entry0:
+            ;-- segment.code_seg_34:
+            0000:0220     push  ds                                     ; RELOC 16  ; [00] -rwx segment size 535 named code_seg_34
+            0000:0221     push  di
+            0000:0222     push  cx
+            0000:0223     push  es
+            0000:0224     push  si
+        ,=< 0000:0225     jcxz  0x231
+        |   0000:0227     push  0x00
+        |   0000:0229     push  0x00
+        |   0000:022b     push  cx
+        |   0000:022c     call  far 0x0000:0xffff
+        `-> 0000:0231     call  0x23c
+            0000:0234     pop   ds
+            0000:0235     ret   far
+            ;-- entry2:
+            ;-- WEP:
+            0000:0236     mov   ax, 0x01
+            0000:0239     ret   far 0x02
+            0000:023c     push  bp
+            0000:023d     mov   bp, sp
+            0000:023f     mov   word [0x16], 0x64                      ; 'd'
+                                                                       ; [0x64:2]=0x7220 ; " run in DOS mode.\r\n$"
+            0000:0245     mov   word [0x1a], 0x02
+            0000:024b     mov   ax, 0x01
+            0000:024e     mov   word [0x18], ax
+            0000:0251     mov   word [0x1c], ax
+            0000:0254     mov   word [0x1e], 0x1401                    ; [0x1401:2]=6
+            0000:025a     mov   word [0x20], 0x00
+            0000:0260     mov   word [0x22], 0x10c                     ; [0x10c:2]=24
+            0000:0266     mov   ax, word [bp+0x0a]
+            0000:0269     mov   word [0x184], ax
+            0000:026c     push  ax
+            0000:026d     push  0x03
+            0000:026f     push  ds
+            0000:0270     push  0xec
+            0000:0273     push  0x20
+            0000:0275     call  far 0x0000:0x0068                      ; 0x68 ; " in DOS mode.\r\n$"
+            0000:027a     push  word [0x184]
+            0000:027e     push  0x04
+            0000:0280     push  ds
+            0000:0281     push  0x186
+            0000:0284     push  0xea
+            0000:0287     call  far 0x0000:0x0079                      ; 0x79
+            0000:028c     push  word [0x184]
+            0000:0290     push  0x05
+            0000:0292     push  ds
+            0000:0293     push  0x142
+            0000:0296     push  0x40                                   ; '@'
+            0000:0298     call  far 0x0000:0x008b                      ; 0x8b
+            0000:029d     push  word [0x184]
+            0000:02a1     push  0x06
+            0000:02a3     push  ds
+            0000:02a4     push  0x44                                   ; 'D'
+            0000:02a7     push  0xa8
+            0000:02aa     call  far 0x0000:0x009c                      ; 0x9c
+            0000:02af     push  word [0x184]
+            0000:02b3     push  0x07
+            0000:02b5     push  ds
+            0000:02b6     push  0x30                                   ; '0'
+            0000:02b9     push  0x10
+            0000:02bb     call  far 0x0000:0x00ad                      ; 0xad
+            0000:02c0     push  word [0x184]
+            0000:02c4     push  0x08
+            0000:02c6     push  ds
+            0000:02c7     push  0x124
+            0000:02ca     push  0x1e
+            0000:02cc     call  far 0x0000:0x00be                      ; 0xbe
+            0000:02d1     push  word [0x184]
+            0000:02d5     push  0x09
+            0000:02d7     push  ds
+            0000:02d8     push  0x10c
+            0000:02db     push  0x18                                   ; "@"
+            0000:02dd     call  far 0x0000:0x0191                      ; 0x191
+            0000:02e2     mov   ax, 0x01
+            0000:02e5     leave
+            0000:02e6     ret   0x08
+            0000:02e9     push  bx
+            0000:02ea     push  0x6c65                                 ; 'el'
+            0000:02ed     insb
+            0000:02ee     dec   ax
+            0000:02ef     insb
+        ,=< 0000:02f1     jo    0x2f3
+        `-> 0000:02f3     push  bp
+            0000:02f4     mov   bp, sp

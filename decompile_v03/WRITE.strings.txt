@@ -1,0 +1,115 @@
+     paddr      vaddr len size section type    string                                                                         
+------------------------------------------------------------------------------------------------------------------------------
+0x00009e6d 0x00009e6d   5    6         ascii   FILE:
+0x00009e73 0x00009e73   4    5         ascii   .DRV
+0x00009e78 0x00009e78   4    5         ascii   %s%s
+0x00009e7d 0x00009e7d  13   14         ascii   ExtDeviceMode
+0x00009e9c 0x00009e9c   5   10         utf16le $0<H`
+0x00009eb0 0x00009eb0   6    7         ascii   KERNEL
+0x00009eda 0x00009eda   8    9         ascii   iMeasure
+0x00009ee3 0x00009ee3   7    8         ascii   iDigits
+0x00009eeb 0x00009eeb   6    7         ascii   iLZero
+0x00009ef2 0x00009ef2  14   15         ascii   RegisterPenApp
+0x00009f01 0x00009f01  14   15         ascii   ProcessWriting
+0x00009f10 0x00009f10  19   20         ascii   PostVirtualKeyEvent
+0x00009f24 0x00009f24   6    7         ascii   TPtoDP
+0x00009f2b 0x00009f2b  14   15         ascii   CorrectWriting
+0x00009f3a 0x00009f3a  17   18         ascii   SymbolToCharacter
+0x00009f62 0x00009f62   6    7         ascii   DTWAIT
+0x00009f78 0x00009f78   5   10         utf16le  ?\aǿǿ blocks=Basic Latin,Latin Extended-B
+0x00009f8a 0x00009f8a   5    6         ascii        
+0x00009f90 0x00009f90   5    6         ascii        
+0x00009f96 0x00009f96   5    6         ascii        
+0x00009f9c 0x00009f9c   5    6         ascii        
+0x00009fa2 0x00009fa2   5    6         ascii        
+0x00009fa8 0x00009fa8   5    6         ascii        
+0x0000a00c 0x0000a00c   4    5         ascii   .WRI
+0x0000a012 0x0000a012   4    5         ascii   .DOC
+0x0000a018 0x0000a018   4    5         ascii   .GLS
+0x0000a01e 0x0000a01e   4    5         ascii   .drv
+0x0000a032 0x0000a032   4    5         ascii   .BKP
+0x0000a038 0x0000a038   4    5         ascii   .BAK
+0x0000a03e 0x0000a03e   7    8         ascii   MSWrite
+0x0000a046 0x0000a046   5    6         ascii   Fontx
+0x0000a050 0x0000a050   7    8         ascii   windows
+0x0000a058 0x0000a058   6    7         ascii   Device
+0x0000a060 0x0000a060   7    8         ascii   devices
+0x0000a068 0x0000a068   6    7         ascii   Backup
+0x0000a070 0x0000a070  12   13         ascii   MSWRITE_MENU
+0x0000a07e 0x0000a07e  11   12         ascii   MSWRITE_DOC
+0x0000a08a 0x0000a08a  13   14         ascii   MSWRITE_RULER
+0x0000a098 0x0000a098  16   17         ascii   MSWRITE_PAGEINFO
+0x0000a0aa 0x0000a0aa  12   13         ascii   ~WRI0000.TMP
+0x0000a0b8 0x0000a0b8   6    7         ascii   System
+0x0000a0c0 0x0000a0c0   8    9         ascii   mw_acctb
+0x0000a0ca 0x0000a0ca   8    9         ascii   NullPort
+0x0000a0d4 0x0000a0d4   7    8         ascii   mwlores
+0x0000a0dc 0x0000a0dc   7    8         ascii   mwhires
+0x0000a0e4 0x0000a0e4   7    8         ascii   mw_icon
+0x0000a0ec 0x0000a0ec   7    8         ascii   mw_menu
+0x0000a0f4 0x0000a0f4   9   10         ascii   ScrollBar
+0x0000a0fe 0x0000a0fe   6    7         ascii   pmscur
+0x0000a106 0x0000a106   6    7         ascii   Modern
+0x0000a10e 0x0000a10e   5    6         ascii   Roman
+0x0000a114 0x0000a114   5    6         ascii   Swiss
+0x0000a11a 0x0000a11a   6    7         ascii   Script
+0x0000a122 0x0000a122  10   11         ascii   Decorative
+0x0000a12e 0x0000a12e   6    7         ascii   \*.WRI
+0x0000a136 0x0000a136   4    5         ascii   intl
+0x0000a13c 0x0000a13c   8    9         ascii   sDecimal
+0x0000a148 0x0000a148   8    9         ascii   iCountry
+0x0000a187 0x0000a187  13   13         ibm037  xxxwvuwW«Dxxx
+0x0000a197 0x0000a197  21   22         ibm037  uwEbbbbbb{bbbbbbbbbwB
+0x0000a410 0x0000a410  78   79         ascii   |d0z}w|d`3Dazgv3{r`3qvv}3qa|ft{g3g|3j|f3qj3Q|q?3Q|q?3Qajr}?3P{z>P{fv}?3r}w3Crg
+0x0000a56a 0x0000a56a   4    5         ascii   USER
+0x0000a57e 0x0000a57e   8    9         ascii   iMeasure
+0x0000a587 0x0000a587   7    8         ascii   iDigits
+0x0000a58f 0x0000a58f   6    7         ascii   iLZero
+0x0000a5f2 0x0000a5f2  23   24         ascii   bad resource id: 0x%x\n\r
+0x0000a61a 0x0000a61a  10   11         ascii   ObjectLink
+0x0000a625 0x0000a625   6    7         ascii   Native
+0x0000a62c 0x0000a62c   9   10         ascii   OwnerLink
+0x0000a686 0x0000a686   8    9         ascii   WINWRITE
+0x0000a68f 0x0000a68f   8    9         ascii   WINWRITE
+0x0000a698 0x0000a698  14   15         ascii   DTINVALIDLINKS
+0x0000a6a7 0x0000a6a7   6    7         ascii   DTWAIT
+0x0000a6c6 0x0000a6c6   6    7         ascii   Static
+0x0000a6cd 0x0000a6cd  14   15         ascii   StdFileEditing
+0x0000a6dc 0x0000a6dc   6    7         ascii   Static
+0x0000a6e6 0x0000a6e6  13   14         ascii   DTINVALIDLINK
+0x0000a6fa 0x0000a6fa  14   15         ascii   StdFileEditing
+0x0000a709 0x0000a709  14   15         ascii   StdFileEditing
+0x0000a718 0x0000a718  14   15         ascii   StdFileEditing
+0x0000a727 0x0000a727   6    7         ascii   Static
+0x0000a72e 0x0000a72e  14   15         ascii   StdFileEditing
+0x0000a73d 0x0000a73d   6    7         ascii   Static
+0x0000a744 0x0000a744  14   15         ascii   StdFileEditing
+0x0000a75e 0x0000a75e   8    9         ascii   DTCREATE
+0x0000a767 0x0000a767  14   15         ascii   StdFileEditing
+0x0000a776 0x0000a776  14   15         ascii   StdFileEditing
+0x0000a785 0x0000a785  14   15         ascii   StdFileEditing
+0x0000a794 0x0000a794   7    8         ascii   Package
+0x0000a79c 0x0000a79c   6    7         ascii   DTPROP
+0x0000a7b2 0x0000a7b2  31   32         ascii   \protocol\StdFileEditing\server
+0x0000a7d2 0x0000a7d2  31   32         ascii   \protocol\StdFileEditing\server
+0x0000a7f5 0x0000a7f5  34   35         ascii   %s\protocol\StdFileEditing\verb\%d
+0x0000a826 0x0000a826  22   23         ascii   commdlg_ShareViolation
+0x0000a83d 0x0000a83d  26   27         ascii   commdlg_LBSelChangedNotify
+0x0000a85a 0x0000a85a  12   13         ascii   PasteSpecial
+0x0000a86a 0x0000a86a  14   15         ascii   StdFileEditing
+0x0000a879 0x0000a879  14   15         ascii   StdFileEditing
+0x0000a888 0x0000a888   5    6         ascii   %s %s
+0x0000a89c 0x0000a89c  13   14         ascii   _C_FILE_INFO=
+0x0000a8fb 0x0000a8fb   7    7         ascii   \r\t\f\f\f\a\b
+0x0000a953 0x0000a953  22   23         ascii   \vSunMonTueWedThuFriSat
+0x0000a96a 0x0000a96a  36   37         ascii   JanFebMarAprMayJunJulAugSepOctNovDec
+0x0000a993 0x0000a993  33   33         ascii            (((((                  H
+0x0000a9c3 0x0000a9c3  10   10         ibm037  dddddddddd
+0x0000a9d4 0x0000a9d4   6    6         ibm037  aaaaaa
+0x0000a9f4 0x0000a9f4   6    6         ibm037  bbbbbb
+0x0000aab0 0x0000aab0  24   25         ascii   <<NMSG>>C RUNTIME ERROR 
+0x0000aacb 0x0000aacb  25   26         ascii   R6000\r\n- stack overflow\r\n
+0x0000aae7 0x0000aae7  30   31         ascii   R6003\r\n- integer divide by 0\r\n
+0x0000ab08 0x0000ab08  43   44         ascii   R6009\r\n- not enough space for environment\r\n
+0x0000ab3b 0x0000ab3b  15   16         ascii   run-time error 
+0x0000ab4d 0x0000ab4d  44   45         ascii   R6002\r\n- floating-point support not loaded\r\n

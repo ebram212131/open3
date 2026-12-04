@@ -1,0 +1,672 @@
+Resource 0
+  name: GROUP_CURSOR 306
+  timestamp: -
+  vaddr: 0x00012d40
+  paddr: 0x00012d40
+  size: 2
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_CURSOR 300
+  timestamp: -
+  vaddr: 0x00021870
+  paddr: 0x00021870
+  size: 2
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_CURSOR 302
+  timestamp: -
+  vaddr: 0x00021890
+  paddr: 0x00021890
+  size: 2
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_CURSOR 301
+  timestamp: -
+  vaddr: 0x000218b0
+  paddr: 0x000218b0
+  size: 2
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_CURSOR 303
+  timestamp: -
+  vaddr: 0x000218d0
+  paddr: 0x000218d0
+  size: 2
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 200
+  timestamp: -
+  vaddr: 0x00012d80
+  paddr: 0x00012d80
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 201
+  timestamp: -
+  vaddr: 0x00012dc0
+  paddr: 0x00012dc0
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 202
+  timestamp: -
+  vaddr: 0x00012e00
+  paddr: 0x00012e00
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 204
+  timestamp: -
+  vaddr: 0x00012e40
+  paddr: 0x00012e40
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: BITMAP 100
+  timestamp: -
+  vaddr: 0x00012e80
+  paddr: 0x00012e80
+  size: 306
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: MENU 500
+  timestamp: -
+  vaddr: 0x000141c0
+  paddr: 0x000141c0
+  size: 68
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: DIALOG 145
+  timestamp: -
+  vaddr: 0x000218f0
+  paddr: 0x000218f0
+  size: 29
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 45
+  timestamp: -
+  vaddr: 0x00021ac0
+  paddr: 0x00021ac0
+  size: 9
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 10
+  timestamp: -
+  vaddr: 0x00021b50
+  paddr: 0x00021b50
+  size: 12
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 44
+  timestamp: -
+  vaddr: 0x00021c10
+  paddr: 0x00021c10
+  size: 11
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 39
+  timestamp: -
+  vaddr: 0x00021cc0
+  paddr: 0x00021cc0
+  size: 19
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 40
+  timestamp: -
+  vaddr: 0x00021df0
+  paddr: 0x00021df0
+  size: 14
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 41
+  timestamp: -
+  vaddr: 0x00021ed0
+  paddr: 0x00021ed0
+  size: 15
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 42
+  timestamp: -
+  vaddr: 0x00021fc0
+  paddr: 0x00021fc0
+  size: 14
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 43
+  timestamp: -
+  vaddr: 0x000220a0
+  paddr: 0x000220a0
+  size: 14
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 11
+  timestamp: -
+  vaddr: 0x00022180
+  paddr: 0x00022180
+  size: 11
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 13
+  timestamp: -
+  vaddr: 0x00022230
+  paddr: 0x00022230
+  size: 15
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 14
+  timestamp: -
+  vaddr: 0x00022320
+  paddr: 0x00022320
+  size: 19
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 15
+  timestamp: -
+  vaddr: 0x00022450
+  paddr: 0x00022450
+  size: 13
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 38
+  timestamp: -
+  vaddr: 0x00022520
+  paddr: 0x00022520
+  size: 18
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 16
+  timestamp: -
+  vaddr: 0x00022640
+  paddr: 0x00022640
+  size: 26
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 17
+  timestamp: -
+  vaddr: 0x000227e0
+  paddr: 0x000227e0
+  size: 12
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 47
+  timestamp: -
+  vaddr: 0x000228a0
+  paddr: 0x000228a0
+  size: 11
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 19
+  timestamp: -
+  vaddr: 0x00022950
+  paddr: 0x00022950
+  size: 12
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 22
+  timestamp: -
+  vaddr: 0x00022a10
+  paddr: 0x00022a10
+  size: 10
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 23
+  timestamp: -
+  vaddr: 0x00022ab0
+  paddr: 0x00022ab0
+  size: 9
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 24
+  timestamp: -
+  vaddr: 0x00022b40
+  paddr: 0x00022b40
+  size: 20
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 26
+  timestamp: -
+  vaddr: 0x00022c80
+  paddr: 0x00022c80
+  size: 9
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 27
+  timestamp: -
+  vaddr: 0x00022d10
+  paddr: 0x00022d10
+  size: 10
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 28
+  timestamp: -
+  vaddr: 0x00022db0
+  paddr: 0x00022db0
+  size: 27
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 29
+  timestamp: -
+  vaddr: 0x00022f60
+  paddr: 0x00022f60
+  size: 12
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 30
+  timestamp: -
+  vaddr: 0x00023020
+  paddr: 0x00023020
+  size: 17
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 32
+  timestamp: -
+  vaddr: 0x00023130
+  paddr: 0x00023130
+  size: 20
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 33
+  timestamp: -
+  vaddr: 0x00023270
+  paddr: 0x00023270
+  size: 18
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 35
+  timestamp: -
+  vaddr: 0x00023390
+  paddr: 0x00023390
+  size: 8
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 36
+  timestamp: -
+  vaddr: 0x00023410
+  paddr: 0x00023410
+  size: 6
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 12
+  timestamp: -
+  vaddr: 0x00023470
+  paddr: 0x00023470
+  size: 16
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 46
+  timestamp: -
+  vaddr: 0x00023570
+  paddr: 0x00023570
+  size: 22
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: STRING 3
+  timestamp: -
+  vaddr: 0x00014620
+  paddr: 0x00014620
+  size: 4
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 4
+  timestamp: -
+  vaddr: 0x00014680
+  paddr: 0x00014680
+  size: 19
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 13
+  timestamp: -
+  vaddr: 0x000147c0
+  paddr: 0x000147c0
+  size: 44
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 5
+  timestamp: -
+  vaddr: 0x00014aa0
+  paddr: 0x00014aa0
+  size: 31
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 6
+  timestamp: -
+  vaddr: 0x00014ca0
+  paddr: 0x00014ca0
+  size: 30
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 12
+  timestamp: -
+  vaddr: 0x00014ea0
+  paddr: 0x00014ea0
+  size: 28
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 7
+  timestamp: -
+  vaddr: 0x00015080
+  paddr: 0x00015080
+  size: 12
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 14
+  timestamp: -
+  vaddr: 0x00015160
+  paddr: 0x00015160
+  size: 31
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 8
+  timestamp: -
+  vaddr: 0x00015360
+  paddr: 0x00015360
+  size: 61
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 15
+  timestamp: -
+  vaddr: 0x00015740
+  paddr: 0x00015740
+  size: 49
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 9
+  timestamp: -
+  vaddr: 0x00015a60
+  paddr: 0x00015a60
+  size: 11
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 10
+  timestamp: -
+  vaddr: 0x00015b20
+  paddr: 0x00015b20
+  size: 10
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 11
+  timestamp: -
+  vaddr: 0x00015be0
+  paddr: 0x00015be0
+  size: 4
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 27
+  timestamp: -
+  vaddr: 0x00015c40
+  paddr: 0x00015c40
+  size: 8
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 63
+  timestamp: -
+  vaddr: 0x00015ce0
+  paddr: 0x00015ce0
+  size: 10
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 64
+  timestamp: -
+  vaddr: 0x00015da0
+  paddr: 0x00015da0
+  size: 10
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 65
+  timestamp: -
+  vaddr: 0x00015e60
+  paddr: 0x00015e60
+  size: 3
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 66
+  timestamp: -
+  vaddr: 0x00015ea0
+  paddr: 0x00015ea0
+  size: 26
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 67
+  timestamp: -
+  vaddr: 0x00016060
+  paddr: 0x00016060
+  size: 21
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 81
+  timestamp: -
+  vaddr: 0x000161c0
+  paddr: 0x000161c0
+  size: 3
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 70
+  timestamp: -
+  vaddr: 0x00016200
+  paddr: 0x00016200
+  size: 8
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 68
+  timestamp: -
+  vaddr: 0x000162a0
+  paddr: 0x000162a0
+  size: 5
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 73
+  timestamp: -
+  vaddr: 0x00016300
+  paddr: 0x00016300
+  size: 45
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 20
+  timestamp: -
+  vaddr: 0x000165e0
+  paddr: 0x000165e0
+  size: 4
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 19
+  timestamp: -
+  vaddr: 0x00016640
+  paddr: 0x00016640
+  size: 2
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 26
+  timestamp: -
+  vaddr: 0x00016680
+  paddr: 0x00016680
+  size: 25
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: ACCELERATOR 400
+  timestamp: -
+  vaddr: 0x00016820
+  paddr: 0x00016820
+  size: 6
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: VERSION 1
+  timestamp: -
+  vaddr: 0x000236d0
+  paddr: 0x000236d0
+  size: 30
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: ICON 1
+  timestamp: -
+  vaddr: 0x000168a0
+  paddr: 0x000168a0
+  size: 19
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 2
+  timestamp: -
+  vaddr: 0x000169e0
+  paddr: 0x000169e0
+  size: 47
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 3
+  timestamp: -
+  vaddr: 0x00016ce0
+  paddr: 0x00016ce0
+  size: 19
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 4
+  timestamp: -
+  vaddr: 0x00016e20
+  paddr: 0x00016e20
+  size: 47
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 5
+  timestamp: -
+  vaddr: 0x00017120
+  paddr: 0x00017120
+  size: 19
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 6
+  timestamp: -
+  vaddr: 0x00017260
+  paddr: 0x00017260
+  size: 47
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 7
+  timestamp: -
+  vaddr: 0x00017560
+  paddr: 0x00017560
+  size: 19
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 8
+  timestamp: -
+  vaddr: 0x000176a0
+  paddr: 0x000176a0
+  size: 47
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: CURSOR 9
+  timestamp: -
+  vaddr: 0x000179a0
+  paddr: 0x000179a0
+  size: 20
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: CURSOR 10
+  timestamp: -
+  vaddr: 0x000238b0
+  paddr: 0x000238b0
+  size: 20
+  type: MOVABLE
+  language: -
+Resource 0
+  name: CURSOR 11
+  timestamp: -
+  vaddr: 0x000239f0
+  paddr: 0x000239f0
+  size: 20
+  type: MOVABLE
+  language: -
+Resource 0
+  name: CURSOR 12
+  timestamp: -
+  vaddr: 0x00023b30
+  paddr: 0x00023b30
+  size: 20
+  type: MOVABLE
+  language: -
+Resource 0
+  name: CURSOR 13
+  timestamp: -
+  vaddr: 0x00023c70
+  paddr: 0x00023c70
+  size: 20
+  type: MOVABLE
+  language: -
