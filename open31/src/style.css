@@ -1,0 +1,308 @@
+/* Open31 - Windows 3.1 visual theme (CSS) */
+
+/* desktop shell */
+.main31 {
+  background-color: #c0c0c0;
+  font-size: 11px;
+}
+
+.mdi31 {
+  background-color: #008080;
+}
+
+/* ---- window frame ---- */
+.win31-window {
+  background-color: #c0c0c0;
+  border: 1px solid #000000;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+}
+
+.titlebar31 {
+  background-color: #808080;
+  padding: 2px 3px;
+}
+
+.titlebar31.focused {
+  background-color: #000080;
+}
+
+.titlebar31.focused .title31 {
+  color: #ffffff;
+}
+
+.title31 {
+  color: #000000;
+  font-size: 11px;
+  font-weight: bold;
+  padding-left: 2px;
+}
+
+.titlebtn {
+  min-height: 16px;
+  min-width: 18px;
+  padding: 0;
+  font-size: 9px;
+  background-color: #c0c0c0;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+}
+
+.titlebtn:hover {
+  background-color: #d4d4d4;
+}
+
+.titlebtn:active {
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf;
+}
+
+.win31-content {
+  background-color: #c0c0c0;
+  padding: 3px;
+}
+
+/* ---- generic 3.1 buttons ---- */
+.btn31 {
+  background-color: #c0c0c0;
+  color: #000000;
+  padding: 2px 10px;
+  border: 1px solid #000000;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  font-size: 11px;
+}
+
+.btn31:hover {
+  background-color: #d4d4d4;
+}
+
+.btn31:active {
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf;
+}
+
+/* ---- program item icons ---- */
+.item31 {
+  background-color: transparent;
+  padding: 2px;
+}
+
+.item31:selected {
+  background-color: #000080;
+}
+
+.item31:selected .iconlabel31 {
+  color: #ffffff;
+}
+
+.iconlabel31 {
+  font-size: 9px;
+  color: #000000;
+}
+
+.deskicon31 {
+  background-color: #008080;
+  padding: 2px;
+}
+
+.deskicon31 .iconlabel31 {
+  color: #ffffff;
+  background-color: #000080;
+}
+
+/* ---- lists / editors ---- */
+.list31 {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.editor31 {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.calc31 {
+  background-color: #c0c0c0;
+  color: #000000;
+}
+
+.clock31 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #000000;
+  padding: 8px;
+}
+
+.terminal31 {
+  background-color: #000000;
+  color: #c0c0c0;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* ---- control panel ---- */
+.panel31 {
+  padding: 8px;
+}
+
+.panelgroup31 {
+  font-weight: bold;
+  color: #000000;
+  background-color: #c0c0c0;
+  padding: 2px;
+  border-bottom: 1px solid #808080;
+}
+
+.panelnote31 {
+  font-size: 10px;
+  color: #404040;
+}
+
+.drivebar31 {
+  padding: 2px;
+  background-color: #c0c0c0;
+}
+
+/* ---- menus: keep them gray, 3.1 style ---- */
+popovermenubar,
+popovermenubar > contents {
+  background-color: #c0c0c0;
+  color: #000000;
+}
+
+popover.menu,
+popover.menu > contents,
+popover.menu stack,
+popover.menu box {
+  background-color: #c0c0c0;
+  color: #000000;
+}
+
+popover.menu modelbutton {
+  color: #000000;
+  padding: 3px 12px;
+}
+
+popover.menu modelbutton:hover,
+popover.menu modelbutton:selected {
+  background-color: #000080;
+  color: #ffffff;
+}
+
+/* ---- accessibility mode: stronger focus + bigger hit areas ---- */
+.a11y-mode {
+  font-size: 13px;
+}
+
+/* screen-reader announcement live region: present for AT-SPI, invisible */
+.sr-only {
+  font-size: 1px;
+  color: transparent;
+  background: transparent;
+  opacity: 0;
+}
+
+.a11y-mode .titlebtn,
+.a11y-mode .btn31 {
+  min-height: 24px;
+  min-width: 28px;
+  outline: 2px solid #ffff00;
+  outline-offset: -2px;
+}
+
+.a11y-mode .item31 .iconlabel31 {
+  font-size: 12px;
+}
+
+/* ---- new in 0.2: dark + high-contrast colour schemes ---- */
+.dark31 {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+.dark31 .win31-window,
+.dark31 .win31-content,
+.dark31 .panel31,
+.dark31 .drivebar31,
+.dark31 .titlebtn,
+.dark31 .btn31 {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+  border-color: #444;
+  box-shadow: inset 1px 1px 0 #3a3a3a, inset -1px -1px 0 #111;
+}
+.dark31 .titlebar31 { background-color: #333; }
+.dark31 .titlebar31.focused { background-color: #1f6feb; }
+.dark31 .titlebar31.focused .title31 { color: #ffffff; }
+.dark31 .list31, .dark31 .editor31 { background-color: #1a1a1a; color: #e0e0e0; }
+.dark31 .panelgroup31 { background-color: #2a2a2a; color: #e0e0e0; border-bottom-color: #444; }
+.dark31 popover.menu modelbutton:hover,
+.dark31 popover.menu modelbutton:selected { background-color: #1f6feb; color: #ffffff; }
+
+.hc31 {
+  background-color: #000000;
+  color: #ffff00;
+}
+.hc31 .win31-window,
+.hc31 .win31-content,
+.hc31 .panel31 {
+  background-color: #000000;
+  color: #ffff00;
+  border: 2px solid #ffff00;
+  box-shadow: none;
+}
+.hc31 .titlebar31 { background-color: #ffff00; color: #000000; }
+.hc31 .titlebar31 .title31 { color: #000000; }
+.hc31 .btn31, .hc31 .titlebtn {
+  background-color: #000000;
+  color: #ffff00;
+  border: 2px solid #ffff00;
+  box-shadow: none;
+}
+.hc31 .list31, .hc31 .editor31 { background-color: #000000; color: #ffffff; }
+.hc31 .panelgroup31 { background-color: #000000; color: #ffff00; border-bottom-color: #ffff00; }
+
+/* ---- system tray (bottom-right status bar) ---- */
+.systray31 {
+  background-color: #c0c0c0;
+  border: 1px solid #808080;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  padding: 1px 4px;
+}
+.trayitem31 {
+  color: #000000;
+  font-size: 11px;
+  padding: 0 4px;
+  border-left: 1px solid #808080;
+}
+.trayitem31:first-child {
+  border-left: none;
+}
+.trayitem31 image {
+  color: #000000;
+}
+.dark31 .systray31 { background-color: #2a2a2a; }
+.dark31 .trayitem31 { color: #e0e0e0; border-left-color: #444; }
+.hc31 .systray31 { background-color: #000000; }
+.hc31 .trayitem31 { color: #ffff00; border-left-color: #ffff00; }
+
+/* ---- cardfile / write ---- */
+.cardtitle31 {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #808080;
+  padding: 2px 4px;
+  font-weight: bold;
+}
+.cardtext31 text {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: monospace;
+}
+.writetext31 text {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 4px;
+}
+
+/* ---- keyboard layout list ---- */
+.list31 checkbutton {
+  padding: 2px;
+}

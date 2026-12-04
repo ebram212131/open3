@@ -1,0 +1,105 @@
+Resource 0
+  name: GROUP_ICON SC
+  timestamp: -
+  vaddr: 0x00009c50
+  paddr: 0x00009c50
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: MENU SM
+  timestamp: -
+  vaddr: 0x00009c80
+  paddr: 0x00009c80
+  size: 12
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG SC
+  timestamp: -
+  vaddr: 0x00007be0
+  paddr: 0x00007be0
+  size: 20
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: DIALOG SB
+  timestamp: -
+  vaddr: 0x00009d40
+  paddr: 0x00009d40
+  size: 11
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: STRING 1
+  timestamp: -
+  vaddr: 0x00009df0
+  paddr: 0x00009df0
+  size: 4
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: STRING 2
+  timestamp: -
+  vaddr: 0x00009e30
+  paddr: 0x00009e30
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: STRING 3
+  timestamp: -
+  vaddr: 0x00009e60
+  paddr: 0x00009e60
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: STRING 4
+  timestamp: -
+  vaddr: 0x00009e90
+  paddr: 0x00009e90
+  size: 4
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: STRING 5
+  timestamp: -
+  vaddr: 0x00009ed0
+  paddr: 0x00009ed0
+  size: 30
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: ACCELERATOR SA
+  timestamp: -
+  vaddr: 0x0000a0b0
+  paddr: 0x0000a0b0
+  size: 25
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: VERSION 1
+  timestamp: -
+  vaddr: 0x0000a240
+  paddr: 0x0000a240
+  size: 30
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: ICON 1
+  timestamp: -
+  vaddr: 0x0000a420
+  paddr: 0x0000a420
+  size: 19
+  type: MOVABLE
+  language: -
+Resource 0
+  name: ICON 2
+  timestamp: -
+  vaddr: 0x0000a550
+  paddr: 0x0000a550
+  size: 47
+  type: MOVABLE
+  language: -
+

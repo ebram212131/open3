@@ -1,0 +1,52 @@
+     paddr      vaddr len size section type    string                              
+-----------------------------------------------------------------------------------
+0x00011dd6 0x00011dd6  10   11         ascii   Extensions
+0x00011de2 0x00011de2   9   10         ascii   WFS_Frame
+0x00011dec 0x00011dec   8    9         ascii   WFS_Tree
+0x00011df6 0x00011df6  10   11         ascii   WFS_Drives
+0x00011e02 0x00011e02   7    8         ascii   DirTree
+0x00011e0a 0x00011e0a   7    8         ascii   WFS_Dir
+0x00011e12 0x00011e12  10   11         ascii   WFS_Search
+0x00011e1e 0x00011e1e   8    9         ascii   MinOnRun
+0x00011e28 0x00011e28   9   10         ascii   StatusBar
+0x00011e32 0x00011e32  13   14         ascii   Save Settings
+0x00011e40 0x00011e40  13   14         ascii   ConfirmDelete
+0x00011e4e 0x00011e4e  13   14         ascii   ConfirmSubDel
+0x00011e5c 0x00011e5c  14   15         ascii   ConfirmReplace
+0x00011e6c 0x00011e6c  12   13         ascii   ConfirmMouse
+0x00011e7a 0x00011e7a  13   14         ascii   ConfirmFormat
+0x00011e88 0x00011e88   5    6         ascii   dir%d
+0x00011e8e 0x00011e8e   6    7         ascii   Window
+0x00011e96 0x00011e96   4    5         ascii   Face
+0x00011e9c 0x00011e9c   4    5         ascii   Size
+0x00011ea2 0x00011ea2   9   10         ascii   LowerCase
+0x00011eac 0x00011eac  10   11         ascii   FaceWeight
+0x00011eb8 0x00011eb8   6    7         ascii   AddOns
+0x00011ec0 0x00011ec0  12   13         ascii   UNDELETE.DLL
+0x00011ece 0x00011ece  15   16         ascii   EXE COM BAT PIF
+0x00011ede 0x00011ede  11   12         ascii   WINFILE.INI
+0x00011eea 0x00011eea   7    8         ascii   Windows
+0x00011ef2 0x00011ef2   8    9         ascii   Previous
+0x00011efc 0x00011efc   8    9         ascii   Settings
+0x00011f06 0x00011f06   4    5         ascii   Intl
+0x00011f18 0x00011f18   8    9         ascii   FAT16   
+0x00011f22 0x00011f22   7    8         ascii   Network
+0x00011f38 0x00011f38   8    9         ascii   MM/dd/yy
+0x00011f5c 0x00011f5c   7    8         ascii   ListBox
+0x00011f6c 0x00011f6c  11   12         ascii   ???????????
+0x00011f7c 0x00011f7c  11   12         ascii   ???????????
+0x00011fc4 0x00011fc4  11   12         ascii   WINFILE.HLP
+0x00011fe6 0x00011fe6   9   10         ascii   MDIClient
+0x00011ff0 0x00011ff0   6    7         ascii   colors
+0x00012009 0x00012009   7    8         ascii   %c:\*.*
+0x00012017 0x00012017   8    9         ascii   MS$MOUSE
+0x00012020 0x00012020   8    9         ascii   EMMXXXX0
+0x00012029 0x00012029   6    7         ascii   CLOCK$
+0x00012030 0x00012030  11   12         ascii   testdir.tmp
+0x0001203c 0x0001203c   4    5         ascii   RHSA
+0x00012048 0x00012048   8    9         ascii   99999999
+0x00012065 0x00012065   6    7         ascii   CD-ROM
+0x00012126 0x00012126  18   19         ascii   %d,%d,%d,%d, , ,%d
+0x00012139 0x00012139  35   36         ascii   %d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%s
+0x00012160 0x00012160  19   20         ascii   \shell\open\command
+0x00012

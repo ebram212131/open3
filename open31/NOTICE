@@ -1,0 +1,25 @@
+Open31 — Windows 3.1-style desktop for Linux
+Copyright (c) 2026 the Open31 author. Personal study project.
+
+NOTICE — third-party material contained in this package:
+
+1. Windows 3.11 (Retail Full) disk images, the NE binaries expanded from them
+   (research/bin, research/floppies), and the extracted WAV sounds and icon
+   bitmaps (assets/sounds, assets/icons) are copyrighted by Microsoft
+   Corporation. They are redistributed here solely as part of a private
+   personal study/research clone, downloaded from the WinWorld abandonware
+   mirror (winworldpc.com). If you are not the project owner, do not
+   redistribute these files. Microsoft, Windows, MS-DOS and related marks are
+   trademarks of Microsoft Corporation; this project is not affiliated with,
+   endorsed by, or sponsored by Microsoft.
+
+2. Open31's own source code (everything under src/, Cargo.toml, CSS, docs) is
+   an original clean-room reimplementation that contains no Microsoft code and
+   may be used freely for study purposes.
+
+3. Analysis tooling used to produce the decompilations: REA (rea-agents,
+   morluto/rea, free version), rizin (rizinorg/rizin v0.9.1), Ghidra 12.2
+   (NSA), libmspack (LGPL), Python PIL.
+
+4. Fonts rendered by GTK use the system's fonts (DejaVu/Noto); no Microsoft
+   fonts are included.

@@ -1,0 +1,180 @@
+Resource 0
+  name: GROUP_ICON 24
+  timestamp: -
+  vaddr: 0x00005fa0
+  paddr: 0x00005fa0
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 27
+  timestamp: -
+  vaddr: 0x00005fe0
+  paddr: 0x00005fe0
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 32
+  timestamp: -
+  vaddr: 0x00006020
+  paddr: 0x00006020
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 26
+  timestamp: -
+  vaddr: 0x00006060
+  paddr: 0x00006060
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 25
+  timestamp: -
+  vaddr: 0x000060a0
+  paddr: 0x000060a0
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 28
+  timestamp: -
+  vaddr: 0x000060e0
+  paddr: 0x000060e0
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 29
+  timestamp: -
+  vaddr: 0x00006120
+  paddr: 0x00006120
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 30
+  timestamp: -
+  vaddr: 0x00006160
+  paddr: 0x00006160
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 31
+  timestamp: -
+  vaddr: 0x000061a0
+  paddr: 0x000061a0
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 34
+  timestamp: -
+  vaddr: 0x000061e0
+  paddr: 0x000061e0
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: DIALOG 36
+  timestamp: -
+  vaddr: 0x0001e980
+  paddr: 0x0001e980
+  size: 15
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 37
+  timestamp: -
+  vaddr: 0x0001ea70
+  paddr: 0x0001ea70
+  size: 9
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 27
+  timestamp: -
+  vaddr: 0x0001eb00
+  paddr: 0x0001eb00
+  size: 10
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 100
+  timestamp: -
+  vaddr: 0x0001eba0
+  paddr: 0x0001eba0
+  size: 28
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 26
+  timestamp: -
+  vaddr: 0x0001ed60
+  paddr: 0x0001ed60
+  size: 39
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 4
+  timestamp: -
+  vaddr: 0x0001efd0
+  paddr: 0x0001efd0
+  size: 17
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 19
+  timestamp: -
+  vaddr: 0x0001f0e0
+  paddr: 0x0001f0e0
+  size: 23
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 33
+  timestamp: -
+  vaddr: 0x0001f250
+  paddr: 0x0001f250
+  size: 13
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 30
+  timestamp: -
+  vaddr: 0x0001f320
+  paddr: 0x0001f320
+  size: 11
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 38
+  timestamp: -
+  vaddr: 0x0001f3d0
+  paddr: 0x0001f3d0
+  size: 19
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 12
+  timestamp: -
+  vaddr: 0x0001f500
+  paddr: 0x0001f500
+  size: 25
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 1
+  timestamp: -
+  vaddr: 0x0001f690
+  paddr: 0x0001f690
+  size: 38
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 2
+  timestamp: -
+  vaddr: 0x0001f8

@@ -1,0 +1,53 @@
+GROUP_ICON id=3 len=0x30
+GROUP_ICON id=6 len=0x30
+GROUP_ICON id=7 len=0x30
+GROUP_ICON id=1944 len=0x30
+GROUP_ICON id=1954 len=0x30
+GROUP_ICON id=1963 len=0x30
+GROUP_ICON id=2 len=0x30
+GROUP_ICON id=1 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=1972 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+GROUP_ICON id=31944 len=0x30
+DIALOG id=3 PARSE-FAIL unpack_from requires a buffer of at least 195 bytes for unpacking 10 bytes at offset 185 (actual buffer size is 192)
+DIALOG id=7 PARSE-FAIL unpack_from requires a buffer of at least 434 bytes for unpacking 10 bytes at offset 424 (actual buffer size is 432)
+DIALOG id=5 PARSE-FAIL unpack_from requires a buffer of at least 213 bytes for unpacking 10 bytes at offset 203 (actual buffer size is 208)
+DIALOG id=6 PARSE-FAIL unpack_from requires a buffer of at least 227 bytes for unpacking 10 bytes at offset 217 (actual buffer size is 224)
+DIALOG id=8 PARSE-FAIL unpack_from requires a buffer of at least 264 bytes for unpacking 10 bytes at offset 254 (actual buffer size is 256)
+DIALOG id=9 PARSE-FAIL unpack_from requires a buffer of at least 209 bytes for unpacking 4 bytes at offset 205 (actual buffer size is 208)
+DIALOG id=4 PARSE-FAIL unpack_from requires a buffer of at least 161 bytes for unpacking 4 bytes at offset 157 (actual buffer size is 160)

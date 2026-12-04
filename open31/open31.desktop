@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Open31
+GenericName=Windows 3.1-style desktop
+Comment=A Windows 3.1 desktop clone for Linux (Rust + GTK4), built from real reverse engineering
+Exec=open31
+Icon=open31
+Categories=Utility;System;Accessibility;
+Keywords=windows 3.1;program manager;file manager;orca;accessibility;
+StartupNotify=true

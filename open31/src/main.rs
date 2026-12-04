@@ -1,0 +1,471 @@
+//! Open31 — a Windows 3.1-style desktop shell for Linux (Rust + GTK4).
+//! Built from real reverse engineering of the Windows 3.11 retail binaries.
+
+mod a11y;
+mod apps;
+mod audio;
+mod file_assoc;
+mod kbdlayout;
+mod progman;
+mod settings;
+mod shell;
+mod systray;
+mod winfile;
+
+use gtk4::prelude::*;
+use gtk4::*;
+use gtk4::glib;
+use std::cell::RefCell;
+
+thread_local! {
+    static MAIN_WINDOW: RefCell<Option<gtk4::ApplicationWindow>> = RefCell::new(None);
+    static DESKTOP_FIXED: RefCell<Option<gtk4::Fixed>> = RefCell::new(None);
+}
+
+pub fn main_window() -> Option<gtk4::ApplicationWindow> {
+    MAIN_WINDOW.with(|w| w.borrow().clone())
+}
+
+pub fn desktop_fixed() -> Option<gtk4::Fixed> {
+    DESKTOP_FIXED.with(|f| f.borrow().clone())
+}
+
+fn main() {
+    // Initialise the keyboard layout module early so the first Win+Space
+    // press works without a round-trip to the settings panel.
+    kbdlayout::init();
+
+    let app = gtk4::Application::builder()
+        .application_id("org.open31.Desktop")
+        .build();
+
+    app.connect_startup(|app| {
+        load_css();
+        // warm the audio output stream so the very first startup chime
+        // doesn't have the cold-init delay.
+        audio::warm();
+        // keyboard: Win+Alt+S toggles the Orca screen reader (persisted)
+        app.set_accels_for_action("app.toggle-orca", &["<Super><Alt>s"]);
+        app.set_accels_for_action("app.run-dialog", &["<Ctrl>r"]);
+        // Win+Space is captured at the window level (see install_shortcut)
+        // because GTK's accel parser doesn't like bare Super+Space.
+    });
+
+    app.connect_activate(|app| {
+        let win = gtk4::ApplicationWindow::builder()
+            .application(app)
+            .title("Program Manager")
+            .default_width(800)
+            .default_height(600)
+            .build();
+        win.add_css_class("main31");
+
+        // ---- Program Manager shell ----
+        let (root_box, _pm) = progman::ProgramManager::build();
+        win.set_child(Some(&root_box));
+
+        // remember references for dialogs / launching apps
+        let fixed = find_desktop_fixed(&root_box);
+        if let Some(f) = &fixed {
+            DESKTOP_FIXED.with(|s| *s.borrow_mut() = Some(f.clone()));
+            // attach the system tray to the desktop
+            systray::attach(f);
+        }
+        MAIN_WINDOW.with(|s| *s.borrow_mut() = Some(win.clone()));
+
+        // ---- hidden live region for screen-reader announcements ----
+        let announce = gtk4::Label::new(None);
+        announce.add_css_class("sr-only");
+        announce.set_size_request(0, 0);
+        root_box.append(&announce);
+        a11y::init(&announce);
+        a11y::apply_saved();
+
+        // ---- actions ----
+        let act_orca = gio::SimpleAction::new("toggle-orca", None);
+        act_orca.connect_activate(|_, _| {
+            a11y::toggle();
+        });
+        app.add_action(&act_orca);
+
+        let act_run = gio::SimpleAction::new("run-dialog", None);
+        act_run.connect_activate(|_, _| run_dialog());
+        app.add_action(&act_run);
+
+        let act_exit = gio::SimpleAction::new("exit-windows", None);
+        act_exit.connect_activate(|_, _| shutdown_dialog());
+        app.add_action(&act_exit);
+
+        // ---- Log Off (new in 0.2) ----
+        let act_logoff = gio::SimpleAction::new("logoff", None);
+        act_logoff.connect_activate(|_, _| logoff_dialog());
+        app.add_action(&act_logoff);
+
+        // ---- Control Panel quick-open (tray + right-click) ----
+        let act_cp = gio::SimpleAction::new("control-panel", None);
+        act_cp.connect_activate(|_, _| {
+            let _ = apps::launch(apps::App::ControlPanel, "Control Panel");
+        });
+        app.add_action(&act_cp);
+
+        // ---- Network panels ----
+        let act_net = gio::SimpleAction::new("network-panel", None);
+        act_net.connect_activate(|_, _| {
+            let _ = apps::launch(apps::App::NetworkSettings, "Network");
+        });
+        app.add_action(&act_net);
+        let act_wifi_c = gio::SimpleAction::new("wifi-connect", None);
+        act_wifi_c.connect_activate(|_, _| {
+            // Reuse the Network panel as the Wi-Fi picker.
+            let _ = apps::launch(apps::App::NetworkSettings, "Network");
+            a11y::announce("Open the Wi-Fi list in the Network panel and click Connect");
+        });
+        app.add_action(&act_wifi_c);
+        let act_wifi_d = gio::SimpleAction::new("wifi-disconnect", None);
+        act_wifi_d.connect_activate(|_, _| {
+            // Run the disconnect path: we just spawn nmcli in a worker.
+            std::thread::spawn(|| {
+                use std::process::Command;
+                let o = Command::new("nmcli")
+                    .args(["-t", "-f", "ACTIVE,SSID", "dev", "wifi", "list"])
+                    .output();
+                if let Ok(out) = o {
+                    for line in String::from_utf8_lossy(&out.stdout).lines() {
+                        let mut it = line.split(':');
+                        if it.next() == Some("yes") {
+                            if let Some(ssid) = it.next() {
+                                let _ = Command::new("nmcli")
+                                    .args(["dev", "wifi", "disconnect", ssid])
+                                    .status();
+                                println!("[open31] disconnected from {}", ssid);
+                                return;
+                            }
+                        }
+                    }
+                }
+                println!("[open31] not connected to Wi-Fi");
+            });
+            a11y::announce("Disconnecting from Wi-Fi");
+        });
+        app.add_action(&act_wifi_d);
+
+        // ---- Keyboard layout cycle (Win+Space, also bound from the tray) ----
+        let act_kbd = gio::SimpleAction::new("kbd-cycle", None);
+        act_kbd.connect_activate(|_, _| {
+            kbdlayout::cycle_next();
+        });
+        app.add_action(&act_kbd);
+
+        let act_cascade = gio::SimpleAction::new("cascade", None);
+        act_cascade.connect_activate(|_, _| cascade());
+        app.add_action(&act_cascade);
+
+        let act_tile = gio::SimpleAction::new("tile", None);
+        act_tile.connect_activate(|_, _| tile());
+        app.add_action(&act_tile);
+
+        let act_arrange = gio::SimpleAction::new("arrange-icons", None);
+        act_arrange.connect_activate(|_, _| {
+            a11y::announce("Arranging program item icons");
+        });
+        app.add_action(&act_arrange);
+
+        let act_about = gio::SimpleAction::new("about", None);
+        act_about.connect_activate(|_, _| about_dialog());
+        app.add_action(&act_about);
+
+        // options (stateful)
+        let s = settings::get();
+        let mut add_state = |name: &str, val: bool| {
+            let act = gio::SimpleAction::new_stateful(name, None, &val.to_variant());
+            act.connect_change_state(|a, v| {
+                if let Some(v) = v {
+                    a.set_state(v);
+                    let on = v.get::<bool>().unwrap_or(false);
+                    settings::with_mut(|s| match a.name().as_str() {
+                        "auto-arrange" => s.auto_arrange = on,
+                        "minimize-on-use" => s.save_on_exit = s.save_on_exit && on || on,
+                        "save-on-exit" => s.save_on_exit = on,
+                        _ => {}
+                    });
+                    a11y::announce(&format!("Option {}", if on { "checked" } else { "unchecked" }));
+                }
+            });
+            app.add_action(&act);
+        };
+        add_state("auto-arrange", s.auto_arrange);
+        add_state("minimize-on-use", true);
+        add_state("save-on-exit", s.save_on_exit);
+
+        // ---- right-click context menu on the desktop (Logout / Shut Down) ----
+        if let Some(f) = desktop_fixed() {
+            let d: gtk4::Widget = f.clone().upcast();
+            let click = GestureClick::new();
+            click.set_button(3);
+            click.connect_released(move |_g, _n, x, y| {
+                open_desktop_menu(&d, x, y);
+            });
+            f.add_controller(click);
+        }
+
+        // ---- Win+Space keyboard layout switch (window-level capture) ----
+        kbdlayout::install_shortcut(&win);
+
+        // ---- apply persisted display scheme on startup ----
+        apps::display::apply_scheme(s.scheme);
+        apps::display::apply_scale(s.scale);
+
+        // ---- window close -> shutdown dialog (authentic "Exit Windows") ----
+        win.connect_close_request(|w| {
+            shutdown_dialog();
+            w.present();
+            glib::Propagation::Stop
+        });
+
+        // ---- startup sound (CHIMES per Win 3.1 event map) ----
+        glib::timeout_add_local_once(std::time::Duration::from_millis(400), move || {
+            audio::play(audio::STARTUP);
+            a11y::announce("Open31 desktop started");
+        });
+
+        win.present();
+    });
+
+    app.run();
+}
+
+fn find_desktop_fixed(boxv: &gtk4::Box) -> Option<gtk4::Fixed> {
+    for o in boxv.observe_children().snapshot() {
+        if let Ok(f) = o.downcast::<gtk4::Fixed>() {
+            return Some(f);
+        }
+    }
+    None
+}
+
+fn load_css() {
+    let css = include_str!("style.css");
+    let provider = gtk4::CssProvider::new();
+    provider.load_from_data(css);
+    gtk4::StyleContext::add_provider_for_display(
+        &gtk4::gdk::Display::default().unwrap(),
+        &provider,
+        gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION,
+    );
+}
+
+fn run_dialog() {
+    let win = main_window();
+    let dlg = gtk4::Dialog::builder().title("Run").modal(true);
+    let dlg = if let Some(w) = &win { dlg.transient_for(w) } else { dlg };
+    let dlg = dlg.build();
+    dlg.add_button("Cancel", ResponseType::Cancel);
+    dlg.add_button("OK", ResponseType::Ok);
+    let content = dlg.content_area();
+    let boxv = gtk4::Box::new(Orientation::Vertical, 6);
+    let lbl = Label::new(Some("Type the name of a program, and Windows will run it for you."));
+    lbl.set_xalign(0.0);
+    boxv.append(&lbl);
+    let entry = Entry::new();
+    a11y::set_label(&entry, "Program to run; type a Linux command");
+    boxv.append(&entry);
+    content.set_margin_top(10);
+    content.set_margin_bottom(10);
+    content.set_margin_start(10);
+    content.set_margin_end(10);
+    content.append(&boxv);
+    entry.grab_focus();
+    let dlg2 = dlg.clone();
+    let e2 = entry.clone();
+    entry.connect_activate(move |_| {
+        let cmd = e2.text().trim().to_string();
+        if !cmd.is_empty() {
+            progman::launch_external(&cmd);
+        }
+        dlg2.destroy();
+    });
+    let e3 = entry.clone();
+    dlg.connect_response(move |d, r| {
+        if r == ResponseType::Ok {
+            let cmd = e3.text().trim().to_string();
+            if !cmd.is_empty() {
+                progman::launch_external(&cmd);
+            }
+        }
+        d.destroy();
+    });
+    dlg.show();
+}
+
+/// Classic "Exit Windows" dialog — Shut Down / Cancel. Plays DING when
+/// opened (matches the Win 3.1 critical-event sound mapping).
+fn shutdown_dialog() {
+    let win = main_window();
+    audio::play(audio::DING);
+    let dlg = gtk4::Dialog::builder().title("Exit Windows").modal(true);
+    let dlg = if let Some(w) = &win { dlg.transient_for(w) } else { dlg };
+    let dlg = dlg.build();
+    dlg.add_button("Cancel", ResponseType::Cancel);
+    dlg.add_button("OK", ResponseType::Ok);
+    let content = dlg.content_area();
+    let boxv = gtk4::Box::new(Orientation::Vertical, 6);
+    let lbl = Label::new(Some("This will end your Windows session."));
+    lbl.set_xalign(0.0);
+    boxv.append(&lbl);
+    let radio_shutdown = CheckButton::with_label("Shut down the computer");
+    radio_shutdown.set_active(true);
+    a11y::set_label(&radio_shutdown, "Shut down the computer and exit Open31");
+    let radio_logoff = CheckButton::with_label("Log off");
+    radio_logoff.set_group(Some(&radio_shutdown));
+    a11y::set_label(&radio_logoff, "Log off and end this session");
+    boxv.append(&radio_shutdown);
+    boxv.append(&radio_logoff);
+    content.set_margin_top(10);
+    content.set_margin_bottom(10);
+    content.set_margin_start(10);
+    content.set_margin_end(10);
+    content.append(&boxv);
+    dlg.connect_response(move |d, r| {
+        if r == ResponseType::Ok {
+            let logoff = radio_logoff.is_active();
+            if logoff {
+                do_logoff();
+            } else {
+                do_shutdown();
+            }
+        }
+        d.destroy();
+    });
+    dlg.show();
+}
+
+/// Log Off dialog — separate from Shut Down (matches the Win 3.1
+/// File→Log Off menu item).
+fn logoff_dialog() {
+    let win = main_window();
+    audio::play(audio::DING);
+    let dlg = gtk4::Dialog::builder().title("Log Off").modal(true);
+    let dlg = if let Some(w) = &win { dlg.transient_for(w) } else { dlg };
+    let dlg = dlg.build();
+    dlg.add_button("Cancel", ResponseType::Cancel);
+    dlg.add_button("Log Off", ResponseType::Ok);
+    let content = dlg.content_area();
+    let boxv = gtk4::Box::new(Orientation::Vertical, 6);
+    let lbl = Label::new(Some("This will end your Open31 session and return you\nto the display manager."));
+    lbl.set_xalign(0.0);
+    boxv.append(&lbl);
+    content.set_margin_top(10);
+    content.set_margin_bottom(10);
+    content.set_margin_start(10);
+    content.set_margin_end(10);
+    content.append(&boxv);
+    dlg.connect_response(move |d, r| {
+        if r == ResponseType::Ok {
+            do_logoff();
+        }
+        d.destroy();
+    });
+    dlg.show();
+}
+
+fn do_shutdown() {
+    a11y::announce("Shutting down Open31");
+    println!("[open31] SHUTDOWN");
+    audio::play(audio::SHUTDOWN);
+    let app = gtk4::Application::default().clone();
+    glib::timeout_add_local_once(std::time::Duration::from_millis(900), move || {
+        app.quit();
+    });
+}
+
+fn do_logoff() {
+    a11y::announce("Logging off");
+    println!("[open31] LOGOFF");
+    audio::play(audio::SHUTDOWN);
+    let app = gtk4::Application::default().clone();
+    glib::timeout_add_local_once(std::time::Duration::from_millis(900), move || {
+        app.quit();
+    });
+}
+
+/// Right-click context menu on the desktop (the MDI teal area).
+/// Provides Logout, Shut Down, Control Panel, About — matching the
+/// Win 3.1 program-manager right-click behaviour extended with Logout.
+fn open_desktop_menu(rel: &gtk4::Widget, x: f64, y: f64) {
+    let menu = gio::Menu::new();
+    menu.append(Some("Open Control Panel…"), Some("app.control-panel"));
+    menu.append(Some("Network Settings…"), Some("app.network-panel"));
+    menu.append_section(None, &{
+        let s = gio::Menu::new();
+        s.append(Some("Cycle Keyboard Layout"), Some("app.kbd-cycle"));
+        s
+    });
+    menu.append_section(None, &{
+        let s = gio::Menu::new();
+        s.append(Some("About Open31…"), Some("app.about"));
+        s.append(Some("Log Off…"), Some("app.logoff"));
+        s.append(Some("Shut Down…"), Some("app.exit-windows"));
+        s
+    });
+    let pop = PopoverMenu::from_model(Some(&menu));
+    pop.set_has_arrow(false);
+    let rect = gtk4::gdk::Rectangle::new(x as i32, y as i32, 1, 1);
+    pop.set_pointing_to(Some(&rect));
+    pop.set_parent(rel);
+    pop.popup();
+    pop.connect_closed(move |p| p.unparent());
+}
+
+fn cascade() {
+    if let Some(list) = shell::window_list() {
+        let mut i = 0;
+        for w in list {
+            if !w.minimized.get() {
+                let off = (i * 24) as f64;
+                w.move_to(16.0 + off, 16.0 + off);
+                i += 1;
+            }
+        }
+        a11y::announce("Windows cascaded");
+    }
+}
+
+fn tile() {
+    if let Some(list) = shell::window_list() {
+        let wins: Vec<_> = list.iter().filter(|w| !w.minimized.get()).cloned().collect();
+        let n = wins.len() as f64;
+        if n == 0.0 {
+            return;
+        }
+        if let Some(f) = desktop_fixed() {
+            let w = f.width() as f64;
+            let h = f.height() as f64;
+            let cols = (n.sqrt().ceil()) as usize;
+            let cw = w / cols as f64;
+            let rh = h / ((n as f64 / cols as f64).ceil());
+            for (i, win) in wins.iter().enumerate() {
+                let cx = (i % cols) as f64 * cw + 2.0;
+                let cy = (i / cols) as f64 * rh + 2.0;
+                win.move_to(cx, cy);
+                win.resize((cw - 6.0).max(150.0) as i32, (rh - 6.0).max(100.0) as i32);
+            }
+        }
+        a11y::announce("Windows tiled");
+    }
+}
+
+fn about_dialog() {
+    if let Some(win) = main_window() {
+        let dlg = gtk4::MessageDialog::new(
+            Some(&win),
+            DialogFlags::MODAL,
+            MessageType::Info,
+            ButtonsType::Ok,
+            "Open31 0.2.0\n\nA Windows 3.1-style desktop for Linux, built from real\nreverse engineering of the Windows 3.11 retail binaries\n(PROGMAN.EXE, WINFILE.EXE, KRNL386.EXE, CARDFILE.EXE,\nWRITE.EXE) using REA, rizin and Ghidra.\n\nRust + GTK4 (gtk4-rs) - sounds and icons extracted\nfrom the original floppy images.\n\nNew in 0.2: Display/Keyboard/Mouse/Network panels,\nCardfile (.CRD) + Write (.WRI) ports, system tray\nwith network status, Win+Space layout announcement,\nfile associations + Open With, Linux program groups\n(Internet / Games / Programming / Preferences / Office /\nMultimedia), Desktop Shortcuts group, Log Off menu.",
+        );
+        dlg.set_title(Some("About Open31"));
+        dlg.connect_response(|d, _r| d.destroy());
+        dlg.show();
+        a11y::announce("About Open31. A Windows 3.1 style desktop for Linux built from reverse engineering.");
+    }
+}

@@ -1,0 +1,181 @@
+Resource 0
+  name: GROUP_CURSOR MWLORES
+  timestamp: -
+  vaddr: 0x00036e00
+  paddr: 0x00036e00
+  size: 2
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_CURSOR MWHIRES
+  timestamp: -
+  vaddr: 0x00036e20
+  paddr: 0x00036e20
+  size: 2
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_CURSOR PMSCUR
+  timestamp: -
+  vaddr: 0x00036e40
+  paddr: 0x00036e40
+  size: 2
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON MW_ICON
+  timestamp: -
+  vaddr: 0x00036e60
+  paddr: 0x00036e60
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: BITMAP 100
+  timestamp: -
+  vaddr: 0x00036e90
+  paddr: 0x00036e90
+  size: 39
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: BITMAP 101
+  timestamp: -
+  vaddr: 0x00037100
+  paddr: 0x00037100
+  size: 46
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: BITMAP 102
+  timestamp: -
+  vaddr: 0x000373e0
+  paddr: 0x000373e0
+  size: 52
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: BITMAP 103
+  timestamp: -
+  vaddr: 0x00037720
+  paddr: 0x00037720
+  size: 88
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: BITMAP 200
+  timestamp: -
+  vaddr: 0x00037ca0
+  paddr: 0x00037ca0
+  size: 7
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: BITMAP 201
+  timestamp: -
+  vaddr: 0x00037d10
+  paddr: 0x00037d10
+  size: 8
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: BITMAP 202
+  timestamp: -
+  vaddr: 0x00037d90
+  paddr: 0x00037d90
+  size: 9
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: BITMAP 203
+  timestamp: -
+  vaddr: 0x00037e20
+  paddr: 0x00037e20
+  size: 16
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: MENU MW_MENU
+  timestamp: -
+  vaddr: 0x00037f20
+  paddr: 0x00037f20
+  size: 61
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 3
+  timestamp: -
+  vaddr: 0x000382f0
+  paddr: 0x000382f0
+  size: 9
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 4
+  timestamp: -
+  vaddr: 0x00038380
+  paddr: 0x00038380
+  size: 14
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 6
+  timestamp: -
+  vaddr: 0x00038460
+  paddr: 0x00038460
+  size: 7
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 7
+  timestamp: -
+  vaddr: 0x000384d0
+  paddr: 0x000384d0
+  size: 8
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 8
+  timestamp: -
+  vaddr: 0x00038550
+  paddr: 0x00038550
+  size: 7
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 9
+  timestamp: -
+  vaddr: 0x000385c0
+  paddr: 0x000385c0
+  size: 17
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 10
+  timestamp: -
+  vaddr: 0x000386d0
+  paddr: 0x000386d0
+  size: 14
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 12
+  timestamp: -
+  vaddr: 0x000387b0
+  paddr: 0x000387b0
+  size: 12
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 13
+  timestamp: -
+  vaddr: 0x00038870
+  paddr: 0x00038870
+  size: 19
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 14
+  timestamp: -
+  vaddr: 0x000389a0
+  paddr: 0x000389a0

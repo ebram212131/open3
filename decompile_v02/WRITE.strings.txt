@@ -1,0 +1,51 @@
+     paddr      vaddr len size section type    string                                                                         
+------------------------------------------------------------------------------------------------------------------------------
+0x00009e6d 0x00009e6d   5    6         ascii   FILE:
+0x00009e73 0x00009e73   4    5         ascii   .DRV
+0x00009e78 0x00009e78   4    5         ascii   %s%s
+0x00009e7d 0x00009e7d  13   14         ascii   ExtDeviceMode
+0x00009e9c 0x00009e9c   5   10         utf16le $0<H`
+0x00009eb0 0x00009eb0   6    7         ascii   KERNEL
+0x00009eda 0x00009eda   8    9         ascii   iMeasure
+0x00009ee3 0x00009ee3   7    8         ascii   iDigits
+0x00009eeb 0x00009eeb   6    7         ascii   iLZero
+0x00009ef2 0x00009ef2  14   15         ascii   RegisterPenApp
+0x00009f01 0x00009f01  14   15         ascii   ProcessWriting
+0x00009f10 0x00009f10  19   20         ascii   PostVirtualKeyEvent
+0x00009f24 0x00009f24   6    7         ascii   TPtoDP
+0x00009f2b 0x00009f2b  14   15         ascii   CorrectWriting
+0x00009f3a 0x00009f3a  17   18         ascii   SymbolToCharacter
+0x00009f62 0x00009f62   6    7         ascii   DTWAIT
+0x00009f78 0x00009f78   5   10         utf16le  ?\aǿǿ blocks=Basic Latin,Latin Extended-B
+0x00009f8a 0x00009f8a   5    6         ascii        
+0x00009f90 0x00009f90   5    6         ascii        
+0x00009f96 0x00009f96   5    6         ascii        
+0x00009f9c 0x00009f9c   5    6         ascii        
+0x00009fa2 0x00009fa2   5    6         ascii        
+0x00009fa8 0x00009fa8   5    6         ascii        
+0x0000a00c 0x0000a00c   4    5         ascii   .WRI
+0x0000a012 0x0000a012   4    5         ascii   .DOC
+0x0000a018 0x0000a018   4    5         ascii   .GLS
+0x0000a01e 0x0000a01e   4    5         ascii   .drv
+0x0000a032 0x0000a032   4    5         ascii   .BKP
+0x0000a038 0x0000a038   4    5         ascii   .BAK
+0x0000a03e 0x0000a03e   7    8         ascii   MSWrite
+0x0000a046 0x0000a046   5    6         ascii   Fontx
+0x0000a050 0x0000a050   7    8         ascii   windows
+0x0000a058 0x0000a058   6    7         ascii   Device
+0x0000a060 0x0000a060   7    8         ascii   devices
+0x0000a068 0x0000a068   6    7         ascii   Backup
+0x0000a070 0x0000a070  12   13         ascii   MSWRITE_MENU
+0x0000a07e 0x0000a07e  11   12         ascii   MSWRITE_DOC
+0x0000a08a 0x0000a08a  13   14         ascii   MSWRITE_RULER
+0x0000a098 0x0000a098  16   17         ascii   MSWRITE_PAGEINFO
+0x0000a0aa 0x0000a0aa  12   13         ascii   ~WRI0000.TMP
+0x0000a0b8 0x0000a0b8   6    7         ascii   System
+0x0000a0c0 0x0000a0c0   8    9         ascii   mw_acctb
+0x0000a0ca 0x0000a0ca   8    9         ascii   NullPort
+0x0000a0d4 0x0000a0d4   7    8         ascii   mwlores
+0x0000a0dc 0x0000a0dc   7    8         ascii   mwhires
+0x0000a0e4 0x0000a0e4   7    8         ascii   mw_icon
+0x0000a0ec 0x0000a0ec   7    8         ascii   mw_menu
+0x0000a0f4 0x0000a0f4   9   10         ascii   ScrollBar
+0x0000a0fe 0x0000a0fe   6    7       

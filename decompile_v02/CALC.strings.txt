@@ -1,0 +1,49 @@
+     paddr      vaddr len size section type    string                                                                                               
+----------------------------------------------------------------------------------------------------------------------------------------------------
+0x00006a79 0x00006a79   6    7         ascii   layout
+0x00006a80 0x00006a80   4    5         ascii   EDIT
+0x00006aea 0x00006aea   4    5         ascii   O@0.
+0x00006b1e 0x00006b1e   7    8         ascii   SciCalc
+0x00006b28 0x00006b28  10   11         ascii   background
+0x00006b55 0x00006b55   4   10         utf16be ÿÿÿÿ
+0x00006b68 0x00006b68  20   20         ascii   ]T]u]v]w]x=m=k=b=c=d
+0x00006b7d 0x00006b7d   9    9         ascii   (=t=_=h=g
+0x00006b87 0x00006b87   9    9         ascii   )=e=f=i=j
+0x00006b97 0x00006b97  33   33         ascii   sInJ7J4J1J0IAJ8J5J2JPIBJ9J6J3JUIC
+0x00006bc7 0x00006bc7   7    7         ascii   Y<g<l<j
+0x00006be1 0x00006be1   8    9         ascii   S8421504
+0x00006bef 0x00006bef   8    9         ascii   sDecimal
+0x00006bf8 0x00006bf8   4    5         ascii   intl
+0x00006bfe 0x00006bfe   5   10         utf16le Myz{|
+0x00006c1e 0x00006c1e   6    7         ascii   colors
+0x00006c25 0x00006c25   4    5         ascii   intl
+0x00006c36 0x00006c36  19   38         utf16le |$W&¤4¨&»4Â&Ñ4Ø&ë4^ blocks=Basic Latin,Latin-1 Supplement
+0x00006cb7 0x00006cb7   6    7         ascii   layout
+0x00006cc0 0x00006cc0 100  100         ascii   AABBCCDDEEFF00112233445566778899!iSbOcTdRjY_#h@gMkNeLfVmXtI}H~Pn/Z*[%^-]=o+\&V|W^X~a;`<Y(()).U,U\xQQ
+0x00006d46 0x00006d46   5    6         ascii   e-001
+0x00006d4c 0x00006d4c   7    8         ascii   1.e-001
+0x00006d59 0x00006d59   4    8         utf16le +0- 
+0x00006d8c 0x00006d8c  13   14         ascii   _C_FILE_INFO=
+0x00006ddf 0x00006ddf  33   33         ascii            (((((                  H
+0x00006e0f 0x00006e0f  10   10         ibm037  dddddddddd
+0x00006e20 0x00006e20   6    6         ibm037  aaaaaa
+0x00006e40 0x00006e40   6    6         ibm037  bbbbbb
+0x00006f31 0x00006f31   7    7         ascii   \r\t\f\f\f\a\b
+0x00006f5f 0x00006f5f   4    5         ascii   sqrt
+0x00006fd9 0x00006fd9   5    6         ascii   log10
+0x00006fe9 0x00006fe9   4    4         ascii   \fN\f)
+0x00007001 0x00007001   4    4         ascii   \fN\f)
+0x0000707b 0x0000707b   5    6         ascii   cotan
+0x0000708b 0x0000708b   4    4         ascii   \rb\f)
+0x00007093 0x00007093   4    5         ascii   asin
+0x000070ab 0x000070ab   4    5         ascii   acos
+0x000070c3 0x000070c3   4    5         ascii   atan
+0x000070db 0x000070db   5    6         ascii   atan2
+0x0000710b 0x0000710b   4    5         ascii   sinh
+0x00007123 0x00007123   4    5         ascii   cosh
+0x0000713b 0x0000713b   4    5         ascii   tanh
+0x00007152 0x00007152   5    6         ascii   e+000
+0x000071fc 0x000071fc   6    6         ascii   1#SNAN
+0x00007203 0x00007203   6    6         ascii   1#QNAN
+0x0000720a 0x0000720a   5    5         ascii   1#INF
+0x

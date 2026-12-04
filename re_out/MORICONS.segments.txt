@@ -1,0 +1,5 @@
+
+; ---- stderr ----
+ERROR: ne: image_segment_entries count is < 1
+ERROR: ne: failed to parse bin
+ERROR: No binary object currently selected.

@@ -1,0 +1,175 @@
+Resource 0
+  name: GROUP_ICON 3
+  timestamp: -
+  vaddr: 0x0000c7e0
+  paddr: 0x0000c7e0
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 6
+  timestamp: -
+  vaddr: 0x000104d0
+  paddr: 0x000104d0
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 7
+  timestamp: -
+  vaddr: 0x0000c820
+  paddr: 0x0000c820
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON SHEETICON
+  timestamp: -
+  vaddr: 0x00010500
+  paddr: 0x00010500
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON DATAICON
+  timestamp: -
+  vaddr: 0x00010530
+  paddr: 0x00010530
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON COMMICON
+  timestamp: -
+  vaddr: 0x00010560
+  paddr: 0x00010560
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 2
+  timestamp: -
+  vaddr: 0x0000c860
+  paddr: 0x0000c860
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 1
+  timestamp: -
+  vaddr: 0x0000c8a0
+  paddr: 0x0000c8a0
+  size: 3
+  type: MOVABLE, PRELOAD
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x00010590
+  paddr: 0x00010590
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON MSDOSICON
+  timestamp: -
+  vaddr: 0x000105c0
+  paddr: 0x000105c0
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x000105f0
+  paddr: 0x000105f0
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x00010620
+  paddr: 0x00010620
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x00010650
+  paddr: 0x00010650
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x00010680
+  paddr: 0x00010680
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x000106b0
+  paddr: 0x000106b0
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x000106e0
+  paddr: 0x000106e0
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x00010710
+  paddr: 0x00010710
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x00010740
+  paddr: 0x00010740
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x00010770
+  paddr: 0x00010770
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x000107a0
+  paddr: 0x000107a0
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x000107d0
+  paddr: 0x000107d0
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: GROUP_ICON 31944
+  timestamp: -
+  vaddr: 0x00010800
+  paddr: 0x00010800
+  size: 3
+  type: MOVABLE,

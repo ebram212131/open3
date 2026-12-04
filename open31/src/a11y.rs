@@ -1,0 +1,131 @@
+//! Accessibility support: Orca screen-reader toggle (Win+Alt+S), persistent
+//! from the Control Panel, with AT-SPI labels and live announcements.
+
+use gtk4::prelude::*;
+use gtk4::prelude::AccessibleExtManual;
+use gtk4::AccessibleRole;
+use std::cell::RefCell;
+use std::process::Child;
+
+thread_local! {
+    static STATE: RefCell<A11yState> = RefCell::new(A11yState::default());
+}
+
+struct A11yState {
+    enabled: bool,
+    orca: Option<Child>,
+    announce: Option<gtk4::Label>,
+}
+
+impl Default for A11yState {
+    fn default() -> Self {
+        Self {
+            enabled: crate::settings::get().screen_reader,
+            orca: None,
+            announce: None,
+        }
+    }
+}
+
+/// Register the live-region label used for spoken announcements.
+pub fn init(announce_label: &gtk4::Label) {
+    announce_label.set_accessible_role(AccessibleRole::Alert);
+    STATE.with(|s| s.borrow_mut().announce = Some(announce_label.clone()));
+}
+
+pub fn is_enabled() -> bool {
+    STATE.with(|s| s.borrow().enabled)
+}
+
+/// Set an AT-SPI accessible label on any widget.
+pub fn set_label<W: IsA<gtk4::Accessible>>(w: &W, text: &str) {
+    w.update_property(&[gtk4::accessible::Property::Label(text)]);
+}
+
+fn find_orca() -> bool {
+    std::process::Command::new("which")
+        .arg("orca")
+        .output()
+        .map(|o| o.status.success())
+        .unwrap_or(false)
+}
+
+/// Toggle screen-reader mode. Persisted; announces the new state.
+pub fn set_enabled(on: bool) {
+    crate::settings::with_mut(|s| s.screen_reader = on);
+    let mut orca_started = false;
+    STATE.with(|s| {
+        let mut s = s.borrow_mut();
+        if on {
+            orca_started = find_orca()
+                && match std::process::Command::new("orca").spawn() {
+                    Ok(child) => {
+                        s.orca = Some(child);
+                        true
+                    }
+                    Err(_) => false,
+                };
+        } else {
+            if let Some(mut child) = s.orca.take() {
+                let _ = child.kill();
+            }
+            orca_started = false;
+        }
+        s.enabled = on;
+    });
+    // restyle every open window
+    if let Some(list) = crate::shell::window_list() {
+        for w in list {
+            if on {
+                w.root.add_css_class("a11y-mode");
+            } else {
+                w.root.remove_css_class("a11y-mode");
+            }
+        }
+    }
+    if on {
+        announce(if orca_started {
+            "Screen reader mode enabled. Orca started."
+        } else {
+            "Screen reader mode enabled. Orca is not installed; in-app accessibility is active."
+        });
+    } else {
+        announce("Screen reader mode disabled.");
+    }
+}
+
+pub fn toggle() {
+    let on = !is_enabled();
+    set_enabled(on);
+}
+
+/// Apply the persisted screen-reader setting at startup (auto-enable).
+pub fn apply_saved() {
+    let on = crate::settings::get().screen_reader;
+    STATE.with(|s| s.borrow_mut().enabled = on);
+    if on {
+        if find_orca() {
+            STATE.with(|s| {
+                let mut s = s.borrow_mut();
+                match std::process::Command::new("orca").spawn() {
+                    Ok(child) => s.orca = Some(child),
+                    Err(_) => {}
+                }
+            });
+        }
+        if let Some(list) = crate::shell::window_list() {
+            for w in list {
+                w.root.add_css_class("a11y-mode");
+            }
+        }
+    }
+}
+
+pub fn announce(text: &str) {
+    STATE.with(|s| {
+        if let Some(l) = &s.borrow().announce {
+            l.set_text(text);
+        }
+    });
+    println!("[open31-a11y] {text}");
+}

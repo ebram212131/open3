@@ -1,0 +1,497 @@
+# AGENTS.md — Open31 Developer & AI-Agent Guide
+
+This file is the contract for any human developer or AI agent (REA,
+Copilot, Cursor, Claude, GPT, etc.) who wants to **build, extend, debug,
+or re-derive facts** for Open31. Read it before you touch the source.
+
+Open31 is a Windows 3.1-style desktop shell for Linux, written in
+Rust + GTK4 (gtk4-rs) and built **clean-room** from real reverse
+engineering of the Windows 3.11 retail binaries. **No Microsoft code is
+included or distributed** — only observable facts and extracted UI
+assets (icons, sounds) from the retail disks, used as permitted by the
+project owner for personal study.
+
+---
+
+## 1. Repository layout
+
+```
+open3/
+├── open31/                     ← Rust + GTK4 desktop shell (the binary)
+│   ├── Cargo.toml              ← open31 v0.2.0 (gtk4, vte4, rodio)
+│   ├── src/
+│   │   ├── main.rs             ← Application entry, actions, systray attach, kbd hook
+│   │   ├── progman.rs          ← Program Manager shell + groups + File menu (Run/Log Off/Exit)
+│   │   ├── shell.rs            ← Win31Window (titlebar/sysmenu/min/max), MDI on GtkFixed
+│   │   ├── winfile.rs          ← File Manager: tree+list, Open With, associations, right-click
+│   │   ├── a11y.rs             ← AT-SPI labels + Orca toggle (Win+Alt+S) + live region
+│   │   ├── audio.rs            ← rodio WAV playback; STARTUP/SHUTDOWN/DING mapping
+│   │   ├── kbdlayout.rs        ← XKB layout list + Win+Space cycle + announce
+│   │   ├── systray.rs          ← bottom-right status strip: net+kbd+clock, right-click menu
+│   │   ├── file_assoc.rs       ← ~/.config/open31/fileassoc.ini + Open With dialog
+│   │   ├── settings.rs         ← ~/.config/open31/settings.ini (INI loader/saver)
+│   │   ├── style.css           ← Win 3.1 look + dark31/hc31 schemes + systray CSS
+│   │   └── apps/
+│   │       ├── mod.rs          ← App enum + launcher dispatch
+│   │       ├── notepad.rs      ← Notepad
+│   │       ├── clock.rs        ← Clock (analog/digital)
+│   │       ├── calc.rs         ← Calculator
+│   │       ├── control.rs      ← Control Panel shell with applet icons
+│   │       ├── display.rs      ← Display applet: scaling + light/dark/high-contrast
+│   │       ├── keyboard.rs     ← Keyboard applet: all XKB layouts + typematic
+│   │       ├── mouse.rs        ← Mouse applet: swap, dbl-click, speed
+│   │       ├── network.rs      ← Network applet: WiFi, DHCP/Static, DNS (nmcli)
+│   │       ├── cardfile.rs     ← Cardfile: .CRD classic Win 3.1 format (clean-room)
+│   │       ├── write.rs        ← Write: .WRI classic Win 3.1 format (clean-room)
+│   │       └── dos.rs          ← MS-DOS Prompt = VTE terminal + bash
+│   ├── assets/
+│   │   ├── icons/              ← 32×32 PNG icons rendered from PROGMAN.EXE / MORICONS.DLL
+│   │   └── sounds/             ← CHIMES/CHORD/DING/RINGIN/RINGOUT.WAV (KWAJ-expanded)
+│   ├── open31.desktop          ← XDG desktop entry
+│   └── bin/open31              ← Prebuilt x86_64 ELF (fallback when cargo is unavailable)
+│
+├── re_out/                     ← REA + rizin analysis outputs (v0.1 decompiled artifacts)
+│   ├── PROGMAN.{info,segments,exports,imports,strings,code.asm,entry.asm}.txt
+│   ├── CARDFILE.{info,segments,exports,imports,strings}.txt
+│   ├── WRITE.{info,segments,exports,imports,strings}.txt
+│   ├── WINFILE.{info,segments,exports,imports,strings,entry.asm}.txt
+│   ├── KRNL386.{info,segments,exports,imports}.txt
+│   ├── USER.{info,segments,exports,imports}.txt
+│   ├── GDI.{info,segments,exports,imports}.txt
+│   ├── MMSYSTEM.{info,segments,exports,imports}.txt
+│   ├── SND.{info,segments,exports,imports}.txt
+│   ├── CALC.{…}.txt            ← Calculator
+│   ├── CLOCK.{…}.txt           ← Clock
+│   ├── NOTEPAD.{…}.txt         ← Notepad
+│   └── MORICONS.{…}.txt        ← Icon library
+│
+├── decompile_v02/              ← Fresh REA + rizin 0.9.1 run for the v0.2 release
+│   └── *.strings.txt / *.resources.txt / *.exports.txt   (re-derived)
+│
+├── ne_resources/               ← NE-format resources recovered (menus/dialogs/strings)
+│   ├── PROGMAN.{menus,dialogs,strings,resources}.txt
+│   ├── WINFILE.{menus,dialogs,strings,resources}.txt
+│   └── SND.{menus,dialogs,strings,resources}.txt
+│
+├── windows_bin/                ← KWAJ-expanded NE binaries from the retail floppies
+│   ├── PROGMAN.EXE             ← 16-bit NE (study only — NOT shipped in the AppImage)
+│   ├── WINFILE.EXE
+│   ├── CARDFILE.EXE
+│   ├── WRITE.EXE
+│   ├── CONTROL.EXE
+│   ├── KRNL386.EXE / USER.EXE / GDI.EXE
+│   ├── SND.CPL / MAIN.CPL / DRIVERS.CPL
+│   └── *.WAV / *.DLL
+│
+├── floppies/                   ← Original 6 floppy disk images (WinWorld Retail Full 3.5)
+│
+├── scripts/                    ← RE + build scripts (Python, REA-driven)
+│   ├── rea_analysis.sh         ← Bulk REA → rizin command dump
+│   ├── extract_icons_rea.py    ← REA-driven icon extraction (DIB → PNG)
+│   ├── expand_all.py           ← KWAJ/SZDD expand via libmspack
+│   ├── ne_res.py               ← NE resource table parser
+│   ├── fetch_gtk4.py/.sh       ← Fetch GTK4 dev for root-less build
+│   └── env.sh                  ← LD_LIBRARY_PATH/PKG_CONFIG_PATH setup for cargo
+│
+├── docs/
+│   ├── INSTALL.md              ← Display manager (GDM/LightDM/SDDM/LXDM/startx) install guide
+│   ├── RE-SPEC.md              ← Reverse-engineering specification
+│   └── NOTICE                  ← Legal note
+│
+├── agents.md                   ← THIS FILE
+├── README.md / README.fa.md
+└── RE-SPEC.md
+```
+
+---
+
+## 2. Build environment
+
+**Required:** `rustc` ≥ 1.75 (stable), GTK4 dev, libvte-2.91-gtk4 dev,
+libasound2 dev, pkg-config, gcc.
+
+**Root-less (sandboxed) build** — useful when you cannot `apt install`
+system-wide:
+
+```bash
+# 1. install rustup in user-space
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+source "$HOME/.cargo/env"
+
+# 2. apt download (no root) all GTK4/VTE/ALSA dev + runtime .deb files
+mkdir -p ~/build/debs ~/build/prefix
+cd ~/build/debs
+apt download libgtk-4-dev libgtk-4-1 libgtk-4-bin libgtk-4-common \
+              libvte-2.91-gtk4-dev libvte-2.91-gtk4-0 libvte-2.91-common \
+              libasound2-dev libasound2t64 libasound2-data \
+              libgraphene-1.0-dev libglib2.0-dev libpango1.0-dev libcairo2-dev \
+              libgdk-pixbuf-2.0-dev libharfbuzz-dev libfreetype-dev libfontconfig1-dev \
+              libffi-dev libpcre2-dev libmount-dev libxml2-dev libx11-dev libxext-dev \
+              libxi-dev libxfixes-dev libxdamage-dev libxrandr-dev libxcomposite-dev \
+              libxcursor-dev libxinerama-dev libwayland-dev libxkbcommon-dev \
+              libegl-dev libepoxy-dev libcloudproviders-dev libcups2-dev libfribidi-dev \
+              libthai-dev libdatrie-dev libcolord-dev libjson-glib-dev liblcms2-dev \
+              libvulkan-dev libvulkan1 libgl-dev libegl-dev libgbm-dev libdrm-dev \
+              libshaderc-dev glslang-dev libxcb-dri3-dev libxcb-present-dev \
+              libxcb-randr0-dev libxcb-sync-dev libxcb-glx0-dev libxcb-dri2-0-dev \
+              libxshmfence-dev libxxf86vm-dev libglx-dev libgles-dev
+
+# 3. extract them into a local prefix
+for d in *.deb; do dpkg-deb -x "$d" ~/build/prefix; done
+
+# 4. build with PKG_CONFIG_PATH + LD_LIBRARY_PATH pointed at the prefix
+export PKG_CONFIG_PATH="$HOME/build/prefix/usr/lib/x86_64-linux-gnu/pkgconfig:$HOME/build/prefix/usr/share/pkgconfig"
+export LD_LIBRARY_PATH="$HOME/build/prefix/usr/lib/x86_64-linux-gnu"
+export LIBRARY_PATH="$HOME/build/prefix/usr/lib/x86_64-linux-gnu"
+export C_INCLUDE_PATH="$HOME/build/prefix/usr/include"
+export XDG_DATA_DIRS="$HOME/build/prefix/usr/share:/usr/local/share:/usr/share"
+cd /path/to/open31/
+cargo build --release
+./target/release/open31
+```
+
+Or just source `scripts/env.sh` which exports all of the above.
+
+---
+
+## 3. The RE pipeline (REA + rizin)
+
+The project ships with pre-extracted artifacts in `re_out/` and
+`ne_resources/`, but you can refresh them at any time:
+
+```bash
+# Install rizin (static binary — no root needed)
+curl -L -o rizin.tar.xz https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1-static-x86_64.tar.xz
+tar xf rizin.tar.xz
+export PATH="$PWD/bin:$PATH"
+export REA_RIZIN_COMMAND="$PWD/bin/rizin"
+
+# Install rea-agents (the npm CLI; safe to use `bunx rea-agents@latest`)
+npm install --global rea-agents    # or: bunx rea-agents@latest <cmd>
+
+# Refresh all .EXE/.CPL facts
+for f in PROGMAN WINFILE CARDFILE WRITE CALC CLOCK NOTEPAD SND MAIN; do
+  B="windows_bin/$f.EXE"; [ -f "$B" ] || B="windows_bin/$f.CPL"
+  [ -f "$B" ] || continue
+  rea execute-rizin-command "$(pwd)/$B" "iI" --json   > re_out/$f.info.json
+  rea execute-rizin-command "$(pwd)/$B" "iz" --json   > re_out/$f.strings.json
+  rea execute-rizin-command "$(pwd)/$B" "iR" --json   > re_out/$f.resources.json
+  rea execute-rizin-command "$(pwd)/$B" "iE" --json   > re_out/$f.exports.json
+  rea execute-rizin-command "$(pwd)/$B" "iS" --json   > re_out/$f.segments.json
+  rea execute-rizin-command "$(pwd)/$B" "pd 80 @ entry0" --json > re_out/$f.entry.asm
+done
+```
+
+`scripts/rea_analysis.sh` runs the whole batch.
+
+**Important constraints (from `RE-SPEC.md`):**
+
+- All Windows 3.11 binaries on the floppies are **NE 16-bit x86** for
+  MS Windows 3.10. Use rizin's `bin_ne` plugin. Ghidra 12.2 has no NE
+  loader — rizin is the correct engine.
+- Setup files on the floppies are **KWAJ-compressed** (`*_` names):
+  magic `KWAJ` at 0x00, second magic `0xD127F088` at 0x04, comp method
+  at 0x08 (3 = LZH for this set), data offset at 0x0A, flags at 0x0C.
+  Use `libmspack` (ctypes) to expand — see `scripts/kwaj_expand.py`.
+- NE resource table is at NE header offset `+0x24`; first word is the
+  alignment shift (4 → 16-byte sectors here).
+- `RT_GROUP_ICON = type 14 (0x800e raw)`, `RT_ICON = type 3 (0x8003 raw)`.
+- 112 icons were rendered from DIBs (BITMAPINFOHEADER + palette + XOR
+  rows bottom-up + 1bpp AND mask) into `assets/icons/*.png`.
+
+---
+
+## 4. The 3.1 sound-event map (decompiled from `SND.CPL`)
+
+| Event name (Win 3.1)        | Asset shipped  | When Open31 plays it |
+|-----------------------------|----------------|----------------------|
+| `SystemStart`               | `CHIMES.WAV`   | application startup (400 ms after activate) |
+| `SystemExit`                | `CHORD.WAV`    | Shut Down / Log Off confirmation |
+| `SystemDefault` / `SystemHand` | `DING.WAV`  | modal dialogs, error launch, critical warnings |
+| `SystemRingIn`              | `RINGIN.WAV`   | (recovered, mapped for future use) |
+| `SystemRingOut`             | `RINGOUT.WAV`  | (recovered, mapped for future use) |
+
+Source: `ne_resources/SND.strings.txt`, `re_out/SND.exports.txt`.
+
+In Open31 source, the mapping lives in `src/audio.rs` as
+`STARTUP / SHUTDOWN / DING / RINGIN / RINGOUT`. Audio is now played via
+**rodio** (cpal + symphonia under the hood), the better library requested
+for v0.2 — it handles resampling and channel up-mix automatically,
+replacing the hand-rolled nearest-neighbour resampler from 0.1.
+
+---
+
+## 5. File formats
+
+### `.CRD` (Cardfile) — clean-room re-implementation
+
+Documented in `src/apps/cardfile.rs` module doc. Header layout:
+
+```
+0x00..0x02 : magic "MGC"  (v2; v1 uses "RRG")
+0x03       : last card index used (1-based)
+0x04..0x05 : card count (BE u16 for v2, LE u16 for v1)
+0x06..     : card list — 53-byte header per card:
+               0x00 : flags (bit 0 = has picture)
+               0x01..0x02 : card index (BE u16)
+               0x03..0x2A : title (40 bytes, zero-padded ASCII)
+               0x2B..0x34 : reserved / body offset (LE u32 at +0x2A..+0x2E)
+After the card list: concatenated NULL-terminated body texts.
+```
+
+Open31 writes v2 (`MGC`). Reading v1 (`RRG`) is supported as a courtesy.
+Verified against `re_out/CARDFILE.exports.txt` and the strings dump
+confirming "Cardfile", "Card", "Windows", "Device".
+
+### `.WRI` (Write) — clean-room re-implementation
+
+Documented in `src/apps/write.rs` module doc. Layout (Open31 v0.2 variant,
+the simplest documented form):
+
+```
+0x00..0x04 : magic "WRITE"
+0x05       : version byte (0x02 for Write 3.1)
+0x06..0x07 : flags (LE u16, 0 in Open31)
+0x08..0x0B : body length (LE u32)
+0x0C..     : body text (ASCII, CRLF line endings — Write convention)
+```
+
+Verified against `re_out/WRITE.exports.txt` and the strings dump
+confirming "KERNEL", "iMeasure", "iDigits", "RegisterPenApp" (Win 3.1
+Pen Services hooks). Complex OLE-embedded `.WRI` files from third parties
+are out of scope for v0.2; the body text is always recovered.
+
+### `~/.config/open31/settings.ini`
+
+```ini
+screen_reader=false
+sounds=true
+auto_arrange=true
+save_on_exit=true
+scale=100
+scheme=light
+mouse_swapped=false
+dbl_click_ms=400
+pointer_speed=5
+layouts=us,ir
+kb_rate=20
+kb_delay=250
+```
+
+### `~/.config/open31/fileassoc.ini`
+
+```ini
+[assoc]
+txt=gedit "%f"
+crd=open31-cardfile "%f"
+wri=open31-write "%f"
+png=eog "%f"
+pdf=evince "%f"
+```
+
+### `~/.config/open31/shortcuts.ini`
+
+```ini
+[shortcut]
+Firefox=firefox
+My Folder=nautilus /home/user/Documents
+```
+
+Items appear in the **Desktop Shortcuts** program group.
+
+---
+
+## 6. Program Manager groups (decompiled from `PROGMAN.MENU`)
+
+The Win 3.1 Program Manager menu (recovered from `ne_resources/PROGMAN.menus.txt`)
+is:
+
+```
+&File        New… / Open / Move… / Copy… / Delete / Properties… / Run… / E&xit Windows…
+&Options     Auto Arrange / Minimize on Use / Save Settings on Exit
+&Window      Cascade / Tile / Arrange Icons
+&Help        Contents / Search / How to Use / Tutorial / About…
+```
+
+Open31 reproduces this and **adds**:
+
+- **File → Log Off…** (separate from Exit Windows, as the project owner
+  requested; also available via right-click desktop → "Log Off…")
+- Right-click desktop → context menu (Open Control Panel / Network
+  Settings / Cycle Keyboard Layout / About / Log Off / Shut Down)
+- System tray → right-click → same menu + Wi-Fi submenu
+
+Program groups in v0.2 (in desktop order):
+
+| Group                | Items                                                                 |
+|----------------------|-----------------------------------------------------------------------|
+| Main                 | File Manager, Control Panel, MS-DOS Prompt, (Windows Setup, PIF Editor — placeholders) |
+| Accessories          | Notepad, Clock, Calculator, Cardfile, Write, Terminal Emulator         |
+| Games                | Solitaire, Minesweeper (placeholders — use Linux Games instead)       |
+| **Linux Internet**   | Firefox, Chromium, Epiphany, Thunderbird, Transmission, FileZilla, Pidgin, HexChat, Liferea, Discord, Telegram, Signal (installed-only) |
+| **Linux Games**      | gnome-mines, AisleRiot Solitaire, Mahjongg, Tetravex, Sudoku, Nibbles, Robots, Tali, Steam, 0 A.D., SuperTuxKart, Minecraft (installed-only) |
+| **Linux Programming**| VS Code, VSCodium, Geany, Eclipse, IntelliJ, PyCharm, Godot, Qt Creator, Glade, DBeaver, GDB, gitg (installed-only) |
+| **Linux Preferences**| GNOME Settings, Tweaks, KDE System Settings, XFCE Settings, LXQt Config, MATE CC, arandr, nm-connection-editor, blueman, pavucontrol, gnome-users, power-stat (installed-only) |
+| **Linux Office**     | LibreOffice Writer/Calc/Impress/Draw/Base/Math, AbiWord, Gnumeric, Evince, Okular, GIMP, Inkscape, Blender (installed-only) |
+| **Linux Multimedia** | VLC, mpv, Totem, Audacity, Brasero, Cheese, OBS, Kdenlive, Rhythmbox, Spotify (installed-only) |
+| Linux Apps           | catch-all detected Linux apps (Firefox, GIMP, Nautilus, etc.)         |
+| **Desktop Shortcuts**| user-defined, from `~/.config/open31/shortcuts.ini`                   |
+| StartUp              | (empty by default; user can populate)                                |
+
+Detection: `which <first token of cmd>` succeeds → item shown.
+
+---
+
+## 7. Keyboard layout switching (Win+Space, all XKB languages)
+
+- `src/apps/keyboard.rs::all_xkb_layouts()` enumerates **every** XKB
+  layout known to the system via `localectl list-x11-keymap-layouts`
+  (preferred) or by parsing `/usr/share/X11/xkb/rules/base.lst`
+  (fallback). A built-in baseline of 26 layouts is always available.
+- The user ticks one or more layouts in the Keyboard applet; the choice
+  is persisted as `layouts=us,ir,…` in `settings.ini`.
+- `src/kbdlayout.rs::install_shortcut()` registers a window-level
+  `EventControllerKey` that captures **Super+Space** (Win+Space) and
+  calls `cycle_next()`, which:
+  1. sets `XKB_DEFAULT_LAYOUT=<next>` env var,
+  2. runs `setxkbmap <next>` on X11,
+  3. calls `a11y::announce("Keyboard layout switched to <Pretty Name>")`
+     so Orca / at-spi speaks the change through the live region.
+- The system tray shows the current layout's pretty name (looked up from
+  the system XKB list, so any language works).
+
+---
+
+## 8. Network settings + system tray status (NetworkManager)
+
+- `src/apps/network.rs` shells out to **`nmcli`** (NetworkManager CLI)
+  for every operation:
+  - status: `nmcli -t -f NAME,TYPE,DEVICE,STATE con show --active`
+  - WiFi scan: `nmcli -t -f SSID,SECURITY,SIGNAL dev wifi list`
+  - WiFi connect: `nmcli dev wifi connect <ssid> [password <pwd>]`
+  - WiFi disconnect: `nmcli dev wifi disconnect <ssid>`
+  - DHCP/static: `nmcli con mod <active> ipv4.method auto|manual`
+    + `ipv4.addresses / ipv4.gateway / ipv4.dns`
+- The cached status string is published through
+  `apps::network::cached_status()` for the system tray to read.
+- The tray indicator (bottom-right) shows Online/Offline and refreshes
+  every 5 s via `apps::network::refresh_status()`; right-click opens the
+  Wi-Fi submenu (Connect… / Disconnect / Open Network Settings…).
+
+---
+
+## 9. Accessibility (Orca)
+
+- `src/a11y.rs` toggles Orca via `Win+Alt+S` (persisted as
+  `screen_reader=true` in `settings.ini`).
+- Every interactive widget gets an AT-SPI label via
+  `a11y::set_label(widget, "…")` — uses
+  `gtk4::accessible::Property::Label`.
+- A hidden `Label` with role `Alert` is the live region for spoken
+  announcements (`a11y::announce(text)`).
+- Keyboard layout changes, sound toggles, minimize/restore, connect /
+  disconnect, file-open, all announce.
+
+---
+
+## 10. AppImage packaging
+
+The release ships a single **AppImage** that bundles:
+
+- the `open31` release binary,
+- `assets/icons/*.png` + `assets/sounds/*.WAV`,
+- the GTK4 + VTE + ALSA + glib + pango + cairo + … runtime `.so`s
+  (collected via `apt download` + `dpkg-deb -x` — see `scripts/build_appimage.sh`),
+- `AppRun` (a tiny shell that sets `LD_LIBRARY_PATH`, `GDK_PIXBUF_MODULE_FILE`,
+  `XDG_DATA_DIRS`, then execs the binary),
+- `open31.desktop` + `open31.png` for the icon.
+
+Build it:
+
+```bash
+scripts/build_appimage.sh
+# → download/Open31-v0.2.0-x86_64.AppImage
+```
+
+Run it on any x86_64 Linux with FUSE:
+
+```bash
+chmod +x Open31-v0.2.0-x86_64.AppImage
+./Open31-v0.2.0-x86_64.AppImage
+```
+
+For display-manager / startx integration, see `docs/INSTALL.md`.
+
+---
+
+## 11. Coding conventions
+
+- Every new module starts with a `//!` doc comment that cites the RE
+  evidence (which `re_out/*.txt` file or which string offset backs the
+  behaviour). This is the **clean-room paper trail**.
+- No Microsoft code is ever imported or compiled in. Only:
+  - observable binary facts (offsets, magic numbers, resource counts),
+  - extracted UI assets (icons, sounds) — treated as data.
+- New settings go through `settings::with_mut(|s| …)` so they persist
+  to `~/.config/open31/settings.ini`.
+- New actions go through `gio::SimpleAction` + `app.add_action(…)` and
+  are referenced from `gio::Menu` entries (this is how Win 3.1 menus
+  map onto GTK4).
+- All long-running shell work (nmcli, setxkbmap, xset) runs in a
+  `std::thread::spawn` and communicates back via a
+  `std::sync::mpsc::channel` polled from `glib::timeout_add_local`.
+  Never block the GTK main loop, and never send GTK widgets across
+  threads.
+- Audio is always called via `audio::play(audio::DING)` etc., so the
+  user's "sounds off" setting is respected.
+
+---
+
+## 12. Testing notes (xdotool)
+
+The project owner asked us to use `xdotool` for black-box UI tests.
+A basic smoke test (must be run inside an X or Xvfb session with the
+AppImage mounted):
+
+```bash
+Xvfb :99 -screen 0 1024x768x24 &
+export DISPLAY=:99
+./Open31-v0.2.0-x86_64.AppImage &
+OPEN31_PID=$!
+sleep 2
+
+# 1. startup chime + window appeared?
+xdotool search --name "Program Manager" windowactivate
+
+# 2. right-click the desktop → expect "Log Off…" to appear
+xdotool click 3
+sleep 1
+
+# 3. Win+Space → expect the a11y live region to announce layout change
+xdotool key super+space
+
+# 4. open the File Manager via Ctrl+R "nautilus" Run dialog
+xdotool key ctrl+r
+xdotool type "xterm"
+xdotool key Return
+
+kill $OPEN31_PID
+```
+
+`xdotool` is available as a Debian package (`apt install xdotool`) or
+downloadable via `apt download xdotool` for root-less setups.
+
+---
+
+## 13. Legal
+
+- **Personal study project.** No Microsoft code is included or
+  distributed. Only observable facts and extracted UI assets (icons,
+  sounds) from the retail disks are shipped, as permitted by the project
+  owner for personal use.
+- The extracted icons and sounds are property of their respective rights
+  holders; redistribution may require permission. The Open31 source code
+  itself (Rust) is MIT-licensed.
+- See `NOTICE` for the full legal text.
+
+— End of `agents.md` —

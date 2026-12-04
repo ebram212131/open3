@@ -1,0 +1,16 @@
+     paddr      vaddr len size section type  string            
+---------------------------------------------------------------
+0x0000331e 0x0000331e   9   10         ascii Maximized
+0x00003328 0x00003328   7    8         ascii Options
+0x00003330 0x00003330   8    9         ascii Position
+0x0000333a 0x0000333a   8    9         ascii NoShadow
+0x00003346 0x00003346   6    7         ascii 88%c88
+0x0000334d 0x0000334d   4    5         ascii %c88
+0x00003356 0x00003356   7    8         ascii %s - %s
+0x0000335e 0x0000335e   7    8         ascii iTLzero
+0x00003369 0x00003369   4    5         ascii cckk
+0x0000336f 0x0000336f   4    5         ascii cckk
+0x0000337a 0x0000337a  14   15         ascii RegisterPenApp
+0x0000338a 0x0000338a  11   12         ascii %i,%i,%i,%i
+0x00003396 0x00003396  17   18         ascii %i,%i,%i,%i,%i,%i
+
