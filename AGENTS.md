@@ -11,7 +11,7 @@ included or distributed** — only observable facts and extracted UI
 assets (icons, sounds) from the retail disks, used as permitted by the
 project owner for personal study.
 
-**Current version: v0.4.0** — Accessibility release for blind users: every
+**Current version: v0.4.2** — Accessibility release for blind users: every
 program window is a real AT-SPI dialog announced by Orca, opening a
 program moves keyboard focus into it, **Alt+Tab** cycles windows (WM
 key-grab in the Open31 session + in-shell fallback) and **Ctrl+Esc**
@@ -21,7 +21,12 @@ File→New… creates `.desktop` files, Run dialog + File Manager offer
 **Run with NVIDIA GPU** (only when `nvidia-smi` exists), the AppImage
 embeds the official **FUSE 3 runtime** (type2-runtime `continuous`,
 static libfuse 3.15.0), and the installer handles
-install/uninstall/update with an automatic user-mode fallback.
+install/uninstall/update with an automatic user-mode fallback. The
+v0.4.1/v0.4.2 refinements (verbosity policy, Ctrl cuts speech, tray
+buttons, no speech-dispatcher, the built-in WM stays) live in §9.1/§9.2;
+since v0.4.2 the GitHub release also ships a one-file offline bundle
+(`Open31-v0.4.2-bundle-x86_64.zip`: AppImage + install.sh + uninstall.sh
++ update.sh + session entry + icon + Persian README).
 ---
 
 ## 1. Repository layout
@@ -29,7 +34,7 @@ install/uninstall/update with an automatic user-mode fallback.
 ```
 open3/
 ├── open31/                     ← Rust + GTK4 desktop shell (the binary)
-│   ├── Cargo.toml              ← open31 v0.4.0 (gtk4, vte4, rodio, x11rb)
+│   ├── Cargo.toml              ← open31 v0.4.2 (gtk4, vte4, rodio, x11rb)
 │   ├── src/
 │   │   ├── main.rs             ← Application entry, actions, Run dialog (+NVIDIA checkbox), spawns WM
 │   │   ├── wm.rs               ← Built-in EWMH window manager (pure Rust x11rb) — MapRequest/ConfigureRequest/_NET_*
@@ -131,7 +136,7 @@ open3/
 │   ├── RE-SPEC.md              ← Reverse-engineering specification
 │   └── NOTICE                  ← Legal note
 │
-├── agents.md                   ← THIS FILE
+├── AGENTS.md                   ← THIS FILE
 ├── README.md / README.fa.md
 └── RE-SPEC.md
 ```
@@ -618,18 +623,25 @@ Build it:
 
 ```bash
 scripts/build_appimage.sh
-# → download/Open31-v0.4.0-x86_64.AppImage (embeds the FUSE 3 runtime)
+# → download/Open31-v0.4.2-x86_64.AppImage (embeds the FUSE 3 runtime)
 ```
 
 Run it on any x86_64 Linux with the fuse3 helper (present by default on
 current distros):
 
 ```bash
-chmod +x Open31-v0.4.0-x86_64.AppImage
-./Open31-v0.4.0-x86_64.AppImage
+chmod +x Open31-v0.4.2-x86_64.AppImage
+./Open31-v0.4.2-x86_64.AppImage
 ```
 
-### install/ — install / uninstall / update (v0.3)
+### install/ — install / uninstall / update (v0.3; offline bundle since v0.4.2)
+
+**Offline bundle:** the GitHub release ships
+`Open31-v0.4.2-bundle-x86_64.zip` — unzip it and you get the
+`Open31-v0.4.2-x86_64.AppImage` plus `install.sh`, `uninstall.sh`,
+`update.sh`, the `open31-session` entry script, `open31.png` and the
+Persian `README.fa.md` in one folder; `./install.sh` does everything
+(system install if root, otherwise automatic `~/.local` user install).
 
 `open31/install/install.sh` (with `uninstall.sh` + `update.sh`) installs
 real files — **never extract-and-run**:
@@ -681,7 +693,7 @@ AppImage mounted):
 ```bash
 Xvfb :99 -screen 0 1024x768x24 &
 export DISPLAY=:99
-./Open31-v0.4.0-x86_64.AppImage &
+./Open31-v0.4.2-x86_64.AppImage &
 OPEN31_PID=$!
 sleep 2
 
@@ -719,4 +731,4 @@ downloadable via `apt download xdotool` for root-less setups.
   itself (Rust) is MIT-licensed.
 - See `NOTICE` for the full legal text.
 
-— End of `agents.md` —
+— End of `AGENTS.md` —
