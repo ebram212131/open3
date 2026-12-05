@@ -49,3 +49,7 @@ __VK_LAYER_NV_optimus=NVIDIA_only {}",
 
 /// Menu label used everywhere (Run dialog + File Manager).
 pub const MENU_LABEL: &str = "Run with NVIDIA GPU";
+
+/// Program Manager File-menu label (project-owner wording, v0.3): the entry
+/// acts on the **icon currently selected** in a program group window.
+pub const FILE_MENU_LABEL: &str = "Run Application with NVIDIA GPU";

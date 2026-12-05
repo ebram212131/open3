@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Fetch GTK4 dev+runtime packages without root: full closure -> dpkg -x into ~/opt/root
 set -uo pipefail
-ROOT="$HOME/opt/root"
-DEBS="$HOME/opt/debs"
+# PREFIX can override the extraction target (must match scripts/env.sh)
+ROOT="${PREFIX:-$HOME/opt/root}"
+DEBS="${DEBS_DIR:-$HOME/opt/debs}"
 mkdir -p "$ROOT" "$DEBS"
 cd "$DEBS" || exit 1
 
-SEEDS="libgtk-4-dev libgraphene-1.0-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libharfbuzz-dev libepoxy-dev"
+# libvte-2.91-gtk4-dev: vte4 crate (terminal widget)
+# libasound2-dev: rodio/cpal ALSA backend (audio)
+SEEDS="libgtk-4-dev libgraphene-1.0-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libharfbuzz-dev libepoxy-dev libvte-2.91-gtk4-dev libasound2-dev"
 
 echo "== resolving closure =="
 CANDS=""

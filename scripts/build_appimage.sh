@@ -103,7 +103,12 @@ LIBDST="$APPDIR/usr/lib/x86_64-linux-gnu"
 NEEDED_LIBS=$( (LD_LIBRARY_PATH="$PREFIX/usr/lib/x86_64-linux-gnu" \
                 ldd "$BUILT_BIN" 2>/dev/null || true) \
               | awk '/=> \// {print $3}' \
+              | grep -vE '/(ld-linux|libc\.so|libm\.so|libpthread\.so|libdl\.so|librt\.so|libresolv\.so|libanl\.so|libutil\.so|libnsl\.so|libnss_[a-z0-9]+\.so|libstdc\+\+\.so|libgcc_s\.so)' \
               | sort -u)
+# ^ glibc core libs and the C++ runtime STAY on the host: they are tightly
+#   coupled with the host's /lib/ld-linux loader and NSS modules; bundling a
+#   mismatched copy is a classic AppImage crash source. Everything else
+#   (GTK4 stack, X11/wayland clients, ALSA, pixman…) is bundled.
 
 copy_lib_resolved() {
     local src="$1"
@@ -157,6 +162,28 @@ if [ -f "$PREFIX/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache" ]
     cp -a "$PREFIX/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
           "$APPDIR/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache"
 fi
+
+# Generate a loaders.cache for the BUNDLED loaders (Debian does not ship one
+# in the runtime package). query-loaders emits absolute paths — rewrite the
+# staging prefix to an @APPDIR@ placeholder that the AppRun expands on first
+# run (GDK_PIXBUF_MODULE_FILE → ~/.cache/open31/loaders.cache).
+QL="$PREFIX/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/gdk-pixbuf-query-loaders"
+if [ -x "$QL" ]; then
+    ( LD_LIBRARY_PATH="$LIBDST:${LD_LIBRARY_PATH:-}" "$QL" \
+        "$APPDIR"/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/*.so \
+        2>/dev/null || true ) \
+      | sed "s|$APPDIR|@APPDIR@|g" \
+      > "$APPDIR/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache.tpl"
+    log "loaders.cache template: $(grep -c '^\"' "$APPDIR/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache.tpl" 2>/dev/null || echo 0) loaders"
+fi
+
+# GTK honors GTK_EXE_PREFIX by appending /lib (no multiarch) — provide the
+# plain-lib layout as symlinks so every lookup path resolves:
+#   $GTK_EXE_PREFIX/lib/gtk-4.0/4.0.0/{immodules,printbackends}
+#   $GTK_EXE_PREFIX/lib/gdk-pixbuf-2.0/...
+for m in gtk-4.0 gdk-pixbuf-2.0 gio; do
+    ln -sfn "x86_64-linux-gnu/$m" "$APPDIR/usr/lib/$m"
+done
 log "Library count: $(ls "$LIBDST"/*.so* 2>/dev/null | wc -l)"
 
 # ---------- 4. GTK data files ----------
@@ -213,7 +240,21 @@ export LD_LIBRARY_PATH="$HERE/usr/lib/x86_64-linux-gnu:$HERE/usr/lib:$LD_LIBRARY
 
 # Tell GTK where to find its modules, settings, pixbuf loaders, etc.
 export XDG_DATA_DIRS="$HERE/usr/share:$XDG_DATA_DIRS"
-export GDK_PIXBUF_MODULE_FILE="$HERE/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+
+# gdk-pixbuf loaders cache: expand the @APPDIR@ template once into the user
+# cache dir, then point GDK_PIXBUF_MODULE_FILE at it (PNG/JPEG are built-in,
+# the cache adds GIF/TIFF/BMP/… loaders from the bundle).
+_TPL="$HERE/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache.tpl"
+if [ -f "$_TPL" ]; then
+    _CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/open31"
+    mkdir -p "$_CACHE_DIR"
+    sed "s|@APPDIR@|$HERE|g" "$_TPL" > "$_CACHE_DIR/loaders.cache"
+    export GDK_PIXBUF_MODULE_FILE="$_CACHE_DIR/loaders.cache"
+fi
+
+# GIO modules bundled with the AppImage (gvfs/gsettings helpers).
+export GIO_MODULE_DIR="$HERE/usr/lib/x86_64-linux-gnu/gio/modules"
+
 export GTK_PATH="$HERE/usr/lib/x86_64-linux-gnu/gtk-4.0/4.0.0"
 export GTK_EXE_PREFIX="$HERE/usr"
 export GDK_DEBUG=""
@@ -272,6 +313,11 @@ cat > "$APPDIR/usr/share/metainfo/open31.appdata.xml" <<'APPDATA'
 APPDATA
 
 # ---------- 8. Build the AppImage (FUSE 3 runtime embedded) ----------
+# dpkg -x extraction can leave 0700 directories (glib schemas, print
+# backends…) — AppImages are run by OTHER users, so everything must be
+# world-readable/executable before packaging.
+chmod -R a+rX "$APPDIR"
+
 log "Building AppImage with the LATEST appimagetool + FUSE3 runtime..."
 export ARCHITECTURE=x86_64
 export APPIMAGETOOL_FORCE_NO_SIGN=1

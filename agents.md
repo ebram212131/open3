@@ -367,6 +367,16 @@ installed). When present:
 - The **File Manager** File menu and right-click menu gain **Run** and
   **Run with NVIDIA GPU** for the focused executable (execute bits or
   `.AppImage` extension; the list shows those files with type `EXEC`).
+- The **Program Manager** File menu gains **Run Application with NVIDIA
+  GPU** (added after v0.3.0 tag on the project-owner's request): select a
+  program icon in any group window — a `.desktop` shortcut or a Linux app —
+  then File→Run Application with NVIDIA GPU launches that icon's command
+  through PRIME offload. The entry is only rendered when `nvidia-smi`
+  exists; the `app.run-nvidia` action starts **disabled** and is enabled by
+  the group FlowBox `selected-children-changed` handler
+  (`progman::update_focused_cmd`) only while the focused item is an
+  external command (`ItemKind::Linux`) — built-in apps are windows of the
+  shell process itself and placeholders cannot run.
 - Launching wraps the command with `env __NV_PRIME_RENDER_OFFLOAD=1
   __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only`
   — exactly what `prime-run` sets (NVIDIA PRIME render offload).

@@ -4,10 +4,59 @@
 
 use gtk4::prelude::*;
 use gtk4::*;
+use gtk4::glib;
 use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::shell::{icon_path, Win31Window};
+
+// ---------------------------------------------------------------------------
+// File→Run with NVIDIA GPU (v0.3, project-owner requirement)
+// ---------------------------------------------------------------------------
+// The project owner runs apps from **desktop icons**: select an icon in a
+// Program Manager group, then File→"Run Application with NVIDIA GPU" — the
+// icon's command is launched through NVIDIA PRIME render offload (see
+// `nvidia.rs`). The File Manager (winfile.rs) and the Run dialog (main.rs)
+// have the same feature; this state tracks the focused group item so the
+// Program Manager File menu can act on it.
+thread_local! {
+    /// Command line of the currently selected launchable (ItemKind::Linux)
+    /// icon in any group window; `None` when nothing external is selected.
+    static FOCUSED_CMD: RefCell<Option<String>> = const { RefCell::new(None) };
+    /// Handle to the `app.run-nvidia` action (registered in main.rs when
+    /// `nvidia::available()`); used to enable/disable it on selection change.
+    static RUN_NV_ACTION: RefCell<Option<gio::SimpleAction>> = RefCell::new(None);
+}
+
+/// Store the `app.run-nvidia` action so selection handlers can enable/disable
+/// it. Called from main.rs during action setup (only when nvidia-smi exists).
+pub fn set_run_nvidia_action(a: &gio::SimpleAction) {
+    RUN_NV_ACTION.with(|s| *s.borrow_mut() = Some(a.clone()));
+}
+
+/// Update the focused launchable command and the enabled state of
+/// File→Run Application with NVIDIA GPU.
+fn update_focused_cmd(cmd: Option<String>) {
+    FOCUSED_CMD.with(|c| *c.borrow_mut() = cmd.clone());
+    RUN_NV_ACTION.with(|s| {
+        if let Some(a) = s.borrow().as_ref() {
+            a.set_enabled(cmd.is_some());
+        }
+    });
+}
+
+/// Activate File→Run Application with NVIDIA GPU: launch the focused icon's
+/// command wrapped in the PRIME render offload environment.
+pub fn run_focused_with_nvidia() {
+    let cmd = FOCUSED_CMD.with(|c| c.borrow().clone());
+    match cmd {
+        Some(cmd) => launch_external(&crate::nvidia::wrap_command(&cmd)),
+        None => {
+            crate::audio::play(crate::audio::DING);
+            shell_message("No program item is selected.\nSelect an icon first, then choose File→Run Application with NVIDIA GPU.");
+        }
+    }
+}
 
 pub struct ItemDef {
     pub title: &'static str,
@@ -366,6 +415,13 @@ impl ProgramManager {
         file.append(Some("New..."), Some("app.new-item"));
         file.append_section(None, &gio::Menu::new());
         file.append(Some("Run..."), Some("app.run-dialog"));
+        // v0.3: File→Run Application with NVIDIA GPU — acts on the icon
+        // currently selected in a group window (PRIME render offload). The
+        // entry is only present when nvidia-smi is installed; the action
+        // stays disabled until a launchable icon is selected.
+        if crate::nvidia::available() {
+            file.append(Some(crate::nvidia::FILE_MENU_LABEL), Some("app.run-nvidia"));
+        }
         file.append(Some("Log Off..."), Some("app.logoff"));
         file.append(Some("Exit Windows..."), Some("app.exit-windows"));
 
@@ -426,6 +482,36 @@ fn build_group_flowbox(g: &GroupDef) -> gtk4::FlowBox {
         let child = make_group_item(item);
         flow.insert(&child, -1);
     }
+
+    // ---- v0.3: selection tracking for File→Run Application with NVIDIA GPU
+    // Children are inserted in `g.items` order, so FlowBoxChild::index maps
+    // 1:1 onto the items. Only external commands (ItemKind::Linux — .desktop
+    // shortcuts, Linux apps) can be NVIDIA-offloaded: built-in apps are
+    // windows of this very process, placeholders cannot run at all.
+    {
+        let cmds: Rc<Vec<Option<String>>> = Rc::new(
+            g.items
+                .iter()
+                .map(|i| match &i.kind {
+                    ItemKind::Linux(c) => Some(c.clone()),
+                    _ => None,
+                })
+                .collect(),
+        );
+        let flow2 = flow.clone();
+        let cmds2 = cmds.clone();
+        flow.connect_selected_children_changed(move |_fb| {
+            let picked = flow2
+                .selected_children()
+                .first()
+                .map(|c| c.index())
+                .and_then(|idx| usize::try_from(idx).ok())
+                .and_then(|idx| cmds2.get(idx).cloned())
+                .flatten();
+            update_focused_cmd(picked);
+        });
+    }
+
     flow
 }
 

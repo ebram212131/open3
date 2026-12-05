@@ -108,6 +108,19 @@ fn main() {
         act_run.connect_activate(|_, _| run_dialog());
         app.add_action(&act_run);
 
+        // ---- File→Run Application with NVIDIA GPU (v0.3) ----------------
+        // Acts on the program-group icon selected in the Program Manager.
+        // Registered ONLY when nvidia-smi is installed (project-owner
+        // requirement); starts disabled until a launchable icon is focused
+        // (progman::update_focused_cmd drives the enabled state).
+        if nvidia::available() {
+            let act_run_nv = gio::SimpleAction::new("run-nvidia", None);
+            act_run_nv.set_enabled(false);
+            act_run_nv.connect_activate(|_, _| progman::run_focused_with_nvidia());
+            app.add_action(&act_run_nv);
+            progman::set_run_nvidia_action(&act_run_nv);
+        }
+
         // ---- File→New… (v0.3): create a shortcut as a real .desktop file ----
         let act_new = gio::SimpleAction::new("new-item", None);
         act_new.connect_activate(|_, _| progman::new_item_dialog());
