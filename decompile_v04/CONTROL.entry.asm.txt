@@ -1,0 +1,83 @@
+            ;-- entry0:
+            ;-- segment.code_seg_92:
+            0000:05c0     call  far 0x0000:0xffff                      ; RELOC 16  ; [00] -rwx segment size 10691 named code_seg_92
+            0000:05c5     or    ax, ax
+        ,=< 0000:05c7     jz    0x5e3
+        |   0000:05c9     push  di
+        |   0000:05ca     push  si
+        |   0000:05cb     push  es
+        |   0000:05cc     push  bx
+        |   0000:05cd     push  dx
+        |   0000:05ce     xor   ax, ax
+        |   0000:05d0     push  ax
+        |   0000:05d1     call  far 0x0000:0xffff
+        |   0000:05d6     push  di
+        |   0000:05d7     call  far 0x0000:0xffff
+        |   0000:05dc     or    ax, ax
+       ,==< 0000:05de     jz    0x5e3
+       ||   0000:05e0     call  0x216f
+       ``-> 0000:05e3     mov   ah, 0x4c                               ; 'L'
+            0000:05e5     int   0x21
+            0000:05e7     add   byte [di-0x75], dl
+            0000:05ea     in    al, dx
+            0000:05eb     sub   sp, 0x84
+            0000:05ef     lea   ax, word [bp-0x80]
+            0000:05f2     mov   word [bp-0x82], ax
+        .-> 0000:05f6     mov   bx, word [bp+0x04]
+        :   0000:05f9     cmp   byte [bx], 0x26                        ; '&'
+       ,==< 0000:05fc     jnz   0x601
+       |:   0000:05fe     inc   word [bp+0x04]
+       `--> 0000:0601     mov   bx, word [bp+0x04]
+        :   0000:0604     inc   word [bp+0x04]
+        :   0000:0607     mov   al, byte [bx]
+        :   0000:0609     mov   bx, word [bp-0x82]
+        :   0000:060d     inc   word [bp-0x82]
+        :   0000:0611     mov   byte [bx], al
+        :   0000:0613     or    al, al
+        `=< 0000:0615     jnz   0x5f6
+            0000:0617     push  word [bp+0x06]
+            0000:061a     lea   ax, word [bp-0x80]
+            0000:061d     push  ss
+            0000:061e     push  ax
+            0000:061f     push  ss
+            0000:0620     push  ax
+            0000:0621     call  far 0x0000:0x0119                      ; 0x119
+            0000:0626     push  ax
+            0000:0627     call  far 0x0000:0xffff
+            0000:062c     mov   sp, bp
+            0000:062e     pop   bp
+            0000:062f     ret   0x04
+            0000:0632     push  bp
+            0000:0633     mov   bp, sp
+            0000:0635     sub   sp, 0x84
+            0000:0639     mov   ax, word [bp+0x04]
+            0000:063c     mov   word [bp-0x82], ax
+            0000:0640     lea   ax, word [bp-0x80]
+            0000:0643     mov   word [bp-0x84], ax
+        ,=< 0000:0647     jmp   0x661
+       .--> 0000:0649     cmp   byte [bx], 0x26                        ; '&'
+      ,===< 0000:064c     jnz   0x65d
+      |:|   0000:064e     cmp   byte [bx+0x01], 0x26                   ; '&'
+     ,====< 0000:0652     jnz   0x68e
+    ,=====< 0000:0654     jnz   0x65d
+    |||:|   0000:0656     lea   ax, word [bx+0x01]
+    |||:|   0000:0659     mov   word [bp-0x82], ax
+    `-`---> 0000:065d     inc   word [bp-0x82]
+     | :`-> 0000:0661     mov   bx, word [bp-0x82]
+     | :    0000:0665     cmp   byte [bx], 0x00
+     | `==< 0000:0668     jnz   0x649
+     |      0000:066a     mov   byte [bp-0x80], 0x26                   ; '&'
+     |                                                                 ; [0x26:1]=0
+     |      0000:066e     mov   byte [bp-0x7f], 0x00
+     |      0000:0672     lea   ax, word [bp-0x80]
+     |      0000:0675     push  ss
+     |      0000:0676     push  ax
+     |      0000:0677     push  ds
+     |      0000:0678     push  word [bp+0x04]
+     |      0000:067b     call  far 0x0000:0x02db                      ; 0x2db
+     |      0000:0680     push  ds
+     |      0000:0681     push  word [bp+0x04]
+     |      0000:0684     lea   ax, word [bp-0x80]
+     |      0000:0687     push  ss
+     |      0000:0688     push  ax
+     |      0000:0689     call  far 0x0000:0x0130                      ; 0x130

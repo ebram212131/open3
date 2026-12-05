@@ -57,8 +57,14 @@ pub fn set_enabled(on: bool) {
     STATE.with(|s| {
         let mut s = s.borrow_mut();
         if on {
+            // v0.4: make sure GTK's AT-SPI backend is never disabled (some
+            // environments export NO_AT_BRIDGE=1) before starting Orca.
+            std::env::remove_var("NO_AT_BRIDGE");
             orca_started = find_orca()
-                && match std::process::Command::new("orca").spawn() {
+                && match std::process::Command::new("orca")
+                    .arg("--replace")
+                    .spawn()
+                {
                     Ok(child) => {
                         s.orca = Some(child);
                         true
@@ -104,10 +110,14 @@ pub fn apply_saved() {
     let on = crate::settings::get().screen_reader;
     STATE.with(|s| s.borrow_mut().enabled = on);
     if on {
+        std::env::remove_var("NO_AT_BRIDGE");
         if find_orca() {
             STATE.with(|s| {
                 let mut s = s.borrow_mut();
-                match std::process::Command::new("orca").spawn() {
+                match std::process::Command::new("orca")
+                    .arg("--replace")
+                    .spawn()
+                {
                     Ok(child) => s.orca = Some(child),
                     Err(_) => {}
                 }

@@ -11,11 +11,17 @@ included or distributed** — only observable facts and extracted UI
 assets (icons, sounds) from the retail disks, used as permitted by the
 project owner for personal study.
 
-**Current version: v0.3.0** — Desktop Shortcuts group is powered by real
-`.desktop` files, File→New… creates `.desktop` files, Run dialog + File
-Manager offer **Run with NVIDIA GPU** (only when `nvidia-smi` exists),
-the AppImage embeds the official **FUSE 3 runtime**, and the installer
-handles install/uninstall/update with an automatic user-mode fallback.
+**Current version: v0.4.0** — Accessibility release for blind users: every
+program window is a real AT-SPI dialog announced by Orca, opening a
+program moves keyboard focus into it, **Alt+Tab** cycles windows (WM
+key-grab in the Open31 session + in-shell fallback) and **Ctrl+Esc**
+opens the authentic Windows 3.1 Task List. Still ships the v0.3
+features: Desktop Shortcuts group powered by real `.desktop` files,
+File→New… creates `.desktop` files, Run dialog + File Manager offer
+**Run with NVIDIA GPU** (only when `nvidia-smi` exists), the AppImage
+embeds the official **FUSE 3 runtime** (type2-runtime `continuous`,
+static libfuse 3.15.0), and the installer handles
+install/uninstall/update with an automatic user-mode fallback.
 ---
 
 ## 1. Repository layout
@@ -23,7 +29,7 @@ handles install/uninstall/update with an automatic user-mode fallback.
 ```
 open3/
 ├── open31/                     ← Rust + GTK4 desktop shell (the binary)
-│   ├── Cargo.toml              ← open31 v0.3.0 (gtk4, vte4, rodio, x11rb)
+│   ├── Cargo.toml              ← open31 v0.4.0 (gtk4, vte4, rodio, x11rb)
 │   ├── src/
 │   │   ├── main.rs             ← Application entry, actions, Run dialog (+NVIDIA checkbox), spawns WM
 │   │   ├── wm.rs               ← Built-in EWMH window manager (pure Rust x11rb) — MapRequest/ConfigureRequest/_NET_*
@@ -86,8 +92,13 @@ open3/
 ├── decompile_v02/              ← Fresh REA + rizin 0.9.1 run for the v0.2 release
 │   └── *.strings.txt / *.resources.txt / *.exports.txt   (re-derived)
 │
-├── decompile_v03/              ← NEW in 0.3: fresh REA fact dump made BEFORE the
+├── decompile_v03/              ← Fresh REA fact dump made BEFORE the
 │   │                             0.3 feature work ("اول دیکامپایل بعد اد کن")
+│   └── <NAME>.{info,strings,resources,exports,segments,entry.asm}.txt
+│
+├── decompile_v04/              ← NEW in 0.4: fresh REA fact dump made BEFORE
+│                                 the accessibility work (rea v7.0.0 from
+│                                 npm + static rizin 0.9.1)
 │   └── <NAME>.{info,strings,resources,exports,segments,entry.asm}.txt
 │
 ├── ne_resources/               ← NE-format resources recovered (menus/dialogs/strings)
@@ -179,26 +190,22 @@ Or just source `scripts/env.sh` which exports all of the above.
 ## 3. The RE pipeline (REA + rizin)
 
 The project ships with pre-extracted artifacts in `re_out/`,
-`ne_resources/` and `decompile_v03/`, but you can refresh them at any
-time. The decompile tool is installed as the local **rea skill**:
+`ne_resources/`, `decompile_v03/` and `decompile_v04/`, but you can
+refresh them at any time. The decompile tool is installed from **npm**
+(`rea-agents`), as the project owner requested:
 
 ```bash
-# rea CLI + static rizin, installed as a reusable agent skill:
-REA=/home/z/my-project/skills/rea/node_modules/.bin/rea
-export REA_RIZIN_COMMAND=/home/z/my-project/skills/rea/bin/bin/rizin
-# (see /home/z/my-project/skills/rea/SKILL.md — rea v7.x from github.com/morluto/rea)
+# rea CLI (v7.x) — installed from npm per the project owner
+# ("rea را از npx نصب کن"); rizin is the official static build:
+npm install --global rea-agents      # -> `rea` on PATH (v7.0.0)
+REA="$(npm prefix -g)/bin/rea"
+export REA_RIZIN_COMMAND=/home/z/my-project/tools/rizin/bin/rizin
+# rizin static (no root needed):
+#   curl -L -o rizin.tar.xz https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1-static-x86_64.tar.xz
+#   tar xf rizin.tar.xz && export PATH="$PWD/bin:$PATH"
 
-# Install rizin standalone (static binary — no root needed)
-curl -L -o rizin.tar.xz https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1-static-x86_64.tar.xz
-tar xf rizin.tar.xz
-export PATH="$PWD/bin:$PATH"
-export REA_RIZIN_COMMAND="$PWD/bin/rizin"
-
-# Install rea-agents (the npm CLI; safe to use `bunx rea-agents@latest`)
-npm install --global rea-agents    # or: bunx rea-agents@latest <cmd>
-
-# Refresh all .EXE/.CPL facts (the v0.3 run lives in decompile_v03/;
-# the full script that produced it is scripts/decompile_v03.sh — run it
+# Refresh all .EXE/.CPL facts (the v0.4 run lives in decompile_v04/;
+# the full script that produced it is scripts/decompile_v04.sh — run it
 # BEFORE feature work, per the project owner: "first decompile, then add")
 for f in PROGMAN WINFILE CARDFILE WRITE CALC CLOCK NOTEPAD SND MAIN; do
   B="windows_bin/$f.EXE"; [ -f "$B" ] || B="windows_bin/$f.CPL"
@@ -212,7 +219,8 @@ for f in PROGMAN WINFILE CARDFILE WRITE CALC CLOCK NOTEPAD SND MAIN; do
 done
 ```
 
-`scripts/rea_analysis.sh` runs the whole batch.
+`scripts/rea_analysis.sh` and `scripts/decompile_v04.sh` run the whole
+batch (the v0.4 dump added `CONTROL.CPL` to the list).
 
 **Important constraints (from `RE-SPEC.md`):**
 
@@ -467,17 +475,63 @@ Detection: `which <first token of cmd>` succeeds → item shown.
 
 ---
 
-## 9. Accessibility (Orca)
+## 9. Accessibility (Orca) — the v0.4 overhaul
+
+v0.4 exists because the project owner (a screen-reader user) reported
+that desktop accessibility for the blind was effectively **zero** in
+v0.3: clicking a program did not announce or focus the new window and
+there was no way to reach it. What changed (all verified in the source):
 
 - `src/a11y.rs` toggles Orca via `Win+Alt+S` (persisted as
-  `screen_reader=true` in `settings.ini`).
-- Every interactive widget gets an AT-SPI label via
-  `a11y::set_label(widget, "…")` — uses
-  `gtk4::accessible::Property::Label`.
+  `screen_reader=true` in `settings.ini`). Orca is started with
+  `--replace`, and `NO_AT_BRIDGE` is cleared from the environment so
+  GTK4's AT-SPI backend can never be silently disabled.
+- **Every MDI child is a real AT-SPI window**: `Win31Window` (shell.rs)
+  sets `AccessibleRole::Dialog` and its title as the accessible `Label`
+  property — Orca announces "<title> dialog" and lists it in the
+  window hierarchy.
+- **Focus follows windows**: `apps::launch` calls
+  `Win31Window::focus_window()` after filling the content — restore if
+  minimized, raise, move keyboard focus to the first focusable widget
+  (DFS helper `first_focusable`), announce the switch. The same happens
+  at startup: focus lands on the first program-group icon 300 ms after
+  launch, so arrow keys immediately navigate programs.
+- **Alt+Tab works everywhere**:
+  - in the Open31 session, `wm.rs` (after verifying it really owns the
+    `WM_S<n>` selection — it never steals keys from a host WM) grabs
+    Alt+Tab / Shift+Alt+Tab on the root (Tab keycode located via
+    `get_keyboard_mapping`, NumLock/CapsLock-safe grab combos) and
+    cycles `_NET_CLIENT_LIST` order, raising + focusing each top-level
+    window and updating `_NET_ACTIVE_WINDOW`;
+  - when a host WM owns Alt+Tab, a window-level `EventControllerKey`
+    in main.rs cycles the MDI children instead
+    (`Win31Window::cycle_windows`).
+- **Ctrl+Esc opens the authentic Windows 3.1 Task List**
+  (`Win31Window::task_list`): a modal dialog listing every open window
+  with Switch To / End Task / Cascade / Tile / Cancel. Rows announce
+  themselves as they are selected; Enter or double-click switches to
+  the chosen window; End Task closes it and reopens the list.
+- Every interactive widget still gets an AT-SPI label via
+  `a11y::set_label(widget, "…")` (`gtk4::accessible::Property::Label`)
+  — program icons announce "Program item <name>: press Enter or
+  double-click to start", minimized windows announce "click to
+  restore", and so on.
 - A hidden `Label` with role `Alert` is the live region for spoken
-  announcements (`a11y::announce(text)`).
-- Keyboard layout changes, sound toggles, minimize/restore, connect /
-  disconnect, file-open, all announce.
+  announcements (`a11y::announce(text)`): startup instructions, window
+  opened/switched/minimized/restored, keyboard layout changes, sound
+  toggles, connect/disconnect, file-open, task list usage, all
+  announce.
+
+Keyboard cheat sheet (v0.4):
+
+| Keys                       | Action                                        |
+|----------------------------|-----------------------------------------------|
+| Arrows / Tab               | move between program icons and group windows  |
+| Enter (on a program icon)  | open the program                              |
+| Alt+Tab (± Shift)          | cycle open windows (reverse with Shift)       |
+| Ctrl+Esc                   | Windows 3.1 Task List                         |
+| Win+Space                  | cycle keyboard layouts (announced)            |
+| Win+Alt+S                  | toggle Orca screen reader                     |
 
 ---
 
@@ -513,15 +567,15 @@ Build it:
 
 ```bash
 scripts/build_appimage.sh
-# → download/Open31-v0.3.0-x86_64.AppImage (embeds the FUSE 3 runtime)
+# → download/Open31-v0.4.0-x86_64.AppImage (embeds the FUSE 3 runtime)
 ```
 
 Run it on any x86_64 Linux with the fuse3 helper (present by default on
 current distros):
 
 ```bash
-chmod +x Open31-v0.3.0-x86_64.AppImage
-./Open31-v0.3.0-x86_64.AppImage
+chmod +x Open31-v0.4.0-x86_64.AppImage
+./Open31-v0.4.0-x86_64.AppImage
 ```
 
 ### install/ — install / uninstall / update (v0.3)
@@ -576,7 +630,7 @@ AppImage mounted):
 ```bash
 Xvfb :99 -screen 0 1024x768x24 &
 export DISPLAY=:99
-./Open31-v0.2.0-x86_64.AppImage &
+./Open31-v0.4.0-x86_64.AppImage &
 OPEN31_PID=$!
 sleep 2
 

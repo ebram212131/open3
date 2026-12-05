@@ -1,6 +1,6 @@
 [package]
 name = "open31"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 description = "Open31 - a Windows 3.1-style desktop shell for Linux (with a built-in EWMH window manager), built from real reverse engineering of the Windows 3.11 retail binaries"
 license = "MIT"

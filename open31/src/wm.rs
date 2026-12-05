@@ -110,6 +110,15 @@ fn run_inner() -> Result<(), String> {
     let root = conn.setup().roots[screen_num].root;
     let _ = conn.set_selection_owner(root, wm_sn_atom, CURRENT_TIME);
     let _ = conn.flush();
+    // v0.4: verify we REALLY own the WM selection. When Open31 runs inside
+    // an existing desktop session (GNOME/KDE running mutter/kwin), we must
+    // NOT grab global keys — that would steal the host's Alt+Tab.
+    let we_are_the_wm = conn
+        .get_selection_owner(wm_sn_atom)
+        .ok()
+        .and_then(|c| c.reply().ok())
+        .map(|r| r.owner == root)
+        .unwrap_or(false);
 
     let atoms = Atoms::intern(&conn).map_err(|e| format!("atoms: {}", e))?;
 
@@ -135,13 +144,59 @@ fn run_inner() -> Result<(), String> {
 
     // SubstructureRedirectMask → MapRequest / ConfigureRequest come to us.
     // SubstructureNotifyMask → MapNotify / DestroyNotify for child windows.
-    let mask = EventMask::SUBSTRUCTURE_REDIRECT
+    // KeyPressMask → the Alt+Tab passive grabs below deliver here.
+    let mut mask = EventMask::SUBSTRUCTURE_REDIRECT
         | EventMask::SUBSTRUCTURE_NOTIFY
         | EventMask::STRUCTURE_NOTIFY;
+    if we_are_the_wm {
+        mask |= EventMask::KEY_PRESS;
+    }
     let _ = conn.change_window_attributes(
         root,
         &xproto::ChangeWindowAttributesAux::new().event_mask(mask),
     );
+
+    // v0.4 accessibility: grab Alt+Tab / Shift+Alt+Tab on the root so the
+    // blind user can cycle real top-level windows (the shell + every
+    // program launched from Run / File Manager / groups). Only when we
+    // own the WM selection (i.e. Open31 IS the session window manager).
+    let tab_keycode = if we_are_the_wm {
+        match find_tab_keycode(&conn) {
+            Some(kc) => {
+                for mods in [
+                    xproto::ModMask::M1,
+                    xproto::ModMask::M1 | xproto::ModMask::M2,
+                    xproto::ModMask::M1 | xproto::ModMask::LOCK,
+                    xproto::ModMask::M1 | xproto::ModMask::M2 | xproto::ModMask::LOCK,
+                ] {
+                    let _ = conn.grab_key(
+                        false,
+                        root,
+                        mods,
+                        kc,
+                        xproto::GrabMode::ASYNC,
+                        xproto::GrabMode::ASYNC,
+                    );
+                    let _ = conn.grab_key(
+                        false,
+                        root,
+                        mods | xproto::ModMask::SHIFT,
+                        kc,
+                        xproto::GrabMode::ASYNC,
+                        xproto::GrabMode::ASYNC,
+                    );
+                }
+                let _ = conn.flush();
+                Some(kc)
+            }
+            None => {
+                eprintln!("open31-wm: Tab keycode not found; Alt+Tab grab skipped");
+                None
+            }
+        }
+    } else {
+        None
+    };
 
     // Re-parent / map pre-existing windows.
     let pre_existing: Vec<Window> = match conn.query_tree(root) {
@@ -168,6 +223,8 @@ fn run_inner() -> Result<(), String> {
     eprintln!("open31-wm: ready on screen {}", screen_num);
 
     let mut managed: HashSet<Window> = HashSet::new();
+    // v0.4: creation order of managed clients (stable Alt+Tab cycle order).
+    let mut order: Vec<Window> = Vec::new();
     let mut active: Window = NONE;
     loop {
         let event = match conn.wait_for_event() {
@@ -178,14 +235,32 @@ fn run_inner() -> Result<(), String> {
             }
         };
         match event {
+            Event::KeyPress(ev) => {
+                // Alt+Tab (Shift+Alt+Tab = reverse). The passive grabs only
+                // exist when we are the session WM.
+                if let Some(kc) = tab_keycode {
+                    if ev.detail == kc && ev.state.contains(xproto::KeyButMask::MOD1) {
+                        let backward = ev.state.contains(xproto::KeyButMask::SHIFT);
+                        cycle_active_window(
+                            &conn,
+                            root,
+                            &atoms,
+                            &order,
+                            &mut active,
+                            backward,
+                        );
+                    }
+                }
+            }
             Event::MapRequest(ev) => {
-                handle_map_request(&conn, root, &atoms, &mut managed, &mut active, ev);
+                handle_map_request(&conn, root, &atoms, &mut managed, &mut order, &mut active, ev);
             }
             Event::ConfigureRequest(ev) => {
                 handle_configure_request(&conn, &ev);
             }
             Event::MapNotify(ev) => {
                 if !ev.override_redirect && managed.insert(ev.window) {
+                    order.push(ev.window);
                     let v: Vec<Window> = managed.iter().copied().collect();
                     let _ = update_client_list(&conn, root, &atoms, &v);
                     // If nothing is active yet, focus this window so
@@ -206,6 +281,7 @@ fn run_inner() -> Result<(), String> {
             }
             Event::UnmapNotify(ev) => {
                 if managed.remove(&ev.window) {
+                    order.retain(|w| *w != ev.window);
                     let v: Vec<Window> = managed.iter().copied().collect();
                     let _ = update_client_list(&conn, root, &atoms, &v);
                     if active == ev.window {
@@ -216,6 +292,7 @@ fn run_inner() -> Result<(), String> {
             }
             Event::DestroyNotify(ev) => {
                 if managed.remove(&ev.window) {
+                    order.retain(|w| *w != ev.window);
                     let v: Vec<Window> = managed.iter().copied().collect();
                     let _ = update_client_list(&conn, root, &atoms, &v);
                     if active == ev.window {
@@ -234,17 +311,83 @@ fn run_inner() -> Result<(), String> {
     }
 }
 
+/// v0.4: locate the keycode whose first keysym is XK_Tab (0xFF09).
+fn find_tab_keycode(conn: &RustConnection) -> Option<u8> {
+    let setup = conn.setup();
+    let min = setup.min_keycode;
+    let max = setup.max_keycode;
+    if max < min {
+        return None;
+    }
+    let count = (max - min + 1) as u8;
+    let reply = conn
+        .get_keyboard_mapping(min, count)
+        .ok()?
+        .reply()
+        .ok()?;
+    let per = reply.keysyms_per_keycode as usize;
+    if per == 0 {
+        return None;
+    }
+    for (i, chunk) in reply.keysyms.chunks(per).enumerate() {
+        if chunk.first() == Some(&0xFF09) {
+            return Some(min + i as u8);
+        }
+    }
+    None
+}
+
+/// v0.4: focus the next (or previous) managed top-level window and update
+/// _NET_ACTIVE_WINDOW, so Alt+Tab works for the blind user in the Open31
+/// session (Orca announces the newly focused window via AT-SPI focus
+/// events; xdotool / EWMH tools see the change too).
+fn cycle_active_window(
+    conn: &RustConnection,
+    root: Window,
+    atoms: &Atoms,
+    order: &[Window],
+    active: &mut Window,
+    backward: bool,
+) {
+    if order.len() < 2 {
+        return;
+    }
+    let cur = order.iter().position(|w| *w == *active);
+    let n = order.len();
+    let next_idx = match cur {
+        None => 0,
+        Some(i) => {
+            if backward {
+                (i + n - 1) % n
+            } else {
+                (i + 1) % n
+            }
+        }
+    };
+    let next = order[next_idx];
+    let _ = conn.configure_window(
+        next,
+        &xproto::ConfigureWindowAux::new().stack_mode(xproto::StackMode::ABOVE),
+    );
+    let _ = conn.set_input_focus(xproto::InputFocus::POINTER_ROOT, next, CURRENT_TIME);
+    *active = next;
+    let _ = set_active_window(conn, root, atoms, next);
+    let _ = conn.flush();
+}
+
 fn handle_map_request(
     conn: &RustConnection,
     root: Window,
     atoms: &Atoms,
     managed: &mut HashSet<Window>,
+    order: &mut Vec<Window>,
     active: &mut Window,
     ev: MapRequestEvent,
 ) {
     let _ = conn.map_window(ev.window);
     let was_new = managed.insert(ev.window);
     if was_new {
+        order.push(ev.window);
         let v: Vec<Window> = managed.iter().copied().collect();
         let _ = update_client_list(conn, root, atoms, &v);
         // Auto-focus the first window so _NET_ACTIVE_WINDOW is set.

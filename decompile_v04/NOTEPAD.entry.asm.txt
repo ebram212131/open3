@@ -1,0 +1,81 @@
+            ;-- entry0:
+            0000:29e3     xor   bp, bp
+            0000:29e5     push  bp
+            0000:29e6     call  far 0x0000:0xffff
+            0000:29eb     or    ax, ax
+        ,=< 0000:29ed     jz    0x2a4a
+        |   0000:29ef     mov   word [0x580], es
+        |   0000:29f3     add   cx, 0x100
+       ,==< 0000:29f7     jb    0x2a4a
+       ||   0000:29f9     mov   word [0x450], cx
+       ||   0000:29fd     mov   word [0x452], si
+       ||   0000:2a01     mov   word [0x454], di
+       ||   0000:2a05     mov   word [0x456], bx
+       ||   0000:2a09     mov   word [0x458], es
+       ||   0000:2a0d     mov   word [0x45a], dx
+       ||   0000:2a11     call  0x2d50
+       ||   0000:2a14     call  0x2f06
+       ||   0000:2a17     call  0x30a4
+       ||   0000:2a1a     xor   ax, ax
+       ||   0000:2a1c     push  ax
+       ||   0000:2a1d     call  far 0x0000:0xffff
+       ||   0000:2a22     push  word [0x454]
+       ||   0000:2a26     call  far 0x0000:0xffff
+       ||   0000:2a2b     or    ax, ax
+      ,===< 0000:2a2d     jz    0x2a4a
+      |||   0000:2a2f     push  word [0x454]
+      |||   0000:2a33     push  word [0x452]
+      |||   0000:2a37     push  word [0x458]
+      |||   0000:2a3b     push  word [0x456]
+      |||   0000:2a3f     push  word [0x45a]
+      |||   0000:2a43     call  0x131c
+      |||   0000:2a46     push  ax
+      |||   0000:2a47     call  0x2e1d
+      ```-> 0000:2a4a     mov   al, 0xff
+            0000:2a4c     push  ax
+            0000:2a4d     call  0x2e24
+        ,=< 0000:2a50     jmp   0x3122
+        |   0000:2a53     add   byte [di-0x75], dl
+        |   0000:2a56     in    al, dx
+        |   0000:2a57     push  si
+        |   0000:2a58     push  di
+        |   0000:2a59     mov   bl, 0x01
+        |   0000:2a5b     mov   cx, word [bp+0x08]
+        |   0000:2a5e     mov   ax, word [bp+0x04]
+        |   0000:2a61     xor   dx, dx
+        |   0000:2a63     cmp   cx, 0x0a                               ; 0xa
+       ,==< 0000:2a66     jnz   0x2a69
+       ||   0000:2a68     cwd
+       `--> 0000:2a69     mov   di, word [bp+0x06]
+       ,==< 0000:2a6c     jmp   0x3596
+       ||   0000:2a6f     add   byte [di-0x75], dl
+       ||   0000:2a72     in    al, dx
+       ||   0000:2a73     sub   sp, 0x04
+       ||   0000:2a76     push  si
+       ||   0000:2a77     call  0x3312
+       ||   0000:2a7a     mov   bx, word [bp+0x04]
+       ||   0000:2a7d     mov   ax, word [bx]
+       ||   0000:2a7f     mov   dx, word [bx+0x02]
+       ||   0000:2a82     sub   ax, word [0x5d2]                       ; [0x5d2:2]=0x4c45
+       ||   0000:2a86     sbb   dx, word [0x5d4]
+       ||   0000:2a8a     mov   word [bp-0x04], ax
+       ||   0000:2a8d     mov   word [bp-0x02], dx
+       ||   0000:2a90     lea   ax, word [bp-0x04]
+       ||   0000:2a93     push  ax
+       ||   0000:2a94     call  0x3176
+       ||   0000:2a97     add   sp, 0x02
+       ||   0000:2a9a     mov   si, ax
+       ||   0000:2a9c     or    si, si
+      ,===< 0000:2a9e     jnz   0x2aa4
+      |||   0000:2aa0     sub   ax, ax
+     ,====< 0000:2aa2     jmp   0x2ad2
+     |`---> 0000:2aa4     cmp   word [0x5d6], 0x00                     ; [0x5d6:2]=511
+     |,===< 0000:2aa9     jz    0x2ad0
+     ||||   0000:2aab     push  si
+     ||||   0000:2aac     call  0x33ca
+     ||||   0000:2aaf     add   sp, 0x02
+     ||||   0000:2ab2     or    ax, ax
+    ,=====< 0000:2ab4     jz    0x2ad0
+    |||||   0000:2ab6     add   word [bp-0x04], 0xe10                  ; [0xe10:2]=0x375
+    |||||   0000:2abb     adc   word [bp-0x02], 0x00
+    |||||   0000:2abf     lea   ax, word [bp-0x04]

@@ -1,0 +1,76 @@
+     paddr      vaddr len size section type    string                                           
+------------------------------------------------------------------------------------------------
+0x00004680 0x00004680   7    8         ascii   Notepad
+0x00004688 0x00004688   6    7         ascii   \*.TXT
+0x000046c6 0x000046c6  44   90         utf16le  !"#+,-./02:<>@BFDHJLNPRTVXZ\^`bdfhjlnprtvxz
+0x00004820 0x00004820  14   15         ascii   RegisterPenApp
+0x00004830 0x00004830   6    7         ascii   device
+0x00004837 0x00004837   7    8         ascii   windows
+0x00004840 0x00004840   4    5         ascii   intl
+0x00004845 0x00004845   9   10         ascii   SlipUpAcc
+0x0000484f 0x0000484f   7    8         ascii   MainAcc
+0x00004858 0x00004858   4    5         ascii   Edit
+0x00004861 0x00004861  19   20         ascii   commdlg_FindReplace
+0x00004875 0x00004875  12   13         ascii   commdlg_help
+0x00004882 0x00004882   6    7         ascii   M/d/yy
+0x00004889 0x00004889   6    7         ascii   d/M/yy
+0x00004890 0x00004890   6    7         ascii   yy/M/d
+0x00004897 0x00004897   7    8         ascii   M/dd/yy
+0x0000489f 0x0000489f   7    8         ascii   dd/M/yy
+0x000048a7 0x000048a7   7    8         ascii   yy/M/dd
+0x000048af 0x000048af   7    8         ascii   MM/d/yy
+0x000048b7 0x000048b7   7    8         ascii   d/MM/yy
+0x000048bf 0x000048bf   7    8         ascii   yy/MM/d
+0x000048c7 0x000048c7   8    9         ascii   MM/dd/yy
+0x000048d0 0x000048d0   8    9         ascii   dd/MM/yy
+0x000048d9 0x000048d9   8    9         ascii   yy/MM/dd
+0x000048e2 0x000048e2   8    9         ascii   M/d/yyyy
+0x000048eb 0x000048eb   8    9         ascii   d/M/yyyy
+0x000048f4 0x000048f4   8    9         ascii   yyyy/M/d
+0x000048fd 0x000048fd   9   10         ascii   M/dd/yyyy
+0x00004907 0x00004907   9   10         ascii   dd/M/yyyy
+0x00004911 0x00004911   9   10         ascii   yyyy/M/dd
+0x0000491b 0x0000491b   9   10         ascii   MM/d/yyyy
+0x00004925 0x00004925   9   10         ascii   d/MM/yyyy
+0x0000492f 0x0000492f   9   10         ascii   yyyy/MM/d
+0x00004939 0x00004939  10   11         ascii   MM/dd/yyyy
+0x00004944 0x00004944  10   11         ascii   dd/MM/yyyy
+0x0000494f 0x0000494f  10   11         ascii   yyyy/MM/dd
+0x0000495a 0x0000495a   5    6         ascii   iDate
+0x00004962 0x00004962   5    6         ascii   sDate
+0x00004968 0x00004968   6    7         ascii   d/M/yy
+0x0000496f 0x0000496f  10   11         ascii   sShortDate
+0x0000497d 0x0000497d   5    6         ascii   s1159
+0x00004986 0x00004986   5    6         ascii   s2359
+0x0000498c 0x0000498c   5    6         ascii   iTime
+0x00004994 0x00004994   5    6         ascii   sTime
+0x0000499a 0x0000499a   7    8         ascii   iTLzero
+0x000049a4 0x000049a4   8    9         ascii   sDecimal
+0x000049f4 0x000049f4   8    9         ascii   iMeasure
+0x00004a00 0x00004a00   8    9         ascii   %d%c%02d
+0x00004a0c 0x00004a0c  10   11         ascii   \r\n%s  %s\r\n
+0x00004a17 0x00004a17   6    7         ascii   %s  %s
+0x00004a34 0x00004a34   6    7         ascii   d/M/yy
+0x00004a41 0x00004a41   4    5         ascii   %02d
+0x00004a49 0x00004a49  10   11         ascii   %s%c%02d%s
+0x00004a54 0x00004a54   4    5         ascii   %02d
+0x00004a5c 0x00004a5c   4    5         ascii   %02d
+0x00004a64 0x00004a64   4    5         ascii   %04d
+0x00004a69 0x00004a69  10   11         ascii   %s%c%s%c%s
+0x00004a74 0x00004a74  10   11         ascii   %s%c%s%c%s
+0x00004a7f 0x00004a7f  10   11         ascii   %s%c%s%c%s
+0x00004a8c 0x00004a8c   4    5         ascii   .TXT
+0x00004a97 0x00004a97   4    5         ascii   Edit
+0x00004abd 0x00004abd  33   33         ascii            (((((                  H
+0x00004aed 0x00004aed  10   10         ibm037  dddddddddd
+0x00004afe 0x00004afe   6    6         ibm037  aaaaaa
+0x00004b1e 0x00004b1e   6    6         ibm037  bbbbbb
+0x00004bbe 0x00004bbe  13   14         ascii   _C_FILE_INFO=
+0x00004c3c 0x00004c3c  21   22         ascii   SunMonTueWedThuFriSat
+0x00004c52 0x00004c52  36   37         ascii   JanFebMarAprMayJunJulAugSepOctNovDec
+0x00004cca 0x00004cca  24   25         ascii   <<NMSG>>C RUNTIME ERROR 
+0x00004ce5 0x00004ce5  25   26         ascii   R6000\r\n- stack overflow\r\n
+0x00004d01 0x00004d01  30   31         ascii   R6003\r\n- integer divide by 0\r\n
+0x00004d22 0x00004d22  43   44         ascii   R6009\r\n- not enough space for environment\r\n
+0x00004d55 0x00004d55  15   16         ascii   run-time error 
+0x00004d67 0x00004d67  44   45         ascii   R6002\r\n- floating-point support not loaded\r\n

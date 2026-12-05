@@ -25,7 +25,7 @@ PREFIX="$BUILD_ROOT/prefix"
 TOOLS="${APPIMAGETOOL_DIR:-$BUILD_ROOT/tools}"
 OPEN31_DIR="$ROOT/open31"
 
-VERSION="${1:-v0.3.0}"
+VERSION="${1:-v0.4.0}"
 OUT_DIR="$ROOT/download"
 APPDIR="$BUILD_ROOT/Open31.AppDir"
 APPIMAGE_NAME="Open31-${VERSION}-x86_64.AppImage"
@@ -297,6 +297,19 @@ cat > "$APPDIR/usr/share/metainfo/open31.appdata.xml" <<'APPDATA'
     <binary>open31</binary>
   </provides>
   <releases>
+    <release version="0.4.0" date="2026-12-05">
+      <description>
+        <p>Accessibility release for blind users (Orca/AT-SPI): every
+           program window is now a real AT-SPI dialog with its title as
+           the accessible name; opening a program moves the keyboard
+           focus into the new window and announces it; Alt+Tab cycles
+           windows (WM-level grab in the Open31 session, in-shell
+           fallback elsewhere); new authentic Windows 3.1 Task List on
+           Ctrl+Esc (Switch To / End Task / Cascade / Tile); startup
+           focus lands on the first program icon; Orca auto-start uses
+           --replace and clears NO_AT_BRIDGE.</p>
+      </description>
+    </release>
     <release version="0.3.0" date="2026-12-05">
       <description>
         <p>Desktop Shortcuts group now lists the .desktop files of

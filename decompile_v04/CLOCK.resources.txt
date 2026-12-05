@@ -1,0 +1,80 @@
+Resource 0
+  name: GROUP_ICON CCKK
+  timestamp: -
+  vaddr: 0x00003560
+  paddr: 0x00003560
+  size: 3
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: MENU CLOCK
+  timestamp: -
+  vaddr: 0x000035a0
+  paddr: 0x000035a0
+  size: 9
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: DIALOG 100
+  timestamp: -
+  vaddr: 0x00003be0
+  paddr: 0x00003be0
+  size: 23
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: STRING 1
+  timestamp: -
+  vaddr: 0x00003640
+  paddr: 0x00003640
+  size: 9
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 2
+  timestamp: -
+  vaddr: 0x000036e0
+  paddr: 0x000036e0
+  size: 4
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 3
+  timestamp: -
+  vaddr: 0x00003740
+  paddr: 0x00003740
+  size: 2
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: VERSION 1
+  timestamp: -
+  vaddr: 0x00003d50
+  paddr: 0x00003d50
+  size: 30
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: ICON 1
+  timestamp: -
+  vaddr: 0x00003780
+  paddr: 0x00003780
+  size: 19
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 2
+  timestamp: -
+  vaddr: 0x000038c0
+  paddr: 0x000038c0
+  size: 47
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: DATA CLOCK
+  timestamp: -
+  vaddr: 0x00003f30
+  paddr: 0x00003f30
+  size: 15
+  type: MOVABLE
+  language: -

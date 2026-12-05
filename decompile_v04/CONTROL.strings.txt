@@ -1,0 +1,16 @@
+     paddr      vaddr len size section type    string                                            
+-------------------------------------------------------------------------------------------------
+0x000032f0 0x000032f0   7   14         utf16le XYWH潣瑮潲 blocks=Basic Latin,CJK Unified Ideographs
+0x000032fe 0x000032fe   5    6         ascii   l.ini
+0x00003304 0x00003304   8    9         ascii   MAIN.CPL
+0x0000330e 0x0000330e  13   14         ascii   CtlPanelClass
+0x0000331c 0x0000331c   5    6         ascii   MMCPL
+0x00003324 0x00003324   5    6         ascii   *.CPL
+0x0000332e 0x0000332e   9   10         ascii   CPlApplet
+0x00003338 0x00003338  11   12         ascii   control.hlp
+0x00003344 0x00003344   4    5         ascii   Text
+0x0000335c 0x0000335c   7    8         ascii   NumApps
+0x00003370 0x00003370  10   11         ascii   don't load
+0x00003384 0x00003384  13   14         ascii   MS Sans Serif
+0x00003394 0x00003394  14   15         ascii   RegisterPenApp
+0x000033a3 0x000033a3   9   10         ascii   ShellHelp

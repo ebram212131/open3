@@ -1,0 +1,144 @@
+Resource 0
+  name: GROUP_ICON 1
+  timestamp: -
+  vaddr: 0x00005260
+  paddr: 0x00005260
+  size: 3
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: MENU 1
+  timestamp: -
+  vaddr: 0x000052a0
+  paddr: 0x000052a0
+  size: 27
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: DIALOG 1
+  timestamp: -
+  vaddr: 0x000077d0
+  paddr: 0x000077d0
+  size: 16
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 2
+  timestamp: -
+  vaddr: 0x000078d0
+  paddr: 0x000078d0
+  size: 14
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 9
+  timestamp: -
+  vaddr: 0x000079b0
+  paddr: 0x000079b0
+  size: 14
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 10
+  timestamp: -
+  vaddr: 0x00007a90
+  paddr: 0x00007a90
+  size: 18
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 4
+  timestamp: -
+  vaddr: 0x00007bb0
+  paddr: 0x00007bb0
+  size: 8
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 12
+  timestamp: -
+  vaddr: 0x00007c30
+  paddr: 0x00007c30
+  size: 7
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: DIALOG 14
+  timestamp: -
+  vaddr: 0x00007ca0
+  paddr: 0x00007ca0
+  size: 22
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: STRING 3
+  timestamp: -
+  vaddr: 0x00005460
+  paddr: 0x00005460
+  size: 33
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 1
+  timestamp: -
+  vaddr: 0x00005680
+  paddr: 0x00005680
+  size: 19
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 2
+  timestamp: -
+  vaddr: 0x000057c0
+  paddr: 0x000057c0
+  size: 90
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 4
+  timestamp: -
+  vaddr: 0x00005d80
+  paddr: 0x00005d80
+  size: 26
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: ACCELERATOR MAINACC
+  timestamp: -
+  vaddr: 0x00005f40
+  paddr: 0x00005f40
+  size: 3
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: ACCELERATOR SLIPUPACC
+  timestamp: -
+  vaddr: 0x00005f80
+  paddr: 0x00005f80
+  size: 5
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: VERSION 1
+  timestamp: -
+  vaddr: 0x00007e00
+  paddr: 0x00007e00
+  size: 30
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: ICON 1
+  timestamp: -
+  vaddr: 0x00005fe0
+  paddr: 0x00005fe0
+  size: 19
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 2
+  timestamp: -
+  vaddr: 0x00006120
+  paddr: 0x00006120
+  size: 47
+  type: MOVABLE, PURE, PRELOAD
+  language: -

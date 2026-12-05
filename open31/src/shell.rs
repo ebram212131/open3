@@ -31,6 +31,9 @@ pub fn icon_path(name: &str) -> String {
 }
 
 pub struct Win31Window {
+    /// AT-SPI identity of this MDI child (v0.4): title used for the
+    /// accessible name and for Orca announcements on open/switch.
+    pub win_title: RefCell<String>,
     pub root: gtk4::Box,
     pub titlebar: gtk4::Box,
     pub title: gtk4::Label,
@@ -51,7 +54,14 @@ impl Win31Window {
     pub fn new(title: &str, icon: &str, fixed: &gtk4::Fixed, x: i32, y: i32) -> Rc<Win31Window> {
         let root = gtk4::Box::new(Orientation::Vertical, 0);
         root.add_css_class("win31-window");
-        root.set_accessible_role(AccessibleRole::Group);
+        // v0.4 accessibility: expose every MDI child to AT-SPI/Orca as a
+        // real dialog-like window with the window title as its accessible
+        // name (role Group was invisible to screen readers — the blind-user
+        // a11y bug of v0.3). Orca announces "<title> dialog" when focus
+        // enters and lists it in the window hierarchy.
+        root.set_accessible_role(AccessibleRole::Dialog);
+        crate::a11y::set_label(&root, title);
+        root.set_focusable(true);
 
         let titlebar = gtk4::Box::new(Orientation::Horizontal, 2);
         titlebar.add_css_class("titlebar31");
@@ -92,6 +102,7 @@ impl Win31Window {
         fixed.put(&root, x as f64, y as f64);
 
         let w = Rc::new(Win31Window {
+            win_title: RefCell::new(title.to_string()),
             root,
             titlebar,
             title: title_label,
@@ -158,7 +169,165 @@ impl Win31Window {
         }
         register(&w);
         w.raise();
+        // v0.4: focus/announce happen after the caller fills the content
+        // (see apps::launch → focus_window); content is empty here.
         w
+    }
+
+    /// Grab keyboard focus on the first focusable widget inside this
+    /// window's content (recursively). Keeps Alt+Tab/Orca usable.
+    pub fn focus_first(&self) {
+        if let Some(w) = first_focusable(&self.content) {
+            w.grab_focus();
+        }
+    }
+
+    /// Bring this window to front, restore it if minimized, move keyboard
+    /// focus inside and announce the switch to the screen reader.
+    pub fn focus_window(self: &Rc<Self>) {
+        if self.minimized.get() {
+            self.restore();
+        } else {
+            self.raise();
+        }
+        self.focus_first();
+        crate::a11y::announce(&format!("Switched to {}", self.title.text()));
+    }
+
+    /// v0.4 Alt+Tab inside the shell: cycle the MDI child windows.
+    /// The built-in WM grabs real Alt+Tab for top-level X windows; this
+    /// path is used when the shell itself owns the key (no host WM) and
+    /// from the Task List (Ctrl+Esc).
+    pub fn cycle_windows(backward: bool) {
+        let list = match window_list() {
+            Some(l) if !l.is_empty() => l,
+            _ => return,
+        };
+        // currently focused window (last raised)
+        let cur = list.iter().position(|w| w.focused.get());
+        let n = list.len();
+        let next = match cur {
+            None => 0,
+            Some(i) => {
+                if backward {
+                    (i + n - 1) % n
+                } else {
+                    (i + 1) % n
+                }
+            }
+        };
+        list[next].focus_window();
+    }
+
+    /// v0.4: the authentic Windows 3.1 **Task List** (Ctrl+Esc).
+    /// A modal dialog listing every open window; Switch To / End Task /
+    /// Cascade / Tile / Cancel. This is the blind-user friendly way to
+    /// reach any window (announced one by one, Enter = Switch To).
+    pub fn task_list() {
+        let parent = crate::main_window();
+        crate::audio::play(crate::audio::DING);
+        let dlg = gtk4::Dialog::builder().title("Task List").modal(true);
+        let dlg = if let Some(p) = &parent { dlg.transient_for(p) } else { dlg };
+        let dlg = dlg.build();
+        dlg.add_button("Cancel", gtk4::ResponseType::Cancel);
+        dlg.add_button("Cascade", gtk4::ResponseType::Apply);
+        dlg.add_button("Tile", gtk4::ResponseType::Help);
+        dlg.add_button("End Task", gtk4::ResponseType::No);
+        dlg.add_button("Switch To", gtk4::ResponseType::Ok);
+
+        let list = window_list().unwrap_or_default();
+        let lb = gtk4::ListBox::new();
+        lb.set_selection_mode(SelectionMode::Single);
+        for w in &list {
+            let row = gtk4::ListBoxRow::new();
+            let lbl = gtk4::Label::new(Some(&w.title.text()));
+            lbl.set_xalign(0.0);
+            lbl.set_margin_top(2);
+            lbl.set_margin_bottom(2);
+            lbl.set_margin_start(6);
+            lbl.set_margin_end(6);
+            row.set_child(Some(&lbl));
+            lb.append(&row);
+        }
+        let sc = gtk4::ScrolledWindow::new();
+        sc.set_child(Some(&lb));
+        sc.set_min_content_height(220);
+        sc.set_min_content_width(320);
+        sc.set_policy(PolicyType::Never, PolicyType::Automatic);
+        let content = dlg.content_area();
+        content.set_margin_top(10);
+        content.set_margin_bottom(10);
+        content.set_margin_start(10);
+        content.set_margin_end(10);
+        content.append(&sc);
+
+        // announce every row as it is focused so Orca reads the window list
+        lb.connect_row_selected(move |_lb, row| {
+            if let Some(r) = row {
+                if let Some(l) = r.child().and_then(|c| c.downcast::<gtk4::Label>().ok()) {
+                    crate::a11y::announce(&format!("Task: {}", l.text()));
+                }
+            }
+        });
+
+        let d2 = dlg.clone();
+        let l2 = lb.clone();
+        let list2 = list.clone();
+        lb.connect_row_activated(move |_lb, row| {
+            let idx = row.index().max(0) as usize;
+            if let Some(w) = list2.get(idx) {
+                w.focus_window();
+            }
+            d2.destroy();
+        });
+
+        let l3 = lb.clone();
+        dlg.connect_response(move |d, r| {
+            let idx = l3
+                .selected_row()
+                .map(|s| s.index().max(0) as usize);
+            match r {
+                gtk4::ResponseType::Ok => {
+                    if let (Some(i), Some(list)) = (idx, window_list()) {
+                        if let Some(w) = list.get(i) {
+                            w.focus_window();
+                        }
+                    }
+                    d.destroy();
+                }
+                gtk4::ResponseType::No => {
+                    if let (Some(i), Some(list)) = (idx, window_list()) {
+                        if let Some(w) = list.get(i) {
+                            crate::a11y::announce(&format!("Ending task {}", w.title.text()));
+                            w.close();
+                        }
+                    }
+                    d.destroy();
+                    // reopen so the list reflects the closed task
+                    Self::task_list();
+                }
+                gtk4::ResponseType::Apply => {
+                    d.destroy();
+                    gtk4::Application::default().activate_action("cascade", None);
+                }
+                gtk4::ResponseType::Help => {
+                    d.destroy();
+                    gtk4::Application::default().activate_action("tile", None);
+                }
+                _ => d.destroy(),
+            }
+        });
+        // preselect the currently focused window
+        if let Some(cur) = list.iter().position(|w| w.focused.get()) {
+            if let Some(row) = lb.row_at_index(cur as i32) {
+                lb.select_row(Some(&row));
+            }
+        }
+        if let Some(row) = lb.row_at_index(0) {
+            row.grab_focus();
+        }
+        dlg.show();
+        crate::a11y::announce("Task List. Up and Down arrows choose a window, Enter switches to it");
     }
 
     pub fn set_content(&self, widget: &impl IsA<Widget>) {
@@ -176,6 +345,8 @@ impl Win31Window {
         let (x, y) = (self.x.get() as f64, self.y.get() as f64);
         self.fixed.remove(&self.root);
         self.fixed.put(&self.root, x, y);
+        // v0.4: keep the AT-SPI name in sync when the title changes
+        crate::a11y::set_label(&self.root, &self.win_title.borrow());
         // focus styling
         if let Some(list) = window_list() {
             for other in list {
@@ -323,6 +494,21 @@ impl Win31Window {
         pop.insert_action_group("win31", Some(&group));
         pop.connect_closed(move |p| p.unparent());
     }
+}
+
+/// Depth-first search for the first focusable descendant widget.
+fn first_focusable(w: &impl IsA<Widget>) -> Option<gtk4::Widget> {
+    if w.can_focus() && w.is_focusable() {
+        return Some(w.clone().upcast());
+    }
+    let mut it = w.first_child();
+    while let Some(c) = it {
+        it = c.next_sibling();
+        if let Some(found) = first_focusable(&c) {
+            return Some(found);
+        }
+    }
+    None
 }
 
 /// Classic 3.1 message dialog (modal, ding sound, gray).

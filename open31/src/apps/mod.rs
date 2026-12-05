@@ -49,5 +49,9 @@ pub fn launch(kind: App, title: &str) -> Option<std::rc::Rc<Win31Window>> {
         App::MouseSettings => mouse::open(&fixed, "Mouse"),
         App::NetworkSettings => network::open(&fixed, "Network"),
     };
+    // v0.4 accessibility: move keyboard focus into the freshly opened
+    // window and announce it, so Orca reads the new window instead of
+    // continuing on the desktop (blind-user bug of v0.3).
+    win.focus_window();
     Some(win)
 }

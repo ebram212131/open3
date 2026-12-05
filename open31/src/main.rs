@@ -245,6 +245,33 @@ fn main() {
         // ---- Win+Space keyboard layout switch (window-level capture) ----
         kbdlayout::install_shortcut(&win);
 
+        // ---- v0.4 accessibility keys (window-level capture) ----
+        // * Alt+Tab / Shift+Alt+Tab cycle the MDI child windows when a host
+        //   WM owns the real grab; in the Open31 session wm.rs grabs real
+        //   Alt+Tab and this path stays silent.
+        // * Ctrl+Esc opens the authentic Windows 3.1 Task List (the blind-
+        //   user friendly way to reach any window: arrows choose, Enter
+        //   switches, Orca reads every entry).
+        {
+            let keys = EventControllerKey::new();
+            keys.set_propagation_phase(PropagationPhase::Capture);
+            keys.connect_key_pressed(move |_, key, _code, mod_| {
+                match key.name().as_deref() {
+                    Some("Tab") if mod_.contains(gtk4::gdk::ModifierType::ALT_MASK) => {
+                        let back = mod_.contains(gtk4::gdk::ModifierType::SHIFT_MASK);
+                        shell::Win31Window::cycle_windows(back);
+                        glib::Propagation::Stop
+                    }
+                    Some("Escape") if mod_.contains(gtk4::gdk::ModifierType::CONTROL_MASK) => {
+                        shell::Win31Window::task_list();
+                        glib::Propagation::Stop
+                    }
+                    _ => glib::Propagation::Proceed,
+                }
+            });
+            win.add_controller(keys);
+        }
+
         // ---- apply persisted display scheme on startup ----
         apps::display::apply_scheme(s.scheme);
         apps::display::apply_scale(s.scale);
@@ -259,7 +286,22 @@ fn main() {
         // ---- startup sound (CHIMES per Win 3.1 event map) ----
         glib::timeout_add_local_once(std::time::Duration::from_millis(400), move || {
             audio::play(audio::STARTUP);
-            a11y::announce("Open31 desktop started");
+            a11y::announce(
+                "Open31 desktop started. Use arrow keys and Tab to move between \
+                 program groups and icons; Enter opens the selected program; \
+                 Alt+Tab or Ctrl+Esc reaches any open window.",
+            );
+        });
+
+        // ---- v0.4: initial keyboard focus on the first program-group icon
+        // so a blind user can start navigating immediately (Orca reads each
+        // program item as the arrows move the FlowBox selection).
+        glib::timeout_add_local_once(std::time::Duration::from_millis(300), move || {
+            if let Some(list) = shell::window_list() {
+                if let Some(first) = list.first() {
+                    first.focus_first();
+                }
+            }
         });
 
         win.present();
@@ -518,7 +560,7 @@ fn about_dialog() {
             DialogFlags::MODAL,
             MessageType::Info,
             ButtonsType::Ok,
-            "Open31 0.3.0\n\nA Windows 3.1-style desktop for Linux, built from real\nreverse engineering of the Windows 3.11 retail binaries\n(PROGMAN.EXE, WINFILE.EXE, KRNL386.EXE, CARDFILE.EXE,\nWRITE.EXE) using REA, rizin and Ghidra.\n\nRust + GTK4 (gtk4-rs) - sounds and icons extracted\nfrom the original floppy images.\n\nNew in 0.3: Desktop Shortcuts group shows the .desktop\nfiles of GNOME/KDE/MATE and friends, new shortcuts are\nsaved as real .desktop files (File - New...), Run dialog\nand File Manager gain Run with NVIDIA GPU (when nvidia-smi\nis present), FUSE 3 AppImage packaging, installer with\ninstall/uninstall/update and automatic user fallback.\n\nNew in 0.2: Display/Keyboard/Mouse/Network panels,\nCardfile (.CRD) + Write (.WRI) ports, system tray\nwith network status, Win+Space layout announcement,\nfile associations + Open With, Linux program groups\n(Internet / Games / Programming / Preferences / Office /\nMultimedia), Desktop Shortcuts group, Log Off menu.",
+            "Open31 0.4.0\n\nA Windows 3.1-style desktop for Linux, built from real\nreverse engineering of the Windows 3.11 retail binaries\n(PROGMAN.EXE, WINFILE.EXE, KRNL386.EXE, CARDFILE.EXE,\nWRITE.EXE) using REA, rizin and Ghidra.\n\nRust + GTK4 (gtk4-rs) - sounds and icons extracted\nfrom the original floppy images.\n\nNew in 0.4: accessibility for blind users - program\nwindows are real AT-SPI dialogs announced by Orca,\nopening a program moves focus into its window,\nAlt+Tab cycles windows (WM grab + in-shell fallback),\nnew Windows 3.1 Task List on Ctrl+Esc (Switch To /\nEnd Task / Cascade / Tile), startup focus on the first\nprogram icon, Orca --replace + NO_AT_BRIDGE fix.\n\nNew in 0.3: Desktop Shortcuts group shows the .desktop\nfiles of GNOME/KDE/MATE and friends, new shortcuts are\nsaved as real .desktop files (File - New...), Run dialog\nand File Manager gain Run with NVIDIA GPU (when nvidia-smi\nis present), FUSE 3 AppImage packaging, installer with\ninstall/uninstall/update and automatic user fallback.\n\nNew in 0.2: Display/Keyboard/Mouse/Network panels,\nCardfile (.CRD) + Write (.WRI) ports, system tray\nwith network status, Win+Space layout announcement,\nfile associations + Open With, Linux program groups\n(Internet / Games / Programming / Preferences / Office /\nMultimedia), Desktop Shortcuts group, Log Off menu.",
         );
         dlg.set_title(Some("About Open31"));
         dlg.connect_response(|d, _r| d.destroy());

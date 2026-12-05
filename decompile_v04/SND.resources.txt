@@ -1,0 +1,56 @@
+Resource 0
+  name: GROUP_ICON 100
+  timestamp: -
+  vaddr: 0x00000720
+  paddr: 0x00000720
+  size: 3
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: DIALOG 42
+  timestamp: -
+  vaddr: 0x00001d40
+  paddr: 0x00001d40
+  size: 17
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: STRING 1
+  timestamp: -
+  vaddr: 0x00000760
+  paddr: 0x00000760
+  size: 24
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: VERSION 1
+  timestamp: -
+  vaddr: 0x00001e50
+  paddr: 0x00001e50
+  size: 27
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: ICON 1
+  timestamp: -
+  vaddr: 0x00000900
+  paddr: 0x00000900
+  size: 19
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 2
+  timestamp: -
+  vaddr: 0x00000a40
+  paddr: 0x00000a40
+  size: 47
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: ICON 3
+  timestamp: -
+  vaddr: 0x00000d40
+  paddr: 0x00000d40
+  size: 47
+  type: MOVABLE, PURE, PRELOAD
+  language: -

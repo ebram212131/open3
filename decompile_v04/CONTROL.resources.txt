@@ -1,0 +1,64 @@
+Resource 0
+  name: GROUP_ICON 1001
+  timestamp: -
+  vaddr: 0x000037e0
+  paddr: 0x000037e0
+  size: 3
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: MENU 1001
+  timestamp: -
+  vaddr: 0x00003580
+  paddr: 0x00003580
+  size: 9
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 65
+  timestamp: -
+  vaddr: 0x00003620
+  paddr: 0x00003620
+  size: 19
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: STRING 66
+  timestamp: -
+  vaddr: 0x00003760
+  paddr: 0x00003760
+  size: 2
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: ACCELERATOR 1001
+  timestamp: -
+  vaddr: 0x000037a0
+  paddr: 0x000037a0
+  size: 1
+  type: MOVABLE, PURE, PRELOAD
+  language: -
+Resource 0
+  name: VERSION 1
+  timestamp: -
+  vaddr: 0x00003810
+  paddr: 0x00003810
+  size: 29
+  type: MOVABLE, PURE
+  language: -
+Resource 0
+  name: ICON 1
+  timestamp: -
+  vaddr: 0x000039e0
+  paddr: 0x000039e0
+  size: 19
+  type: MOVABLE
+  language: -
+Resource 0
+  name: ICON 2
+  timestamp: -
+  vaddr: 0x00003b10
+  paddr: 0x00003b10
+  size: 47
+  type: MOVABLE
+  language: -
