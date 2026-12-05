@@ -168,3 +168,14 @@ pub fn announce(text: &str) {
     });
     println!("[open31-a11y] {text}");
 }
+
+/// v0.4.3 (Window-Eyes REA evidence): key-label announcements — the real
+/// Windows 3.1 screen reader's Key Label Dictionary (KEYLAB.KEY) speaks
+/// "copied to clipboard" / "cut to clipboard" / "pasted from clipboard"
+/// right after Ctrl+C / Ctrl+X / Ctrl+V. Those presses run through our
+/// Ctrl interrupt first, so this path re-arms the live region instead of
+/// being dropped by it.
+pub fn announce_after_interrupt(text: &str) {
+    INTERRUPTED.with(|c| c.set(false));
+    announce(text);
+}

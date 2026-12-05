@@ -1,0 +1,26 @@
+[windowSettings]
+HyperTerminal=hypertrm.001
+Alt-Tab=TSKCHANG.000
+Message Composition=userdlg.001
+Open=userdlg.000
+Save As=userdlg.000
+Terminal=TERMINAL.000
+#32770=USERDLG.001
+
+[Context Sensitive Help]
+SysListView32=This is a Listview.  Use the arrow keys to navigate, or hit the first letter of the item you wish to move to.  To select a continuous group of items use the shifted arrow keys.  To select items that are not continuous use the control arrows with the space bar.
+SysListView=This is a Listview.  Use the arrow keys to navigate, or hit the first letter of the item you wish to move to.  To select a continuous group of items use the shifted arrow keys.  To select items that are not continuous use the control arrows with the space bar.
+RICHEDIT=This is a Rich Edit control.  You can type in new text, or use the arrow keys to move through existing text.  Control-Shift-R will read from the caret location to the end of the document.
+Edit=This is an edit box.  You can type in new text, or use the arrow keys to move through existing text.  Control-Shift-R will read from the caret location to the end of the document.
+Button=This is a button.  Press enter or the spacebar to activate it.
+SysTabControl32=This is a Tab Control.  Use the left and right arrow keys to move through the possible choices, or press Control+Tab when in a property sheet to move between sections.
+SysTabControl=This is a Tab Control.  Use the left and right arrow keys to move through the possible choices, or press Control+Tab when in a property sheet to move between sections.
+ListBox=This is a Listbox.  Use the arrow keys to move through the choices, or use the first letter of the option you wish to move to.
+SysTreeView32=This is a treeview.  Use the up and down arrow keys to move through the choices and the left and right arrows to open and close branches of the tree.
+SysTreeView=This is a treeview.  Use the up and down arrow keys to move through the choices and the left and right arrows to open and close branches of the tree.
+ComboBox=This is a combobox.  Use the up and down arrows or the first letter of the option you want to select an item.
+msctls_trackbar32=This is a trackbar.  Use the left and right arrow keys to move one increment at a time, or page up and page down to move by larger units.
+msctls_trackbar=This is a trackbar.  Use the left and right arrow keys to move one increment at a time, or page up and page down to move by larger units.
+checkbox=This is a checkbox.  Use the Spacebar to toggle it's status.
+radio button=This is a radio button.  Use the arrow keys to select one of the options listed.
+WinEd20=This is an edit box.  You can type in new text, or use the arrow keys to move through existing text.  Control-Shift-R will read from the caret location to the end of the document.

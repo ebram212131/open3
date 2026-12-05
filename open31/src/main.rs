@@ -262,15 +262,52 @@ fn main() {
                 // press; here we also flush the live region and drop the
                 // stale follow-up announcement. The key is NEVER consumed
                 // so Ctrl+C / Ctrl+X / Ctrl+Esc keep working.
-                if mod_.contains(gtk4::gdk::ModifierType::CONTROL_MASK)
+                let ctrl = mod_.contains(gtk4::gdk::ModifierType::CONTROL_MASK);
+                if ctrl
                     || key.name().map(|n| n.starts_with("Control")).unwrap_or(false)
                 {
                     a11y::interrupt();
+                }
+                // v0.4.3 (Window-Eyes 3.1 REA evidence): the Key Label
+                // Dictionary of the real Windows 3.1 screen reader speaks
+                // exactly these labels after the clipboard keys
+                // (KEYLAB.KEY: "copied to clipboard", "cut to clipboard",
+                // "pasted from clipboard").
+                if ctrl {
+                    match key.name().as_deref() {
+                        Some("c") | Some("C") => {
+                            a11y::announce_after_interrupt("Copied to clipboard")
+                        }
+                        Some("x") | Some("X") => {
+                            a11y::announce_after_interrupt("Cut to clipboard")
+                        }
+                        Some("v") | Some("V") => {
+                            a11y::announce_after_interrupt("Pasted from clipboard")
+                        }
+                        _ => {}
+                    }
                 }
                 match key.name().as_deref() {
                     Some("Tab") if mod_.contains(gtk4::gdk::ModifierType::ALT_MASK) => {
                         let back = mod_.contains(gtk4::gdk::ModifierType::SHIFT_MASK);
                         shell::Win31Window::cycle_windows(back);
+                        glib::Propagation::Stop
+                    }
+                    // v0.4.3 (project-owner request): Alt+F4 closes the
+                    // ACTIVE window; on Program Manager itself it opens
+                    // the classic Exit Windows dialog. Fallback for when
+                    // a HOST WM owns the X grab — in the Open31 session
+                    // wm.rs grabbed Alt+F4 first and calls the same code.
+                    Some("F4") if mod_.contains(gtk4::gdk::ModifierType::ALT_MASK) => {
+                        shell::Win31Window::alt_f4();
+                        glib::Propagation::Stop
+                    }
+                    // v0.4.3 (project-owner request): Ctrl+Tab /
+                    // Ctrl+Shift+Tab move between the Program Manager
+                    // GROUP windows (the real Win 3.1 MDI behaviour).
+                    Some("Tab") if mod_.contains(gtk4::gdk::ModifierType::CONTROL_MASK) => {
+                        let back = mod_.contains(gtk4::gdk::ModifierType::SHIFT_MASK);
+                        progman::cycle_groups(back);
                         glib::Propagation::Stop
                     }
                     Some("Escape") if mod_.contains(gtk4::gdk::ModifierType::CONTROL_MASK) => {
@@ -570,7 +607,7 @@ fn about_dialog() {
             DialogFlags::MODAL,
             MessageType::Info,
             ButtonsType::Ok,
-            "Open31 0.4.3\n\nA Windows 3.1-style desktop for Linux, built from real\nreverse engineering of the Windows 3.11 retail binaries\n(PROGMAN.EXE, WINFILE.EXE, KRNL386.EXE, CARDFILE.EXE,\nWRITE.EXE) using REA, rizin and Ghidra.\n\nRust + GTK4 (gtk4-rs) - sounds and icons extracted\nfrom the original floppy images.\n\nNew in 0.4.3: Orca now starts exactly like the shell\ncommand 'orca --replace &' - detached via sh, stdio\nto /dev/null, not a tracked child process - which\nfixes Orca not starting on the project owner's\nmachine. Alt+Space opens the classic Windows 3.1\nsystem menu of the active window (Restore, Minimize,\nMaximize, Close) with full keyboard navigation and\nOrca announcement of every item.\n\nNew in 0.4.2: the Ctrl key cuts off speech (project\nowner request) - press Ctrl any time to stop the\nscreen reader; screen-reader verbosity fix (Orca\nreads focused widgets, forced announcements cut to\nonly meaningful events); tray items are real buttons\nwith live AT-SPI state; focus moves to a remaining\nwindow when one closes; AppImage is built with the\nappimagetool continuous release. The built-in EWMH\nwindow manager stays - no external WM and no\nspeech-dispatcher dependency.\n\nNew in 0.4: accessibility for blind users - program\nwindows are real AT-SPI dialogs announced by Orca,\nopening a program moves focus into its window,\nAlt+Tab cycles windows (WM grab + in-shell fallback),\nnew Windows 3.1 Task List on Ctrl+Esc (Switch To /\nEnd Task / Cascade / Tile), startup focus on the first\nprogram icon, Orca --replace + NO_AT_BRIDGE fix.\n\nNew in 0.3: Desktop Shortcuts group shows the .desktop\nfiles of GNOME/KDE/MATE and friends, new shortcuts are\nsaved as real .desktop files (File - New...), Run dialog\nand File Manager gain Run with NVIDIA GPU (when nvidia-smi\nis present), FUSE 3 AppImage packaging, installer with\ninstall/uninstall/update and automatic user fallback.\n\nNew in 0.2: Display/Keyboard/Mouse/Network panels,\nCardfile (.CRD) + Write (.WRI) ports, system tray\nwith network status, Win+Space layout announcement,\nfile associations + Open With, Linux program groups\n(Internet / Games / Programming / Preferences / Office /\nMultimedia), Desktop Shortcuts group, Log Off menu.",
+            "Open31 0.4.3\n\nA Windows 3.1-style desktop for Linux, built from real\nreverse engineering of the Windows 3.11 retail binaries\n(PROGMAN.EXE, WINFILE.EXE, KRNL386.EXE, CARDFILE.EXE,\nWRITE.EXE) using REA, rizin and Ghidra.\n\nRust + GTK4 (gtk4-rs) - sounds and icons extracted\nfrom the original floppy images.\n\nNew in 0.4.3: Alt+F4 closes the active window and on\nProgram Manager it opens the classic Exit Windows\ndialog; Ctrl+Tab / Ctrl+Shift+Tab move between the\nProgram Manager group windows; Alt+Tab / Alt+Shift+Tab\nnow cycle ALL shell windows (groups + programs) in the\nsession; Orca starts exactly like 'orca --replace &' -\ndetached via sh, stdio to /dev/null, not a tracked\nchild process - which fixes Orca not starting on the\nproject owner's machine. Alt+Space opens the classic\nWindows 3.1 system menu of the active window (Restore,\nMinimize, Maximize, Close). The control-menu button is\nnow a real icon for sighted users only (the old equals\nsign glyph confused screen readers) - blind users press\nAlt+Space; no unicode emoji anywhere on the desktop.\nEvery Linux desktop category becomes a LINUX-prefixed\ngroup (Linux Games, Linux Office, Linux System...)\nfilled from a full scan of the installed .desktop\nfiles; empty groups are not created. Orca reads ONLY\nthe program names in the groups. The accessibility\nmodel was cross-checked against the decompiled\nWindow-Eyes 3.1 screen reader (GW Micro) with REA -\nsee docs/windoweyes-rea-report.md.\n\nNew in 0.4.2: the Ctrl key cuts off speech (project\nowner request) - press Ctrl any time to stop the\nscreen reader; screen-reader verbosity fix (Orca\nreads focused widgets, forced announcements cut to\nonly meaningful events); tray items are real buttons\nwith live AT-SPI state; focus moves to a remaining\nwindow when one closes; AppImage is built with the\nappimagetool continuous release. The built-in EWMH\nwindow manager stays - no external WM and no\nspeech-dispatcher dependency.\n\nNew in 0.4: accessibility for blind users - program\nwindows are real AT-SPI dialogs announced by Orca,\nopening a program moves focus into its window,\nnew Windows 3.1 Task List on Ctrl+Esc (Switch To /\nEnd Task / Cascade / Tile), startup focus on the first\nprogram icon, Orca --replace + NO_AT_BRIDGE fix.\n\nNew in 0.3: Desktop Shortcuts group shows the .desktop\nfiles of GNOME/KDE/MATE and friends, new shortcuts are\nsaved as real .desktop files (File - New...), Run dialog\nand File Manager gain Run with NVIDIA GPU (when nvidia-smi\nis present), FUSE 3 AppImage packaging, installer with\ninstall/uninstall/update and automatic user fallback.\n\nNew in 0.2: Display/Keyboard/Mouse/Network panels,\nCardfile (.CRD) + Write (.WRI) ports, system tray\nwith network status, Win+Space layout announcement,\nfile associations + Open With, Linux program groups\n(Internet / Games / Programming / Preferences / Office /\nMultimedia), Desktop Shortcuts group, Log Off menu.",
         );
         dlg.set_title(Some("About Open31"));
         dlg.connect_response(|d, _r| d.destroy());

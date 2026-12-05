@@ -1,0 +1,2063 @@
+
+===== MENU #2 (off=0xab8a0 len=3232) =====
+  &File
+  &Open
+  &Set file
+  &Character Dictionary
+  &Key Label Dictionary
+  &Exception Dictionary
+  &Graphic Dictionary
+  &Close
+  &Set File Association
+  &Character Dictionary
+  &Key Label Dictionary
+  &Exception Dictionary
+  &Graphic Dictionary
+  &Save
+  &Set File
+  Set File and &All Dictionaries
+  &Character Dictionary
+  All C&haracter Dictionaries
+  &Exception Dictionary
+  All E&xception Dictionaries
+  &Graphic Dictionary
+  All G&raphic Dictionaries
+  &Key Label Dictionary
+  All Ke&y Label Dictionaries
+  Save &As..
+  &Set File
+  &Character Dictionary
+  &Exception Dictionary
+  &Graphic Dictionary
+  &Key Label Dictionary
+  Edit &Dictionaries
+  &Character Dictionary...
+  &Key Label Dictionary...
+  &Exception Dictionary...
+  &Window Information...
+  Acti&ve File List...
+  S&et To Text
+  &Text To Set
+  Select Set &File...
+  Select S&ynthesizer...
+  Load Before Startup
+  E&xit...
+  &Screen
+  Voice
+  Rate
+  Pitch
+  Tone
+  Volume
+  P&unctuation
+  &Textual
+  M&ath 
+  &Miscellaneous
+  &Space
+  &Control
+  &Enhanced
+  Numbers 
+  Capitalization Alert
+  Format Alert
+  L&ine Filter
+  &Status
+  &Position
+  &Characters
+  Repeat Filter 
+  Repeat Value
+  Blank Lines
+  Signal Caret Position
+  Attribute Changes
+  &Keyboard
+  Voice
+  Rate
+  Pitch
+  Tone
+  Volume
+  P&unctuation 
+  &Textual
+  M&ath
+  &Miscellaneous
+  &Space
+  &Control
+  &Enhanced
+  &Special Keys
+  &Function Keys
+  &Toggle Keys
+  &Cursor Movement
+  &Key Enhancements
+  E&SCAPE Key
+  E&NTER Key
+  Capitals
+  Interruptibility
+  Word Mode
+  &Mouse
+  Voice
+  Rate
+  Pitch
+  Tone
+  Volume
+  Mouse Boundary
+  Mouse Buttons 
+  Pointer Up Delta
+  Pointer Down Delta
+  Pointer Left Delta
+  Pointer Right Delta
+  Pointer Identification
+  Interruptibility
+  Trac&k Mouse with Focus
+  Up Down &Speak
+  &Attribute Search Selection...
+  Specify Mouse &Highlight Window...
+  H&otkeys...
+  &Cursoring...
+  &General
+  Voice
+  Hot Keys
+  Cursor Keys
+  Bar Track
+  I&nclude Box in Light Bar
+  Include User Window with Box
+  Marked Text
+  Character Dictionary
+  Key Label Dictionary
+
+===== DIALOG #142 (off=0xace80 len=208) =====
+  Hot Key Definitions
+  MS Sans Serif
+  Key&s
+  &Capture Key
+  Un&define Hot Key
+  Cancel
+
+===== DIALOG #865 (off=0xacf50 len=128) =====
+  Execute Hot Key
+  MS Sans Serif
+  Key&s
+  Cancel
+
+===== DIALOG #140 (off=0xacfd0 len=432) =====
+  Cursor Key Definitions
+  MS Sans Serif
+  Key&s
+  &Capture Key
+  &First Action
+  F&irst Action Info...
+  S&econd Action
+  Sec&ond Action Info...
+  De&lay factor:
+  Un&define Cursor Key
+  Cancel
+
+===== DIALOG #141 (off=0xad180 len=144) =====
+  General Settings
+  MS Sans Serif
+  Static
+  Cancel
+
+===== DIALOG #136 (off=0xad210 len=112) =====
+  Select Dialog
+  MS Sans Serif
+  Cancel
+
+===== DIALOG #741 (off=0xad280 len=272) =====
+  Module, Window, and Class Information
+  MS Sans Serif
+  &Module Name:
+  &Window Name:
+  &Class Name:
+  &Associate with Class
+  Cancel
+
+===== DIALOG #819 (off=0xad390 len=368) =====
+  Active Files
+  MS Sans Serif
+  &Set File:
+  &Character Dictionaries:
+  &Exception Dictionaries:
+  &Graphic Dictionaries:
+  &Key Label Dictionaries:
+  Cancel
+
+===== DIALOG #804 (off=0xad500 len=176) =====
+  Duplicate Key Definition
+  MS Sans Serif
+  Cancel
+  &Replace Key
+  R&eplace and Redefine Key
+
+===== DIALOG #84 (off=0xad5b0 len=352) =====
+  Enter Graphic Description
+  MS Sans Serif
+  &Silence Graphic
+  E&xclude From Lines
+  &Associated File:
+  &Current File:
+  C&urrent Dictionaries:
+  Cancel
+
+===== DIALOG #1300 (off=0xad710 len=272) =====
+  Reclass Dialog
+  MS Sans Serif
+  &Include Style with Class
+  Cancel
+  &Original Class:
+  &Window Style:
+  &Classes:
+
+===== DIALOG #143 (off=0xad820 len=480) =====
+  About Window-Eyes
+  MS Sans Serif
+  June 2, 1999
+  User Name:
+  Organization:
+  Serial Number:
+  Copyright (c) 1995-99 by
+  GW Micro, Inc.
+  Fort Wayne, IN
+  Written by:
+  Douglas Geoffray
+  Michael Lawler
+  Ronald Parker
+  William Smith
+
+===== DIALOG #145 (off=0xada00 len=560) =====
+  User Window Coordinates
+  MS Sans Serif
+  Static
+  &Left:
+  Offset from Left
+  Offset from Right
+  &Top:
+  Offset from Top
+  Offset from Bottom
+  &Right:
+  Offset from Right
+  Offset from Left
+  &Bottom:
+  Offset from Bottom
+  Offset from Top
+  Cancel
+
+===== DIALOG #146 (off=0xadc30 len=1104) =====
+  Standard User Window Definition
+  MS Sans Serif
+  Static
+  &Status:
+  Window Attributes
+  Match Any For&eground Color
+  Match Any Bac&kground Color
+  Red
+  Green
+  Blue
+  Window &foreground:
+  Window &background:
+  Enter &Window Attributes...
+  S&peak and Spell
+  Window to &chain read:
+  Light bar s&tatus:
+  Light bar Attributes
+  Red
+  Green
+  Blue
+  Light bar f&oreground:
+  Light bar b&ackground:
+  Enter &Light bar Attributes...
+  A&uto Determine Light Bar Color
+  Cancel
+
+===== DIALOG #147 (off=0xae080 len=464) =====
+  Find
+  MS Sans Serif
+  Fi&nd:
+  Search
+  Fu&ll Screen
+  &Active Window
+  F&ocused Window
+  Us&er Window
+  &Match case
+  &Underlined
+  &Bold
+  &Highlighted
+  &Italic
+  &Strikeout
+  &Forward Find
+  &Reverse Find
+  &Cancel
+
+===== DIALOG #148 (off=0xae250 len=736) =====
+  Float Window Definition
+  MS Sans Serif
+  Static
+  &Left:
+  L&eft Value:
+  Offset From Left
+  Offset From Right
+  &Top:
+  T&op Value:
+  Offset From Top
+  Offset From Bottom
+  &Right:
+  R&ight Value:
+  Offset From Right
+  Offset From Left
+  &Bottom:
+  Bo&ttom Value:
+  Offset From Bottom
+  Offset From Top
+  Cancel
+
+===== DIALOG #149 (off=0xae530 len=544) =====
+  Hyperactive User Window Definition
+  MS Sans Serif
+  Static
+  &Status:
+  &Interrupt
+  &Trigger
+  T&rigger Info...
+  &First Command
+  Command Info &1
+  S&econd Command
+  Command Info &2
+  T&hird Command
+  Command Info &3
+  Cancel
+
+===== DIALOG #150 (off=0xae750 len=112) =====
+  Enter String
+  MS Sans Serif
+  Cancel
+
+===== DIALOG #151 (off=0xae7c0 len=432) =====
+  Enter Attributes
+  MS Sans Serif
+  Foreground Attributes
+  Background Attributes
+  Cancel
+  &Accept Mouse
+
+===== DIALOG #154 (off=0xae970 len=304) =====
+  Menu Verbosity Settings
+  MS Sans Serif
+  Menu &Opened
+  Menu &Closed
+  O&ption
+  &Shortcuts
+  &Accelerators
+  &Descriptions
+  &Read New Pulldown
+  Cancel
+
+===== DIALOG #736 (off=0xaeaa0 len=160) =====
+  Mouse Verbosity Settings
+  MS Sans Serif
+  Mouse &In
+  Mouse &Out
+  Cancel
+
+===== DIALOG #737 (off=0xaeb40 len=288) =====
+  Activated Verbosity Settings
+  MS Sans Serif
+  "&Activated"
+  &Window Type
+  Window &Title
+  Entire Window If &Message Box
+  Entire Window If &Dialog
+  Cancel
+
+===== DIALOG #738 (off=0xaec60 len=208) =====
+  Miscellaneous Verbosity Settings
+  MS Sans Serif
+  &Shortcuts
+  &Top/Bottom Index 
+  &Current Index
+  Cancel
+
+===== DIALOG #739 (off=0xaed30 len=288) =====
+  Focused Verbosity Settings
+  MS Sans Serif
+  "&Focused"
+  &Window Type
+  Window &Type First
+  Field &Name
+  Field &Data
+  "&Custom Control"
+  Cancel
+
+===== DIALOG #740 (off=0xaee50 len=240) =====
+  Attribute Changes Verbosity Settings
+  MS Sans Serif
+  &Color Changes
+  &Font Changes
+  &Size Changes
+  St&yle Changes
+  Cancel
+
+===== DIALOG #155 (off=0xaef40 len=240) =====
+  Attribute Search Selection
+  MS Sans Serif
+  &Underlined
+  &Bold
+  &Highlighted
+  &Italic
+  &Strikeout
+  Cancel
+
+===== DIALOG #156 (off=0xaf030 len=368) =====
+  Help Information
+  MS Sans Serif
+  &Original Overlap:
+  &Current Overlap:
+  &Help Overlaps:
+  Associate with &Window
+  Associate with &Class
+  Cancel
+  &Edit
+
+===== DIALOG #157 (off=0xaf1a0 len=224) =====
+  System Tray
+  MS Sans Serif
+  &Single Click
+  &Double Click
+  &Left
+  &Right
+  Rec&alculate
+  Cancel
+
+===== DIALOG #158 (off=0xaf280 len=576) =====
+  Synthesizer Selection
+  MS Sans Serif
+  &Synthesizers:
+  &Ports:
+  &Baud Rate:
+  &Data Bits:
+  &Stop Bits:
+  P&arity:
+  &Flow Control:
+  &Miscellaneous:
+  S&ynthesizer Location:
+  SAPI &Engine:
+  Cancel
+
+===== DIALOG #159 (off=0xaf4c0 len=160) =====
+  Include User Window with Box
+  MS Sans Serif
+  Cancel
+  User Window:
+
+===== DIALOG #160 (off=0xaf560 len=112) =====
+  Drag and Drop
+  MS Sans Serif
+  &Drop
+  &Mark
+  Cancel
+
+===== DIALOG #162 (off=0xaf5d0 len=192) =====
+  Enter Pointer Description
+  MS Sans Serif
+  &Silence Pointer
+  S&ave as System Pointer
+  Cancel
+
+===== DIALOG #168 (off=0xaf690 len=176) =====
+  Setting
+  MS Sans Serif
+  Max
+  Cancel
+  Static
+  Min
+
+===== DIALOG #171 (off=0xaf740 len=208) =====
+  Dictionary Selection Dialog
+  MS Sans Serif
+  &Exception Dictionary
+  &Character Dictionary
+  &Key Label Dictionary
+  Cancel
+
+===== DIALOG #172 (off=0xaf810 len=512) =====
+  Edit Character Dictionary
+  MS Sans Serif
+  &Original:
+  &Replacement:
+  &Font:
+  &Include Font
+  &Associated File:
+  &Current File:
+  C&urrent Dictionaries:
+  &Dictionary Contents:
+  Re&move Entry
+  Cancel
+
+===== DIALOG #173 (off=0xafa10 len=432) =====
+  Edit Exception Dictionary
+  MS Sans Serif
+  &Original:
+  &Replacement:
+  &Associated File:
+  &Current File:
+  C&urrent Dictionaries:
+  &Dictionary Contents:
+  Re&move Entry
+  Cancel
+
+===== DIALOG #174 (off=0xafbc0 len=464) =====
+  Edit Key Label Dictionary
+  MS Sans Serif
+  Ca&pture Key
+  &Original:
+  &Replacement:
+  &Associated File:
+  &Current File:
+  C&urrent Dictionaries:
+  &Dictionary Contents
+  Re&move Entry
+  Cancel
+
+===== DIALOG #175 (off=0xafd90 len=256) =====
+  Available Links
+  MS Sans Serif
+  &Activate Link
+  &Focus Link
+  Cancel
+  Sorting Order
+  A&lphabetic
+  &Web Page
+  Lin&ks
+
+===== DIALOG #176 (off=0xafe90 len=128) =====
+  Select Set File to Copy
+  MS Sans Serif
+  &Copy
+  Cancel
+
+===== DIALOG #30721 (off=0xaff10 len=144) =====
+  New
+  Helv
+  &New 
+  Cancel
+  &Help
+
+===== DIALOG #30722 (off=0xaffa0 len=176) =====
+  Helv
+  Printing
+  on the
+  Cancel
+
+===== DIALOG #30723 (off=0xac560 len=208) =====
+  Helv
+  &Print...
+  &Next Page
+  Pre&v Page
+  Zoom &In
+  Zoom &Out
+  &Close
+
+===== STRINGTABLE #1 (off=0xac640 len=144) =====
+  [3] Window-Eyes
+  [4] Neutral
+  [5] dialog
+  [6] window
+  [7] Activated
+  [8] Deactivated
+  [9] Edit Dictionaries
+  [10] Foe cussed
+  [11] Un foe cussed
+  [12] mouse in
+  [13] mouse out
+  [14] left
+  [15] middle
+  [16] right
+
+===== STRINGTABLE #3585 (off=0xac6e0 len=48) =====
+  [57345] Window-Eyes Error
+  [57346] Ready
+
+===== STRINGTABLE #3697 (off=0xb0050 len=48) =====
+  [59137] EXT
+  [59138] CAP
+  [59139] NUM
+  [59140] SCRL
+  [59141] OVR
+  [59142] REC
+
+===== STRINGTABLE #3601 (off=0xb0080 len=272) =====
+  [57601] Create a new document
+  [57602] Open an existing document
+  [57603] Close the active document
+  [57604] Save the active document
+  [57605] Save the active document with a new name
+  [57606] Change the printing options
+  [57607] Change the printer and printing options
+  [57608] Print the active document
+  [57609] Display full pages
+
+===== STRINGTABLE #3605 (off=0xb0190 len=128) =====
+  [57665] Display program information, version number and copyright
+  [57666] Quit the application; prompts to save documents
+
+===== STRINGTABLE #3602 (off=0xb0210 len=96) =====
+  [57617] Open this document
+  [57618] Open this document
+  [57619] Open this document
+  [57620] Open this document
+
+===== STRINGTABLE #3606 (off=0xb0270 len=96) =====
+  [57681] Switch to the next window pane
+  [57682] Switch back to the previous window pane
+
+===== STRINGTABLE #3603 (off=0xb02d0 len=336) =====
+  [57633] Erase the selection
+  [57634] Erase everything
+  [57635] Copy the selection and put it on the Clipboard
+  [57636] Cut the selection and put it on the Clipboard
+  [57637] Find the specified text
+  [57638] Insert Clipboard contents
+  [57641] Repeat the last action
+  [57642] Replace specific text with different text
+  [57643] Select the entire document
+  [57644] Undo the last action
+  [57645] Redo the previously undone action
+
+===== STRINGTABLE #3825 (off=0xb0420 len=272) =====
+  [61185] Change the window size
+  [61186] Change the window position
+  [61187] Reduce the window to an icon
+  [61188] Enlarge the window to full size
+  [61189] Switch to the next document window
+  [61190] Switch to the previous document window
+  [61191] Close the active window and prompts to save the documents
+  [61192] minimized
+  [61193] maximized
+
+===== STRINGTABLE #3826 (off=0xb0530 len=240) =====
+  [61203] Restore the window to normal size
+  [61204] Activate Task List
+  [61205] Please Enter a value between %d and %d
+  [61209] Key already defined at %1.
+  [61210] Invalid Set File Name
+  [61211] Key already defined.
+  [61212] menu items are not spoken with this temporary copy of window eyes
+
+===== STRINGTABLE #67 (off=0xb0620 len=224) =====
+  [1057] auto offsets
+  [1058] width
+  [1059] height
+  [1060] crc
+  [1061] position
+  [1062]   
+  [1063] Default Button
+  [1064] Sys Tray
+  [1065] m s a a control
+  [1066] hot key field
+  [1067] Please Enter a value between 0 and 99
+  [1068] Voice and Verbosity
+  [1069] Verbosity
+  [1070] Select Global Settings Mode
+  [1071] reclassing 
+  [1072] Window-Eyes 3.1
+
+===== STRINGTABLE #2 (off=0xb0700 len=144) =====
+  [17] Silent
+  [18] shift
+  [19] control
+  [20] alt
+  [21] insert
+  [22] delete
+  [23] home
+  [24] end
+  [25] Speak
+  [26] Float
+  [27] Select Window Number
+  [28] standard window
+  [29] temp window
+  [30] Definition
+  [31] None
+  [32] Mouse Up
+
+===== STRINGTABLE #3 (off=0xb0790 len=80) =====
+  [33] pause
+  [34] num lock
+  [35] center
+  [36] help
+  [37] command
+  [38] F1
+  [39] F2
+  [40] F3
+  [41] F4
+  [42] F5
+  [43] F6
+  [44] F7
+  [45] F8
+  [46] F9
+  [47] F10
+  [48] F11
+
+===== STRINGTABLE #4 (off=0xb07e0 len=80) =====
+  [49] F12
+  [50] F13
+  [51] F14
+  [52] F15
+  [59] overlap
+  [60] button
+  [61] checkbox
+  [62] combo box
+  [63] custom control
+  [64] edit box
+
+===== STRINGTABLE #5 (off=0xb0830 len=176) =====
+  [65] group box
+  [66] list box
+  [67] menu
+  [68] radio button
+  [69] scroll bar
+  [70] static box
+  [71] Select Bar Track Mode
+  [72] clipboard
+  [73] m s dos box
+  [74] frame
+  [75] m d i frame
+  [76] multi document window
+  [77] control
+  [78] disabled
+  [79] equals
+  [80] checked
+
+===== STRINGTABLE #6 (off=0xb08e0 len=240) =====
+  [81] unchecked
+  [82] beginning of line
+  [83] pull down
+  [84] selected
+  [85] tab control
+  [86] Key Label Dictionary (*.key)|*.key||
+  [87] Exception Dictionary (*.dic)|*.dic||
+  [88] Graphic Dictionary (*.gra)|*.gra||
+  [89] %d spaces
+  [90] repeats %d times
+  [91] cap
+  [92] ten
+  [93] eleven
+  [94] twelve
+  [95] thirteen
+  [96] fourteen
+
+===== STRINGTABLE #34 (off=0xb09d0 len=256) =====
+  [529] october
+  [530] november
+  [531] december
+  [532] Enter User Window Number
+  [533] Speak Summary
+  [534] Delay (0-9) :
+  [535] Read Active Window
+  [536] Full Screen
+  [537] Constant
+  [538] Bottom Right
+  [539] Top Left
+  [540] Beginning of Light Bar
+  [541] End of Light Bar
+  [542] Caret plus Constant
+  [543] Caret minus Constant
+  [544] Read Title/Status of Current App
+
+===== STRINGTABLE #66 (off=0xb0ad0 len=224) =====
+  [1041] o acute accent
+  [1042] o circumflex
+  [1043] o tilde
+  [1044] o umlaut
+  [1045] divides
+  [1046] lowercase o slash
+  [1047] u accent grave
+  [1048] u acute accent
+  [1049] u circumflex
+  [1050] u umlaut
+  [1051] y acute accent
+  [1052] lowercase funny p
+  [1053] y umlaut
+  [1054] Beginning of Focus Window
+  [1055] End of Focus Window
+  [1056] start
+
+===== STRINGTABLE #73 (off=0xb0bb0 len=320) =====
+  [1153] Voice Selection Rotor
+  [1154] Save Set
+  [1155] Beginning of Focus Window Minus Constant
+  [1156] End of Focus Window Minus Constant
+  [1157] End of Focus Window Plus Constant
+  [1158] Beginning of Focus Window Plus Constant
+  [1159] menu expanded
+  [1160] Open
+  [1161] downloading page
+  [1162] copy to clipboard
+  [1163] edit box
+  [1164] frame
+  [1165] frame untitled
+  [1166] Line %6d of %6d frame %6d of %6d
+  [1167] link
+  [1168] list box
+
+===== STRINGTABLE #28 (off=0xb0cf0 len=160) =====
+  [433] Window-Eyes
+  [434] windowSettings
+  [435] caps
+  [436] page up
+  [437] page down
+  [438] left arrow
+  [439] right arrow
+  [440] print screen
+  [441] scroll lock
+  [442] up arrow
+  [443] down arrow
+  [444] top
+  [445] of
+  [446] set file saved
+  [447] Window Redraw
+  [448] True
+
+===== STRINGTABLE #35 (off=0xb0d90 len=240) =====
+  [545] Read Menu Bar
+  [546] Caret plus Attribute
+  [547] Caret minus Attribute
+  [548] bar track
+  [549] Set Format Alert Offset
+  [550] Constant plus Attribute
+  [551] Constant minus Attribute
+  [552] found
+  [553] top
+  [554] bottom
+  [555] Hyperactive
+  [556] Any change
+  [557] messages on
+  [558] triggering
+  [559] Select Hyperactive Status
+  [560] hyper
+
+===== STRINGTABLE #21 (off=0xb0e80 len=176) =====
+  [321] april
+  [322] may
+  [323] june
+  [324] july
+  [325] Driver
+  [326] HardwarePresent
+  [327] DriverName
+  [328] WINEYES.INI
+  [329] bar
+  [330] right brace
+  [331] Mouse Top Left
+  [332] tilde
+  [333] Window &Type = %s
+  [334] attribute changes
+  [335] Mouse to Caret
+  [336] Mouse Pitch
+
+===== STRINGTABLE #7 (off=0xb0f30 len=128) =====
+  [97] fifteen
+  [98] sixteen
+  [99] seventeen
+  [100] eighteen
+  [101] nineteen
+  [102] twenty
+  [103] 1
+  [104] thirty
+  [105] forty
+  [106] fifty
+  [107] sixty
+  [108] seventy
+  [109] eighty
+  [110] ninety
+  [111] hundred
+  [112] top level menu
+
+===== STRINGTABLE #8 (off=0xb0fb0 len=208) =====
+  [113] thousand
+  [114] million
+  [115] On
+  [116] Off
+  [117] Auto
+  [118] All Bars
+  [119] First Bar Only
+  [120] Last Bar Only
+  [121] Shortest Bar Only
+  [122] Longest Bar Only
+  [123] Character Dictionary (*.chr) |*.chr||
+  [124] To End Of Line
+  [125] billion
+  [126] To Next Different Attribute
+  [127] Normal
+  [128] trillion
+
+===== STRINGTABLE #9 (off=0xb1080 len=160) =====
+  [129] point
+  [130] dollars
+  [131] cents
+  [132] and
+  [133] o clock
+  [134] Yes
+  [135] No
+  [136] Dump OSM
+  [137] Read Active User Window
+  [138] ASCII
+  [139] Say Control
+  [140] ass key
+  [141] USER
+  [142] Voice
+  [143] hyperactive status
+  [144] Reclass on Create
+
+===== STRINGTABLE #58 (off=0xb1120 len=208) =====
+  [913] Odd
+  [914] Even
+  [915] Mark
+  [916] Xon/Xoff
+  [917] RTS/CTS
+  [918] DSR/DTR
+  [919] Base Add&ress:
+  [920] &Miscellaneous:
+  [921] Toshiba Model
+  [922] Include User &Window with Box = %s
+  [923] Select Enhanced Puntuation Mode
+  [924] Describe
+  [925] Enhanced
+  [926] ascii 128
+  [927] ascii 129
+  [928] single open quote
+
+===== STRINGTABLE #69 (off=0xb11f0 len=288) =====
+  [1089] &Marked Text = %s
+  [1090] Mouse to Window
+  [1091] depth
+  [1092] items
+  [1093] item
+  [1094] On with Numbers
+  [1095] Select Word Mode
+  [1096] Maximum Graphic Size (100-300)
+  [1097] Ma&ximum Graphic Size = %d
+  [1098] MaximumGraphicSize
+  [1099] Global Minimum Graphic Size
+  [1100] Global Maximum Graphic Size
+  [1101] SS&IL Driver Name:
+  [1102] S&ynthesizer Location:
+  [1103] Mouse
+  [1104] M S A A mode on
+
+===== STRINGTABLE #72 (off=0xb1310 len=208) =====
+  [1137] word mode
+  [1138] FieldName
+  [1139] Enter Field Name
+  [1140] Enter Line Filter Characters
+  [1141] Read To End Off
+  [1142] Select Blank Lines Mode
+  [1143] SETS.INI
+  [1144] sets
+  [1145] directory
+  [1146] SETS\
+  [1147] keyboard
+  [1148] screen
+  [1149] all voices down
+  [1150] all voices up
+  [1151] all
+  [1152] Voice Parameter Rotor
+
+===== STRINGTABLE #70 (off=0xb13e0 len=320) =====
+  [1105] M S A A mode off
+  [1106] MSAA Application Mode
+  [1107] MSAA A&pplication Mode = %s
+  [1108] MSAA Application Mode Toggle
+  [1109] UseClipBoundaries
+  [1110] &Use Clip Boundaries with Mouse = %s
+  [1111] Sh&ow User Window Outline = %s
+  [1112] please wait
+  [1113] unable to refresh M S A A cursor
+  [1114] loading page
+  [1115] quick launch
+  [1116] P&itch
+  [1117] SAPIManufacturer
+  [1118] SAPIProduct
+  [1119] SAPISpeaker
+  [1120] picture link
+
+===== STRINGTABLE #76 (off=0xb1520 len=80) =====
+  [1201] function not available in demonstration version
+  [1202] Language
+
+===== STRINGTABLE #10 (off=0xb1570 len=224) =====
+  [145] other
+  [146] m d i client
+  [147] &Allow Speak Windows In Edit Boxes = %s
+  [148] end of line
+  [149] feature not implemented
+  [150] volume
+  [151] rate
+  [152] Dictionary Only
+  [153] &Trigger Delay = %d
+  [154] bottom
+  [155] Delayed
+  [156] Mouse Pointer Identification
+  [157] Pitch
+  [158] Undefined
+  [159] Say CAP
+  [160] Tone
+
+===== STRINGTABLE #54 (off=0xb1650 len=272) =====
+  [849] desk top
+  [850] property sheet
+  [851] sdm
+  [852] finished
+  [853] interrupted
+  [854] Column (0-4) :
+  [855] Column
+  [856] Line Filter Column
+  [857] Select Line Filter Mode
+  [858] &Status = %s
+  [859] &Position = %d
+  [860] &Characters = %s
+  [861] &Load Before Startup = %s
+  [862] outline indent like roman letter digit
+  [863] rich edit
+  [864] outline indent like one point
+
+===== STRINGTABLE #55 (off=0xb1760 len=336) =====
+  [865] Execute Hotkey
+  [866] WE/Mouse Toggle
+  [867] Sync WE and Mouse
+  [868] Route to Specified Highlight
+  [869] Application Help
+  [870] Auto Label Graphics
+  [871] Ignore Speak Windows
+  [872] Windows-
+  [873] Application-
+  [874] Specified Highlight
+  [875] Specify Highlight Window
+  [876] Set the window under the mouse as the search window?
+  [877] context menu
+  [878] A&uto Speak Tooltips = %s
+  [879] small round bullet
+  [880] large round bullet
+
+===== STRINGTABLE #11 (off=0xb18b0 len=208) =====
+  [161] All Keys
+  [162] Cursor Keys Off
+  [163] Cursor Keys Only
+  [164] Control or ALT
+  [165] Keyboard Tone
+  [166] Say Blank
+  [167] Say Repeats
+  [168] Ignore
+  [169] separator
+  [170] &Rate = %d
+  [171] &Voice = %s
+  [172] &Pitch = %d
+  [173] &Tone = %c
+  [174] V&olume = %d
+  [175] &Textual = %s
+  [176] M&ath = %s
+
+===== STRINGTABLE #12 (off=0xb1980 len=272) =====
+  [177] &Miscellaneous = %s
+  [178] &Space = %s
+  [179] &Control = %s
+  [180] &Enhanced = %s
+  [181] &Numbers = %s
+  [182] &Capitalization Alert = %s
+  [183] &Format Alert = %s
+  [184] Not Found
+  [185] space
+  [186] bang
+  [187] R&epeat Filter = %s
+  [188] Repeat Va&lue = %d
+  [189] &Blank Lines = %s
+  [190] &Signal Caret Position = %s
+  [191] &Attribute Changes = %s
+  [192] quote
+
+===== STRINGTABLE #68 (off=0xb1a90 len=224) =====
+  [1073] Route Mouse to Window
+  [1074] Space Threshold (1-9)
+  [1075] General Space Threshold Value
+  [1076] &Space Threshold = %d
+  [1077] Window 10
+  [1078] Window 11
+  [1079] Window 12
+  [1080] Window 13
+  [1081] Window 14
+  [1082] Window 15
+  [1083] Window 16
+  [1084] Window 17
+  [1085] Window 18
+  [1086] Window 19
+  [1087] Drag and Drop
+  [1088] drop
+
+===== STRINGTABLE #13 (off=0xb1b70 len=288) =====
+  [193] number
+  [194] &Function Keys = %s
+  [195] &Toggle Keys = %s
+  [196] &Cursor Movement = %s
+  [197] &Key Enhancements = %s
+  [198] &ESCAPE Key = %s
+  [199] E&NTER Key = %s
+  [200] &Capitals = %s
+  [201] dollar
+  [202] &Interruptibility = %s
+  [203] &Word Mode = %s
+  [204] Mouse &Buttons = %s
+  [205] percent
+  [206] Pointer &Up Delta = %d
+  [207] Pointer &Down Delta = %d
+  [208] Pointer &Left Delta = %d
+
+===== STRINGTABLE #14 (off=0xb1c90 len=272) =====
+  [209] Pointer Ri&ght Delta = %d
+  [210] Poi&nter Identification = %s
+  [211] H&ot Keys = %s
+  [212] Cursor &Keys = %s
+  [213] and
+  [214] &Use Light Bar As Caret = %s
+  [215] Bar Track &Status = %s
+  [216] visited
+  [217] anchor
+  [218] apostrophe
+  [219] left paren
+  [220] &Bar Track = %s
+  [221] Character &Dictionary = %s
+  [222] Key &Label Dictionary = %s
+  [223] right paren
+  [224] star
+
+===== STRINGTABLE #15 (off=0xb1da0 len=160) =====
+  [225] &Hyperactive Status = %s
+  [226] plus
+  [227] comma
+  [228] dash
+  [229] period
+  [230] enter
+  [231] slash
+  [232] colon
+  [233] semicolon
+  [234] less than
+  [235] float window
+  [236] button
+  [237] check box checked
+  [238] greater than
+  [239] question
+  [240] at
+
+===== STRINGTABLE #24 (off=0xb1e40 len=240) =====
+  [369] hyperactive window
+  [370] silent window
+  [371] speak window
+  [372] wineyes.000
+  [373] graphic
+  [374] "Please enter a value between %c and %c"
+  [375] Prior Character
+  [376] Character
+  [377] Next Character
+  [378] Prior Word
+  [379] Prior Line
+  [380] Next Line
+  [381] Prior Sentence
+  [382] Sentence
+  [383] Next Sentence
+  [384] Prior Paragraph
+
+===== STRINGTABLE #17 (off=0xb1f30 len=288) =====
+  [257] underline
+  [258] Trigger Delay (1-99)
+  [259] Cursor Delay (1-99)
+  [260] void control
+  [261] Caret
+  [262] grave accent
+  [263] left brace
+  [264] Window &Activated = %s
+  [265] Window &Deactivated = %s
+  [266] Window &Focused = %s
+  [267] Window &Unfocused = %s
+  [268] Mouse &Entered = %s
+  [269] Mouse &Left = %s
+  [270] &Shortcut = %s
+  [271] neutral window
+  [272] Prior Character Before
+
+===== STRINGTABLE #18 (off=0xb2050 len=240) =====
+  [273] Prior Character After
+  [274] Character Before
+  [275] Character After
+  [276] Previous Word
+  [277] Word
+  [278] Next Word
+  [279] Line
+  [280] Sentence
+  [281] Paragraph
+  [282] To End Of Line
+  [283] Light Bar
+  [284] Menu A&ccelerator = %s
+  [285] Caret Position
+  [286] General Trigger Delay
+  [287] SET File (*.0*)|*.0*||
+  [288] Field Name and Data
+
+===== STRINGTABLE #19 (off=0xb2140 len=288) =====
+  [289] Activate Window
+  [290] .000
+  [291] Dialo&g Activated = %s
+  [292] Undefined
+  [293] Mouse Down
+  [294] Control-
+  [295] Alt-
+  [296] Shift-
+  [297] .we
+  [298] Mouse Left
+  [299] Mouse Right
+  [300] Single Click Left Mouse Button
+  [301] Single Click Middle Mouse Button
+  [302] Single Click Right Mouse Button
+  [303] Double Click Left Mouse Button
+  [304] Double Click Middle Mouse Button
+
+===== STRINGTABLE #22 (off=0xb2260 len=256) =====
+  [337] Pitch (0-9) :
+  [338] Mouse Pointer Down Delta
+  [339] Delta (1-99) :
+  [340] Mouse Pointer Left Delta
+  [341] Mouse Pointer Right Delta
+  [342] Mouse Pointer Up Delta
+  [343] Mouse Rate
+  [344] Rate (0-9)
+  [345] Mouse Tone
+  [346] Tone (A-Z)
+  [347] Mouse Volume
+  [348] Volume (0-9)
+  [349] Keyboard Pitch
+  [350] Keyboard Rate
+  [351] Keyboard Volume
+  [352] Screen Pitch
+
+===== STRINGTABLE #23 (off=0xb2360 len=256) =====
+  [353] Screen Rate
+  [354] Screen Repeat Value
+  [355] Repeat (1-9)
+  [356] Screen Tone
+  [357] Screen Volume
+  [358] Settings File
+  [359] Character Dictionary
+  [360] august
+  [361] september
+  [362] Confirm Disassociation
+  [363] No associated application found
+  [364] alert
+  [365] &Activated...
+  [366] Unable to save file
+  [367] System Error
+  [368] Error while loading file
+
+===== STRINGTABLE #47 (off=0xb2460 len=304) =====
+  [737] &Menu...
+  [738] M&iscellaneous...
+  [739] M&ouse...
+  [740] &Activated Global...
+  [741] active accessibility control
+  [742] Attribute &Changes Global...
+  [743] Active: 
+  [744] Associated: 
+  [745] Confirm Association
+  [746] &Focused Global...
+  [747] &Menu Global...
+  [748] M&iscellaneous Global...
+  [749] M&ouse Global...
+  [750] GDIUSER.DAT
+  [751] set2text.exe
+  [752] Unable to Launch Application
+
+===== STRINGTABLE #25 (off=0xb2590 len=176) =====
+  [385] Paragraph
+  [386] Next Paragraph
+  [387] Top Caret
+  [388] Caret Bottom
+  [389] Left Caret
+  [390] Caret Right
+  [391] Window 0
+  [392] Window 1
+  [393] Window 2
+  [394] Window 3
+  [395] Window 4
+  [396] Window 5
+  [397] Window 6
+  [398] Window 7
+  [399] Window 8
+  [400] Window 9
+
+===== STRINGTABLE #26 (off=0xb2640 len=272) =====
+  [401] Read Any Window
+  [402] Key Label Dictionary
+  [403] Read To End
+  [404] Exception Dictionary
+  [405] Graphic Dictionary
+  [406] Caret to Mouse
+  [407] Highlighted
+  [408] Caret ASCII/Attribute
+  [409] unable to route w e cursor to
+  [410] Field Data
+  [411] Field Name
+  [412] Any Line
+  [413] Mouse Top Right
+  [414] Forward Sentence
+  [415] Back Sentence
+  [416] Forward Paragraph
+
+===== STRINGTABLE #27 (off=0xb2750 len=256) =====
+  [417] Back Paragraph
+  [418] Read Bar
+  [419] Time/Date
+  [420] Address
+  [421] Silence
+  [422] unable to route pointer to
+  [423] Mouse Next Clip
+  [424] Menu
+  [425] Bypass
+  [426] Attribute Changes Toggle
+  [427] Hyperactive Windows Rotor
+  [428] Bar Rotor
+  [429] Load Set
+  [430] Select User Window
+  [431] Mouse Prior Clip
+  [432] Pointer Identification D&elay= %d
+
+===== STRINGTABLE #16 (off=0xb2850 len=416) =====
+  [241] left bracket
+  [242] &Cursor Delay=%d
+  [243] backslash
+  [244] Select Keyboard Capital Mode
+  [245] Select Interruptibility Mode
+  [246] Select Control Puntuation Mode
+  [247] Select Enhanced Punctuation Mode
+  [248] Select Math Punctuation Mode
+  [249] Select Miscellaneous Punctuation Mode
+  [250] Select Space Punctuation Mode
+  [251] Select Textual Punctuation Mode
+  [252] Select Interruptibility Mode
+  [253] Window Created = %s
+  [254] Select Capitalization Alert Mode
+  [255] Select Repeat Filter Mode
+  [256] right bracket
+
+===== STRINGTABLE #29 (off=0xb29f0 len=336) =====
+  [449] Marked text
+  [450] RGB values must be between 0 and 255.
+  [451] User Window coordinates must be between 0 and 9999.
+  [452] You must close all Window-Eyes dialogs
+before you can exit Window-Eyes.
+  [453] mouse accepted
+  [454] messages off
+  [455] screen redrawn
+  [456] unselected
+  [457] no visible selected item
+  [458] multi selection
+  [459] child
+  [460] Reclass
+  [461] restore
+  [462] Redraw
+  [463] Mouse Current Clip
+  [464] speak all 
+
+===== STRINGTABLE #30 (off=0xb2b40 len=240) =====
+  [465] Mouse prior control
+  [466] Mouse next control
+  [467] General Cursor Delay
+  [468] combo
+  [469] read only
+  [470] Misc
+  [471] CaretBlinkRate
+  [472] Caret Blink Rate (20-1200)
+  [473] Global Caret Blink Rate
+  [474] &Caret Blink Rate = %d
+  [475] Left To Mouse
+  [476] Mouse To Right
+  [477] Top To Mouse
+  [478] Mouse To Bottom
+  [479] alpha
+  [480] bravo
+
+===== STRINGTABLE #46 (off=0xb2c30 len=320) =====
+  [721]  button up
+  [722] Original Class
+  [723] unable to reclass standard 
+  [724] Window-Eyes Exit
+  [725] This will shut down Window-Eyes.
+  [726] unable to route caret
+  [727] pointer routed to
+  [728] Mouse Beginning of Line
+  [729] Mouse End of Line
+  [730] ctrl
+  [731] Title/Status
+  [732] MinimumGraphicSize
+  [733] Mouse Up Down Speak
+  [734] Up Down &Speak = %s
+  [735] Select Mouse Up Down Speak Mode
+  [736] &Global Settings = %s
+
+===== STRINGTABLE #42 (off=0xb2d70 len=208) =====
+  [657] general picture
+  [658] maximize
+  [659] minimize
+  [660] formatted text
+  [661] _sdm_
+  [662] sa_sdm_
+  [663] horizontal lock
+  [664] vertical lock
+  [665] focus
+  [666] Mouse Bottom Left
+  [667] Mouse Bottom Right
+  [668] top left
+  [669] top right
+  [670] bottom left
+  [671] bottom right
+  [672] User Window Coordinates
+
+===== STRINGTABLE #51 (off=0xb2e40 len=176) =====
+  [801] edit box
+  [802] title bar
+  [803] tool bar
+  [804]  
+  [805] tree view
+  [806] tool tip
+  [807] help balloon
+  [808] property page
+  [809] indicator
+  [810] diagram
+  [811] animation
+  [812] equation
+  [813] white space
+  [814] tab control
+  [815] clock
+  [816] Minimum Graphic Size (2-10)
+
+===== STRINGTABLE #52 (off=0xb2ef0 len=304) =====
+  [817] start menu
+  [818] M&inimum Graphic Size = %d
+  [819] Allow Auto &Redraw = %s
+  [820] animation
+  [821] Windows
+  [822] Application
+  [823] default
+  [824] w e cursor
+  [825] mouse pointer
+  [826] w e cursor routed to mouse pointer
+  [827] mouse routed to w e cursor
+  [828] Hyperactive Window Coordinates
+  [829] Temporary Window Coordinates
+  [830] User Window Coordinates
+  [831] drag list box
+  [832] hot key control
+
+===== STRINGTABLE #31 (off=0xb3020 len=112) =====
+  [481] charlie
+  [482] delta
+  [483] echo
+  [484] foxtrot
+  [485] golf
+  [486] hotel
+  [487] india
+  [488] juliet
+  [489] kilo
+  [490] lima
+  [491] mike
+  [492] november
+  [493] oscar
+  [494] papa
+  [495] quebec
+  [496] romeo
+
+===== STRINGTABLE #32 (off=0xb3090 len=192) =====
+  [497] sierra
+  [498] tango
+  [499] uniform
+  [500] victor
+  [501] whiskey
+  [502] x ray
+  [503] yankee
+  [504] zulu
+  [505] I&nclude Box in Light Bar = %s
+  [506] backspace
+  [507] tab
+  [508] Window
+  [509] Mouse prior character
+  [510] Mouse next character
+  [511] Mouse prior word
+  [512] Mouse next word
+
+===== STRINGTABLE #20 (off=0xb3150 len=240) =====
+  [305] Double Click Right Mouse Button
+  [306] Toggle Left Mouse Button
+  [307] Toggle Middle Mouse Button
+  [308] Toggle Right Mouse Button
+  [309] icon text
+  [310] blank
+  [311] Enter Line Number
+  [312] Read Any Line
+  [313] Standard Window
+  [314] Toggle All Voices
+  [315] a m
+  [316] pm
+  [317] %d %s %s on %s %d
+  [318] january
+  [319] february
+  [320] march
+
+===== STRINGTABLE #33 (off=0xb3240 len=320) =====
+  [513] Mouse prior line
+  [514] Mouse next line
+  [515] Mouse prior sentence
+  [516] Mouse next sentence
+  [517] Mouse prior paragraph
+  [518] Mouse next paragraph
+  [519] Mouse horizontal lock
+  [520] Mouse vertical lock
+  [521] Trac&k Mouse with Focus = %s
+  [522] Mouse position
+  [523] Mouse search
+  [524] Mouse prior icon
+  [525] Mouse current icon
+  [526] Mouse next icon
+  [527] Mouse Pointer ID Delay
+  [528] Continue mouse search
+
+===== STRINGTABLE #36 (off=0xb3380 len=272) =====
+  [561] track bar
+  [562] list view
+  [563] Contains Focus
+  [564] Does not contain Focus
+  [565] Contains Attribute
+  [566] Does not contain Attribute
+  [567] Contains string
+  [568] Does not contain string
+  [569] Contains caret
+  [570] Does not contain caret
+  [571] Speak Window
+  [572] Speak String
+  [573] Speak Light Bar
+  [574] Activate Window
+  [575] no selected item
+  [576] F16
+
+===== STRINGTABLE #37 (off=0xb3490 len=224) =====
+  [577] Beep
+  [578] Temporary Window
+  [579] extended window
+  [580] Extended Window
+  [581] Read Entire Screen
+  [582] to
+  [583] used
+  [584] unused
+  [585] Hyperactive Window
+  [586] F17
+  [587] You must select a user window ID (0-49, A-Z).
+  [588] Speak User Window
+  [589] Enter a user window ID
+  [590] MousePointers
+  [591] F18
+  [592] Move
+
+===== STRINGTABLE #38 (off=0xb3570 len=176) =====
+  [593] Click Buttons
+  [594] Move Or Click Buttons
+  [595] F19
+  [596] F20
+  [597] F21
+  [598] italic
+  [599] bold
+  [600] struckout
+  [601] underlined
+  [602] F22
+  [603] F23
+  [604] Enter String
+  [605] Enter Set File Name
+  [606] Speak Window
+  [607] caret routed
+  [608] check box unchecked
+
+===== STRINGTABLE #39 (off=0xb3620 len=288) =====
+  [609] For&mat Alert Offset = %d
+  [610] indented %.1lf inches
+  [611] Format Alert Offset
+  [612] Describe Pointer
+  [613] Capture Pointer
+  [614] Read Marked Block
+  [615] unable to re sync M S A A cursor
+  [616] &Exception Dictionary = %s
+  [617] Speak all toggle
+  [618] &Graphic Dictionary = %s
+  [619] w e cursor routed to
+  [620] F24
+  [621] select
+  [622] print
+  [623] Insert-
+  [624] Numpad-
+
+===== STRINGTABLE #40 (off=0xb3740 len=240) =====
+  [625] system
+  [626] menu activated
+  [627] menu closed
+  [628] Dialog
+  [629] Global
+  [630] Attribute &Changes...
+  [631] &Focused...
+  [632] &Rate = %s
+  [633] &Pitch = %s
+  [634] &Tone = %s
+  [635] V&olume = %s
+  [636] Mouse current character
+  [637] Mouse current word
+  [638] Mouse current line
+  [639] Mouse current sentence
+  [640] Mouse current paragraph
+
+===== STRINGTABLE #41 (off=0xb3830 len=240) =====
+  [641] AllowAutoRedraw
+  [642] Press a key
+  [643] escape
+  [644] for
+  [645] format offset set
+  [646] window set for
+  [647] light bar set for 
+  [648] Active Window
+  [649] Focused Window
+  [650] Mouse Boundar&y = %s
+  [651] Select Mouse Boundary Mode
+  [652] Mouse Boundary Rotor
+  [653] Mouse Boundary
+  [654] User Window
+  [655] bitmap
+  [656] tab control
+
+===== STRINGTABLE #43 (off=0xb3920 len=384) =====
+  [673] User Window Top Left
+  [674] User Window Bottom Right
+  [675] User Window Definition
+  [676] Read User Window Coordinates
+  [677] Read Temporary Window
+  [678] Select Hyperactive Window
+  [679] Hyperactive Window Coordinates
+  [680] Hyperactive Window Top Left
+  [681] Hyperactive Window Bottom Right
+  [682] Hyperactive Window Definition
+  [683] Read Hyperactive Window Coordinates
+  [684] Set Bar Color
+  [685] Set User Window Color
+  [686] Mouse ASCII/Attribute
+  [687] numpad
+  [688] pointer
+
+===== STRINGTABLE #44 (off=0xb3aa0 len=224) =====
+  [689] Next Character
+  [690] combo box
+  [691] User Name:
+  [692] Company Name:
+  [693] bks
+  [694] Demonstration Copy
+  [695] N/A
+  [696] N/A
+  [697] wepath
+  [698] wetool.dll
+  [699]  your demonstration time has expired. 
+  [700] negative
+  [701] Specify Caret
+  [702] caret found
+  [703] no caret detected
+  [704] determining caret.  please wait
+
+===== STRINGTABLE #45 (off=0xb3b80 len=208) =====
+  [705] Autodetect Caret
+  [706] uses system caret
+  [707] setspath
+  [708] wecharfont
+  [709] ,
+  [710] \
+  [711] synthesizer re initialized
+  [712] chr
+  [713] dic
+  [714] gra
+  [715] key
+  [716] Mouse next attribute
+  [717] Mouse prior attribute
+  [718] Graphic Only
+  [719] Select Graphic Dictionary Mode
+  [720]  button down
+
+===== STRINGTABLE #48 (off=0xb3c50 len=208) =====
+  [753] text2set.exe
+  [754] tab control
+  [755] list box
+  [756] item
+  [757] application main window
+  [758] window border
+  [759]  list drop down button
+  [760] grid drop down button
+  [761] menu drop down button
+  [762] caret
+  [763] cell
+  [764] agent
+  [765] chart
+  [766] check box
+  [767] window client area
+  [768] column
+
+===== STRINGTABLE #49 (off=0xb3d20 len=176) =====
+  [769] column header
+  [770] combo box
+  [771] cursor
+  [772] knob
+  [773] dialog box
+  [774] document window
+  [775] drop down list box
+  [776] picture
+  [777] grip
+  [778] grouping object
+  [779] help
+  [780] hot key field
+  [781] link
+  [782] menu bar
+  [783] menu item
+  [784] popup menu
+
+===== STRINGTABLE #50 (off=0xb3dd0 len=160) =====
+  [785] outline
+  [786] outline item
+  [787]  
+  [788] progress bar
+  [789] button
+  [790] radio button
+  [791] row
+  [792] row header
+  [793] scroll bar
+  [794] separator
+  [795] slider
+  [796] sound
+  [797] spin button
+  [798] static text
+  [799] status bar
+  [800] table
+
+===== STRINGTABLE #53 (off=0xb3e70 len=192) =====
+  [833] image list
+  [834] progress bar
+  [835] property sheet
+  [836] status window
+  [837] tool bar
+  [838] tool tip
+  [839] up down control
+  [840] between
+  [841] Context Sensitive Help
+  [842] value
+  [843] up down
+  [844] unknown
+  [845] expanded
+  [846] closed
+  [847] task bar
+  [848] items selected
+
+===== STRINGTABLE #56 (off=0xb3f30 len=448) =====
+  [881] solid diamond bullet
+  [882] arrow bullet
+  [883] numbered like number point
+  [884] numbered like number parenthesis
+  [885] numbered like roman number
+  [886] numbered like capital letter period
+  [887] multilevel like number letter roman
+  [888] multilevel like roman letter number
+  [889] multilevel like number bullet blank
+  [890] multilevel indent like number point number point
+  [891] outline like one
+  [892] chapter word
+  [893] chapter number
+  [894] appendix letter
+  [895] open diamond bullet
+  [896] numbered like capital letter parenthesis
+
+===== STRINGTABLE #57 (off=0xb40f0 len=240) =====
+  [897] multilevel indent like number point number
+  [898] star bullet
+  [899] numbered like lowercase parenthesis
+  [900] multilevel like number point number point
+  [901] scanning system tray
+  [902] sys tray scan
+  [903] Com1
+  [904] Com2
+  [905] Com3
+  [906] Com4
+  [907] Lpt1
+  [908] Lpt2
+  [909] Lpt3
+  [910] Lpt4
+  [911] synth.ini
+  [912] synthesizers
+
+===== STRINGTABLE #59 (off=0xb41e0 len=224) =====
+  [929] script ef
+  [930] double open quote
+  [931] elipsis
+  [932] dagger
+  [933] double dagger
+  [934] circumflex
+  [935] per thousand
+  [936] capital funny es
+  [937] left single bracket
+  [938] capital oh ee
+  [939] ascii 141
+  [940] ascii 142
+  [941] ascii 143
+  [942] ascii 144
+  [943] single open quote
+  [944] single close quote
+
+===== STRINGTABLE #60 (off=0xb42c0 len=224) =====
+  [945] double open quote
+  [946] double close quote
+  [947] bullet
+  [948] en dash
+  [949] em dash
+  [950] tilde
+  [951] trademark
+  [952] lowercase funny es
+  [953] single right bracket
+  [954] lowercase oh ee
+  [955] ascii 157
+  [956] ascii 158
+  [957] capital y umlaut
+  [958] backspace
+  [959] upside down exclamation point
+  [960] cents
+
+===== STRINGTABLE #61 (off=0xb43a0 len=160) =====
+  [961] pound sterling
+  [962] jot
+  [963] yen
+  [964] vertical bar
+  [965] section
+  [966] umlaut
+  [967] copyright
+  [968] a bar
+  [969] double left bracket
+  [970] not
+  [971] dash
+  [972] registered
+  [973] overbar
+  [974] degrees
+  [975] plus or minus
+  [976] squared
+
+===== STRINGTABLE #62 (off=0xb4440 len=224) =====
+  [977] cubed
+  [978] acute accent
+  [979] mu
+  [980] paragraph
+  [981] bullet
+  [982] cedilla
+  [983] first power
+  [984] oh bar
+  [985] double right bracket
+  [986] one quarter
+  [987] one half
+  [988] three quarters
+  [989] upside down question mark
+  [990] capital a accent grave
+  [991] capital a acute accent
+  [992] capital a circumflex
+
+===== STRINGTABLE #63 (off=0xb4520 len=304) =====
+  [993] capital a tilde
+  [994] capital a umlaut
+  [995] capital a circle
+  [996] capital aye ee
+  [997] capital c cedilla
+  [998] capital e accent grave
+  [999] capital e acute accent
+  [1000] capital e circumflex
+  [1001] capital e umlaut
+  [1002] capital i accent grave
+  [1003] capital i acute accent
+  [1004] capital i circumflex
+  [1005] capital i umlaut
+  [1006] capital d bar
+  [1007] capital n tilde
+  [1008] capital o accent grave
+
+===== STRINGTABLE #64 (off=0xb4650 len=288) =====
+  [1009] capital o acute accent
+  [1010] capital  o circumflex
+  [1011] capital o tilde
+  [1012] capital o umlaut
+  [1013] times
+  [1014] capital o slash
+  [1015] capital u accent grave
+  [1016] capital u acute accent
+  [1017] capital u circumflex
+  [1018] capital u umlaut
+  [1019] capital y acute accent
+  [1020] capital funny p
+  [1021] ess zed
+  [1022] a accent grave
+  [1023] a acute accent
+  [1024] a circumflex
+
+===== STRINGTABLE #65 (off=0xb4770 len=208) =====
+  [1025] a tilde
+  [1026] a umlaut
+  [1027] a dot
+  [1028] lowercase aye ee
+  [1029] c cedilla
+  [1030] e accent grave
+  [1031] e acute accent
+  [1032] e circumflex
+  [1033] e umlaut
+  [1034] i accent grave
+  [1035] i acute accent
+  [1036] i circumflex
+  [1037] i umlaut
+  [1038] lowercase d bar
+  [1039] n tilde
+  [1040] o accent grave
+
+===== STRINGTABLE #71 (off=0xb4840 len=304) =====
+  [1121] no such dictionary entry
+  [1122] Voice Down
+  [1123] Voice Up
+  [1124] Numbers Toggle
+  [1125] Word Mode Rotor
+  [1126] Format Alert Toggle
+  [1127] Capitalization Alert Rotor
+  [1128] Signal Caret Position Toggle
+  [1129] Line Filter Status Rotor
+  [1130] Read Status Line
+  [1131] Label Field Name
+  [1132] capitalization alert
+  [1133] format alert
+  [1134] line filter status
+  [1135] numbers
+  [1136] signal caret position
+
+===== STRINGTABLE #74 (off=0xb4970 len=272) =====
+  [1169] list item
+  [1170] load done
+  [1171] load done has frames
+  [1172] loading page
+  [1173] looking for visible line
+  [1174] untitled
+  [1175] no text selected
+  [1176] line %6d of %6d no frames
+  [1177] no previous position
+  [1178] not a link
+  [1179] previous position found
+  [1180] button
+  [1181] radio button checked
+  [1182] radio button unchecked
+  [1183] select all
+  [1184]  loading page
+
+===== STRINGTABLE #75 (off=0xb4a80 len=128) =====
+  [1185] top
+  [1186] unable to copy to clipboard
+  [1187] untitled frame
+  [1188] unselected selected
+  [1189] visited link
+  [1190] visible line found
+  [1191] bottom
+  [1192] tool tip
+
+===== STRINGTABLE #3841 (off=0xb4b00 len=64) =====
+  [61441] File Open
+  [61442] File Save As
+  [61443] All Files (*.*)
+  [61444] Untitled
+
+===== STRINGTABLE #3857 (off=0xb4b40 len=368) =====
+  [61697] Invalid filename.
+  [61698] Failed to open document.
+  [61699] Failed to save document.
+  [61700] Save Changes to %1?
+  [61701] Failed to create empty document.
+  [61702] The file is too large to open.
+  [61703] Could not start print job.
+  [61704] Failed to launch help.
+  [61705] Internal application error.
+  [61706] Command failed.
+  [61707] Insufficient memory to perform operation.
+  [61708] VBX control called a VB 2.0 API
+Unpredictable actions may occur.
+
+===== STRINGTABLE #3865 (off=0xb4cb0 len=96) =====
+  [61837] Unable to read write-only property.
+  [61838] Unable to write read-only property.
+
+===== STRINGTABLE #3859 (off=0xb4d10 len=368) =====
+  [61729] Unexpected file format.
+  [61730] %1
+Cannot find this file.
+Please verify that the correct path and file name are given.
+  [61731] Destination disk drive is full.
+  [61732] Unable to read from %1, it is opened by someone else.
+  [61733] Unable to write to %1, it is read-only or opened by someone else.
+  [61734] An unexpected error occurred while reading %1.
+  [61735] An unexpected error occurred while writing %1.
+
+===== STRINGTABLE #3858 (off=0xb4e80 len=208) =====
+  [61713] Please enter an integer.
+  [61714] Please enter a number.
+  [61715] Please enter an integer between %1 and %2.
+  [61716] Please enter a number between %1 and %2.
+  [61717] Please enter no more than %1 characters.
+  [61718] Please select a button.
+
+===== STRINGTABLE #3875 (off=0xb4f50 len=64) =====
+  [61985] OK
+50
+  [61986] Cancel
+50
+  [61987] &Apply
+50
+  [61988] &Help
+50
+  [61989] Close
+
+===== STRINGTABLE #3866 (off=0xb4f90 len=112) =====
+  [61841] Unable to load mail system support.
+  [61842] Mail system DLL is invalid.
+  [61843] Send Mail failed to send message.
+
+===== STRINGTABLE #3845 (off=0xb5000 len=80) =====
+  [61505] on %1
+  [61506] &One Page
+  [61507] &Two Page
+  [61508] Page %u
+  [61509] Page %u
+Pages %u-%u
+
+
+===== ACCELERATOR #2 (off=0xac720 len=16) =====
+  entry0: flags=0x7083 key=0x9500 cmd=128
+  entry1: flags=0x0000 key=0x0000 cmd=0
+
+===== UNKNOWN16 #1 (off=0xb5050 len=400) =====
+  VS_VERSION_INFO
+  StringFileInfo
+  040904E4
+  CompanyName
+  FileDescription
+  VEWIN MFC Application
+  FileVersion
+  1.0.001
+  InternalName
+  VEWIN
+  LegalCopyright
+  LegalTrademarks
+  OriginalFilename
+  VEWIN.EXE
+  ProductName
+  VEWIN
+  ProductVersion
+  1.0.001
+  VarFileInfo
+  Translation
+
+===== ICON #1 (off=0xb51e0 len=752) =====
+  wwDDDDDDDDDDwwp
+  DDDDDDDDDDw
+  wwDDDDDDDDDDp
+  wwDDDDDDDDDDwwp

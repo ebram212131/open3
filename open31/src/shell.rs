@@ -23,6 +23,32 @@ pub fn unregister(w: &Win31Window) {
     WINDOWS.with(|l| l.borrow_mut().retain(|x| x.root != w.root));
 }
 
+/// The MDI child that really holds keyboard focus right now (GTK focus
+/// chain), if any. Alt+F4 uses this: program/group window → close it,
+/// Program Manager itself → the classic Exit Windows dialog.
+pub fn focused_window() -> Option<Rc<Win31Window>> {
+    let mw = crate::main_window()?;
+    let fw = mw.focus_child()?;
+    WINDOWS.with(|l| {
+        l.borrow()
+            .iter()
+            .find(|w| widget_is_ancestor(w.root.upcast_ref(), &fw))
+            .cloned()
+    })
+}
+
+/// `true` when `desc` is `anc` itself or a descendant of it.
+fn widget_is_ancestor(anc: &gtk4::Widget, desc: &gtk4::Widget) -> bool {
+    let mut cur = Some(desc.clone());
+    while let Some(c) = cur {
+        if c == *anc {
+            return true;
+        }
+        cur = c.parent();
+    }
+    false
+}
+
 pub fn icon_path(name: &str) -> String {
     if let Ok(dir) = std::env::var("OPEN31_ASSETS") {
         return format!("{}/icons/{}.png", dir, name);
@@ -36,8 +62,11 @@ pub struct Win31Window {
     pub win_title: RefCell<String>,
     pub root: gtk4::Box,
     pub titlebar: gtk4::Box,
-    /// v0.4.3: the ≡ system-menu button — Alt+Space pops the same menu
-    /// from it, so keyboard users get the classic Windows control menu.
+    /// v0.4.3: the control-menu button — visual ONLY (presentation role,
+    /// never focusable, invisible to Orca). Blind users open the same
+    /// menu with Alt+Space anywhere in the window; the owner asked for
+    /// the old "≡" text glyph to go because screen readers read it as
+    /// "identical to" and it polluted the focus chain.
     pub sysmenu: gtk4::Button,
     pub title: gtk4::Label,
     pub content: gtk4::Box,
@@ -69,10 +98,20 @@ impl Win31Window {
         let titlebar = gtk4::Box::new(Orientation::Horizontal, 2);
         titlebar.add_css_class("titlebar31");
 
+        // ---- v0.4.3 (project-owner request): the control-menu button is
+        // a REAL PNG glyph (the wide Win 3.1 bar), not the unicode "≡"
+        // (U+2261 IDENTICAL TO) that Orca read aloud as "identical to" and
+        // that sighted users mistook for an equals sign. The button is
+        // presentational: presentation role + never focusable, so Orca
+        // NEVER reads it and Tab never lands on it. Blind users press
+        // Alt+Space anywhere in the window (below) — mouse users click.
         let sysmenu = gtk4::Button::new();
         sysmenu.add_css_class("titlebtn");
-        sysmenu.set_label("≡");
-        crate::a11y::set_label(&sysmenu, &format!("System menu of {}", title));
+        let sysimg = gtk4::Image::from_file(icon_path("sysmenu"));
+        sysimg.set_pixel_size(12);
+        sysmenu.set_child(Some(&sysimg));
+        sysmenu.set_accessible_role(AccessibleRole::Presentation);
+        sysmenu.set_can_focus(false);
 
         let title_label = gtk4::Label::new(Some(title));
         title_label.add_css_class("title31");
@@ -82,14 +121,22 @@ impl Win31Window {
         title_label.set_ellipsize(gtk4::pango::EllipsizeMode::End);
         crate::a11y::set_label(&title_label, &format!("Window title: {}", title));
 
+        // ---- v0.4.3: Minimize / Maximize buttons get real PNG glyphs too
+        // (the authentic solid triangles). They KEEP their accessible
+        // labels — unlike the control-menu button they stay useful to
+        // screen-reader users who tab to them.
         let minbtn = gtk4::Button::new();
         minbtn.add_css_class("titlebtn");
-        minbtn.set_label("▼");
+        let minimg = gtk4::Image::from_file(icon_path("minbtn"));
+        minimg.set_pixel_size(12);
+        minbtn.set_child(Some(&minimg));
         crate::a11y::set_label(&minbtn, &format!("Minimize {}", title));
 
         let maxbtn = gtk4::Button::new();
         maxbtn.add_css_class("titlebtn");
-        maxbtn.set_label("▲");
+        let maximg = gtk4::Image::from_file(icon_path("maxbtn"));
+        maximg.set_pixel_size(12);
+        maxbtn.set_child(Some(&maximg));
         crate::a11y::set_label(&maxbtn, &format!("Maximize {}", title));
 
         titlebar.append(&sysmenu);
@@ -164,8 +211,8 @@ impl Win31Window {
         // ---- v0.4.3 (project-owner request): Alt+Space opens the classic
         // Windows 3.1 system menu of THIS window — Restore / Minimize /
         // Maximize / Close — with full keyboard navigation and Orca
-        // announcement of every item. The ≡ button stays for mouse users;
-        // until now the menu was mouse-only, invisible to blind users.
+        // announcement of every item. This is the BLIND user's path to the
+        // menu: the on-titlebar control-menu button is sighted-only.
         {
             let wc = w.clone();
             let key = EventControllerKey::new();
@@ -242,6 +289,13 @@ impl Win31Window {
             }
         };
         list[next].focus_window();
+        // v0.4.3 (Window-Eyes REA evidence, string ids [7]/"Activated" and
+        // verbosity option "Window Activated = Always"): the real Win 3.1
+        // screen reader announces "<title> Activated" on every task
+        // switch, so the blind user always knows which window they landed
+        // on. Announced only on keyboard cycling, never on mouse clicks.
+        let t = list[next].title.text().to_string();
+        crate::a11y::announce(&format!("{} activated", t));
     }
 
     /// v0.4: the authentic Windows 3.1 **Task List** (Ctrl+Esc).
@@ -346,6 +400,28 @@ impl Win31Window {
         }
         dlg.show();
         crate::a11y::announce("Task List. Up and Down arrows choose a window, Enter switches to it");
+    }
+
+    /// v0.4.3 (project-owner request): Alt+F4 inside the shell closes the
+    /// ACTIVE window — like Windows 3.1. When the active window is a
+    /// program/group window it is closed; when Program Manager itself is
+    /// active (no MDI child focused) the classic **Exit Windows** dialog
+    /// opens. Called from main.rs (GTK fallback) and from the WM thread
+    /// via the main context (session WM grabbed Alt+F4).
+    pub fn alt_f4() {
+        match focused_window() {
+            Some(w) => {
+                let t = w.title.text().to_string();
+                crate::a11y::announce(&format!("Closing {}", t));
+                w.close();
+            }
+            None => {
+                // Program Manager itself → Exit Windows dialog
+                if let Some(mw) = crate::main_window() {
+                    mw.close();
+                }
+            }
+        }
     }
 
     pub fn set_content(&self, widget: &impl IsA<Widget>) {

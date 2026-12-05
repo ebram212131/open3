@@ -578,7 +578,7 @@ Project-owner decisions for 0.4.2 (agents MUST keep these):
    from GitHub (AppImage/appimagetool) with the type2-runtime
    `continuous` (static libfuse 3) — see `scripts/build_appimage.sh`.
 
-### 9.3 v0.4.3 — `orca --replace &` detached + Alt+Space system menu
+### 9.3 v0.4.3 — `orca --replace &` detached + Alt+Space system menu + Win 3.1 keyboard model (Window-Eyes REA evidence)
 
 Project-owner decisions for 0.4.3 (agents MUST keep these):
 
@@ -591,20 +591,63 @@ Project-owner decisions for 0.4.3 (agents MUST keep these):
    on some systems) and stopped with `orca --quit` + pkill fallback.
 2. **Alt+Space opens the classic Windows 3.1 system menu of the active
    window.** A per-window capture-phase `EventControllerKey` on each
-   `Win31Window::root` pops the same Restore / Minimize / Maximize /
-   Close `PopoverMenu` that the ≡ title-bar button opens — until now
-   that menu was mouse-only and invisible to blind users. Arrow keys
-   navigate, Enter activates, Escape closes; Orca reads every item.
+   `Win31Window::root` pops the Restore / Minimize / Maximize / Close
+   `PopoverMenu` — with full keyboard navigation, Orca reads every item.
+   The on-titlebar control-menu button is now a REAL PNG icon drawn in the
+   authentic Win 3.1 style and is **presentational**: presentation role +
+   never focusable + invisible to Orca (the old unicode "≡" glyph was read
+   aloud as "identical to" — owner: "the icon is only for sighted users,
+   for the blind it is ONLY the Alt+Space shortcut"). Minimize/Maximize
+   title-bar buttons also use real PNG triangles and keep their labels.
+3. **Alt+F4 closes the active window; on Program Manager it opens the
+   classic Exit Windows dialog** ("This will end your Windows session.",
+   Shut down / Log off / Cancel). wm.rs grabs F4 (XK_F4) next to Alt+Tab;
+   when the active X window is Open31's main shell window (identified by
+   `_NET_WM_PID` == our pid and NOT `_NET_WM_WINDOW_TYPE_DIALOG`) the key
+   is forwarded into the GTK shell (`Win31Window::alt_f4`): focused MDI
+   child → close it, else → Exit Windows dialog. Our dialogs and external
+   programs get a graceful `WM_DELETE_WINDOW` instead.
+4. **Ctrl+Tab / Ctrl+Shift+Tab cycle the Program Manager group windows**
+   (real Win 3.1 MDI behaviour) and **Alt+Tab / Alt+Shift+Tab cycle the
+   shell windows and announce "<title> activated"** — the WM forwards
+   Alt+Tab into `Win31Window::cycle_windows` when the shell is active and
+   cycles X top-levels when a dialog/external program is active.
+5. **Every freedesktop.org Linux category becomes a LINUX-prefixed group**
+   (Linux Internet / Games / Programming / Office / Multimedia / Education /
+   Science / Preferences / System / Apps) filled from a FULL scan of the
+   installed `.desktop` files (Categories= parsed in shortcuts.rs) merged
+   with the built-in candidates. **Empty groups are not created.** Group
+   content scrolls (ScrolledWindow) because Linux Apps can hold dozens of
+   items.
+6. **Orca reads ONLY the program names in Program Manager** — item a11y
+   labels are exactly the program name (no "press Enter or double-click"
+   tails). Enter AND double-click both launch (FlowBox child-activated).
+7. **No unicode emoji/symbols anywhere on the desktop** — all title-bar
+   glyphs are generated PNGs (`assets/icons/sysmenu.png`, `minbtn.png`,
+   `maxbtn.png`).
+8. **Window-Eyes 3.1 REA evidence applied** (`docs/windoweyes-rea-report.md`,
+   `decompile_we31/` — the owner-supplied retail WE 3.1 CD was reverse
+   engineered, NE resources decoded):
+   - clipboard key labels from the real Key Label Dictionary: Ctrl+C
+     "Copied to clipboard", Ctrl+X "Cut to clipboard", Ctrl+V "Pasted from
+     clipboard" (`a11y::announce_after_interrupt` re-arms the live region);
+   - "<title> activated" announcements (WE verbosity "Window Activated");
+   - name-only program items (WE Field Name/Data model);
+   - Alt+F4 Exit Windows dialog (WE "This will shut down Window-Eyes." +
+     Win 3.1 "This will end your Windows session.").
 
 Keyboard cheat sheet (v0.4):
 
 | Keys                       | Action                                        |
 |----------------------------|-----------------------------------------------|
 | Arrows / Tab               | move between program icons and group windows  |
-| Enter (on a program icon)  | open the program                              |
+| Enter (on a program icon)  | open the program (double-click too)           |
 | Ctrl                       | cut off screen-reader speech (v0.4.2)         |
+| Ctrl+C / X / V             | "copied / cut / pasted from clipboard" labels (v0.4.3, Window-Eyes Key Label Dictionary) |
 | Alt+Space                  | system menu of the active window (v0.4.3)     |
-| Alt+Tab (± Shift)          | cycle open windows (reverse with Shift)       |
+| Alt+F4                     | close active window; Exit Windows dialog on Program Manager (v0.4.3) |
+| Alt+Tab (± Shift)          | cycle open windows, announces "<title> activated" (reverse with Shift) |
+| Ctrl+Tab (± Shift)         | cycle Program Manager group windows (v0.4.3)  |
 | Ctrl+Esc                   | Windows 3.1 Task List                         |
 | Win+Space                  | cycle keyboard layouts (announced)            |
 | Win+Alt+S                  | toggle Orca screen reader                     |

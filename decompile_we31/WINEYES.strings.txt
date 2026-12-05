@@ -1,0 +1,2165 @@
+!This program requires Microsoft Windows.
+WINEYES
+___EXPORTEDSTUB
+_AFX_VERSION
+KERNEL
+KEYBOARD
+WIN87EM
+GWMVET
+VETGETWINDOW
+VETALLOWTOOLKITSPEECH
+VETREGISTRYQUERY
+VETSETSPECIALWINDOW
+VETGETSPECIALWINDOW
+VETTESTFOCUS
+VETGETWINDOWPOSITION
+VETFAKEACTIVE
+VETGETCLIENTPOINTS
+VETMENULEVELDEEP
+VETTOOLTIPENABLE
+VETREMOVEOSHOOKS
+VETVALIDATEWINDOW#?DELETEELEMENT@MEMORYARRAYS@@RECHXZ
+??0MEMORYARRAYS@@REC@I@Z
+VETGETSOLIDCOLOR
+VETSETIGNORETRANSPARENCY
+VETFINDWINDOWBYCLASSANDMODULE
+VETGETMSAASHORTCUT+??RWINIDMEMORYARRAYS@@RECPEXAFVWINDOWID@@@Z+??AWINIDMEMORYARRAYS@@RECPEXAFVWINDOWID@@@Z
+VETPOST32MSG
+VETISSEETHROUGH
+VETGETRELATEDCLIP
+VETCLICKKEYBOARDEX
+VETUNREGISTER
+VETHASPENDINGREDRAW
+VETGETWINDOWATPOINT
+VETFILTERCOLORS
+VETGETCONTROLINFO
+VETGETSPECIALCLIP
+VETGETFOCUSWINDOWCHILDID
+VETIS95
+VETIS98
+VETGETBUDDYLIST
+VETGETLIGHTBARBOX
+VETPREPARETOOLKITFORSHUTDOWN
+VETGETCURSOR
+VETGETRELATEDWINDOW
+??1WINIDMEMORYARRAYS@@REC@XZ
+VETREDRAWALLWINDOWS
+VETGETCLIPBEFOREPOINT
+??EMEMORYARRAYS@@RECPEXH@Z
+??AMEMORYARRAYS@@RECPEXK@Z
+VETPROCESS16MSG
+VETFINDWINDOWBYCLASS;?GET@WINIDMEMORYARRAYS@@REC?EUATTRIBUTES@1@W4ATTRIBUTE@1@@Z
+VETVALIDATECLIP
+VETLONGPARAMETER
+VETGETCLIP
+VETBEGAUTODETECTCARET
+VETGETFOCUSREGION	VETRGBCMP
+VETGETMSAACHILDSHORTCUT
+VETMOVEMOUSE
+?LAST@MEMORYARRAYS@@RECPEXXZ
+VETGETAUTODETECTCARET
+VETGETCHARINDEXATPOINT
+VETGETMSAASIBLINGCOUNT
+VETREGISTER
+?FIRST@MEMORYARRAYS@@RECPEXXZ"?FIRST@WINIDMEMORYARRAYS@@RECPEXXZ
+VETGETCLIPAFTERPOINT
+??EWINIDMEMORYARRAYS@@RECPEXH@Z
+VETGETKEYSTATE
+??FMEMORYARRAYS@@RECPEXH@Z
+??RMEMORYARRAYS@@RECPEXK@Z
+VETHASMSAA
+VETGETMENUSTACKINFO
+VETGETCONTROLTITLE
+VETSETOSHOOKS6?GET@MEMORYARRAYS@@REC?ETATTRIBUTES@1@W4ATTRIBUTE@1@@Z
+VETMINIMUMGRAPHICSIZE
+VETCLICKMOUSE(?DELETEELEMENT@WINIDMEMORYARRAYS@@RECHXZ
+??1MEMORYARRAYS@@REC@XZ
+VETSCREENVOICE
+VETGETMOUSE
+VETUPDATEWINDOWINFO
+VETGETKEYBOARD
+VETINSTARTORCONTEXTMENU
+VETGETMSAACHILDROLE
+VETGETMSAACHILDINFO
+VETGETNUMCLIPS
+VETMAXIMUMGRAPHICSIZE
+DUMPOSM
+VETSETCOLORFILTER
+VETGETMSAACHILDRECT
+VETDONTTOUCHME
+VETGETCLIPATPOINT
+VETPROCESS32MSG
+VETUPDATEWINDOWCARETINFO
+??0WINIDMEMORYARRAYS@@REC@I@Z
+VETGETCONTROLTEXT
+SPEECH
+SS_GETSAPIBUFFER
+SS_RESETDRIVER
+COMMDLG
+LZEXPAND
+Window-Eyes Windows Application
+CMainFrame
+CObject
+AfxFrameOrView
+AfxMDIFrame
+AfxControlBar
+AfxWnd
+CDialog
+CCmdTarget
+CWinApp
+)2+\*o*
++/+2+;+
+h?4h84
+D	@u&j
+CPtrArray
+CPtrList
+CStringList
+CNotSupportedException
+CMemoryException
+CException
+CArchiveException
+CStdioFile
+CFileException
+commdlg_SetRGBColor
+commdlg_ColorOK
+commdlg_FileNameOK
+commdlg_ShareViolation
+commdlg_LBSelChangedNotify
+CFileDialog
+CPrintDialog
+Vj%e^_
+T j@j@
+t=,	t>
+@-h;uh
+B-hIuhl]
+D-hWuh\]
+ &	EX&	UZ
+RegisterPenApp
+PreviewPages
+Settings
+File%d
+Recent File List
+CMapPtrToWord
+CMapWordToPtr
+CControlBar
+CFrameWnd
+CStatic
+CScrollBar
+CComboBox
+CListBox
+CButton
+uk&9G ue
+u7&9W u1R
+PVPVPV
+D>&9D<t'&
+D>&9D<t
+D>&9D<t
+[open("
+t!964.t
+CPalette
+CBitmap
+CBrush
+CGdiObject
+CPaintDC
+CWindowDC
+CClientDC
+CUserException
+CResourceException
+combobox
+t	WhZ-
+tX<"t$<\t
+t^<"t'<\t
+,+t$,7t>
+<st'<ntQ<pt`<Et
+QSRUVP
+<+t	<-u
+<0r!<9w
+<+t	<-u
+<0r?<9w;
+<0r$<9w ,0
+DR&9DP
+DR&9DP|
+f&9DHu
+DR&9DN
+DR&9DN
+f&9DHu
+t	hD#hP&
+*t\)RP
+,s]+RP
+,s-.RP
+%s%s=%s
+RPha;h
+RPhvMh
+"&Ol8VO
+D.OLD2ORD6O
+!:O$#>Of!BO
+vOz9^O
+(bOr#fO
+;zONA~O
+O4VP!$V
+&0Vx&LV
++`VTQdV
+uxV(0tV
+"LX"W|X
+DTXLDXXRD\X
+!`X$#dXf!hX
+*$eVq,e
+uHe(0De
+=`eZ=de
+Pxe&P|e
+e@[9dNg
+drJvF9v
+OKttbx
+edit box
+MSACCESS
+#32770
+%lx,%lx
+MSTaskSwWClass
+RichEditCtrl
+WINWORD
+t0RPhA
+tHHtoH
+t#RPh	
+&9E.u:
+&9E,u(
+G4QPQV
+W4QRQV
+E8fPf&
+D^	LDb	RDf	
+!j	$#n	f!r	
+UBf&9E<
+&9EB|A
+&9E@t9&
+f&9EJt
+(@!r#D!
+"rx"Wf
+"r0#Wf
+6$V$x$
+D@&)DB&
+D<&+D>Pj
+!$'$#('f!,'
+(L'r#P'
+;d'6%h'
+)$#")f!&)
+(F)r#J)
+<b)2=f)\=
+T-$*l-P!X-
+S .jS$.vT(.
+U0.R,T.
+U8.fV<.
+WD.jXH.<[L.@[L,Ng
+DV6LDZ6RD^6
+!b6$#f6f!j6
+;29>769
+RPRVh.<h
+D:RLD>RRDBR
+!FR$#JRf!NR
+(nRr#rR
+D>WLDBWRDFW
+!JW$#NWf!RW
+(rWr#vW
+*tLYRPf
+<"[2x&[Dx*["x.[(x2[.x
+PaRPWV
+fdRPWV
+6nP!:n
+d^nx&bn
+>ofV*o
+.o<[QjZ
+3rJQPs^RXsJ
+ts6S\sdS`s
+SdsjShsvTls
+%s %d - %s
+Dz,}\=t
+Ht8HtI
+HtXHHt
+%s x %d, y %d
+%s %lu
+%lu=%s
+hX3ht3
+ARPh"@h6
+&9G@t7hG
+RPhPDh6
+PhS?hZ
+"r-Gfj
+hAIhJI
+HHu*ht
+xRPfhr
+Ht8HtEHtP
+Ht1Ht>HtG
+HHu*ht
+VVVVVV
+Phm	hP&
+)Hu fj
+@RPheAhP&
+PhwAhP&
+BRPhnBhP&
+BRPh(6hP&
+CRPhdDhP&
+PhvDhP&
+ERPhmEhP&
+ERPhG@hP&
+PhdLhP&
+*tA_RP
+hjah<h
+h_hhFj
+>\kheihP&
+Phbkh 
+hOkhP&
+hRmhP&
+PhfqhP&
+hgjh,t
+t	Ht\Hta
+t(Ht7HtF
+tcHttHt
+,	t&,8t,,
+tJHtQHtXHta
+Ht4Ht7
+x %d, y %d
+c:\dumposm.txt
+ToolbarWindow32
+SHDOCVW
+SysPager
+BROWSEUI
+ReBarWindow32
+Shell_TrayWnd
+EXPLORER
+RICHEDIT
+RichEdit
+TrayNotifyWnd
+msctls_statusbar32
+WINOLDAP
+%lx,%s
+R%d G%d B%d on R%d G%d B%d
+tooltips_class32
+IEFrame
+CabinetWClass
+ExploreWClass
+Shell DocObject View
+OUTLLIB
+rctrl_renwnd32
+SHLWAPI
+WorkerA
+SizableRebar
+Button
+Worker
+COMCTL32
+Downloading 
+Opening 
+Connecting 
+Web site found
+Internet Explorer_Server
+MSHTML
+Internet Explorer_TridentDlgFra
+HTML_Internet Explorer
+t%#@uq
+Ht!Ht&Ht+Ht6
+%s %s %c %s
+0+P!4+
+2RPfh[
+.6RPfh[
+9RPfh[
+D<WPWV
+FRPfh[
+%s %c %s
+(>Gr#BG
+;VGp;ZG
+F\=dDU
+v6I^R.I
+R2I6S:I
+S>IjSBIvTFI
+UNIP|nI
+UVIfVZI
+WbIjXfI<[jI@[".NgrI
+RHh(Jh@
+WBWHWNWNWNWTWNWNWTWTWTWTWHWTWHWTW
+WHWHW=
+V`W`W`WZW0W0W0W0W0W0W0W0W0W
+WZWfWfWfWfWfWfWfWfWfWfWfWfWfWfWfW
+hF(hp9
+PVh%fh
+h%lh:Q
+t h>qh
++hmhhsh
+WINEYES
+&Capture Key
+Ca&pture Key
+Zs\uRP
+,shzRP
+[%s%s%s%s%s%s%s%s]=%s
+keyClickedWndClass
+f&9D2u
+D(&+D$
+D<&;D$|
+&;\(}	
+f&9D2u
+D(&+D$
+D<&;D$|
+f&9D2u
+f&9D2u
+f&9D2u
+f&9E2u
+f&9E2u
+&9G@t"
+f&9G2u
+f&9G2u
+G(&+G$
+f&9E2u
+f&9E2u
+&9G@t"
+f&9G2u
+f&9G2u
+&9G(}J&
+uy&9|>ts
+uy&9|>ts
+t	C&9]
+t	C&9]
+WWWWWW
+%u %s %u %s
+hD&h\(RP
+SysListView
+%lu %s %lu %s
+P )&P$)
+O,)pN0)
+M4)LM8)
+L<)(L@)
+KD)DKP)
+v\)^RT)
+RX)6S`)
+Sd)jSh)vTl)
+/^/N0N0
+DF'>hV
+DFWMh[
+tZh^Zh
+Ph'ahr
+PoRPfj
+fqRPfj
+|sRPfj
+lxRPfj
+Tsh<wh
+T{K|WV
+VVVVVj
+DsRQPW
+wineyes.hlp
+h3	hP&
+EudoraMainWindow
+EUDORA
+fPh.&h
+<)h4)h
+Progman
+MsoCommandBarPopup
+4B?P6Z?H
+^?T6b?P!f?
+~?d:z?
+vZ@^R&@
+<"@|=6@
+S*@jS.@vT2@
+UB@fVF@
+WN@jXV@
+(06?WV
+*:CRA6C
+.NC^/bC~AVC
+=rCZ=vC
+XBJBVDD
+HVVVVVV
+VVVVVV
+IVVVVVV
+IVVVVVV
+VVVVVV
+JVVVVVV
+JVVVVVV
+VVVVVV
+@Ph;QhZ
+hZPh||f
+lhmkhP&
+QhHphH
+PPPPPP
+wnxTxTxTxTxTxTxTx
+xTxTxZ{
+{Z{Z{TxTxTxTxTxTxTxTxTxTxTxTx
+(}F}X}X}X}X}X}X}X}X}F}X}P}P}F}F}
+bosa_sdm_Microsoft Word for Win
+sa_sdm_Microsoft Word for Windo
+bosa_sdm_XL
+bosa_sdm_Microsoft Access
+BINDER
+bosa_sdm_Microsoft Office Binde
+MSWORKS
+bosa_sdm_WORKS
+POWERPNT
+bosa_sdm_Microsoft PowerPoint
+sa_sdm_Microsoft Word 9.0
+sa_sdm_XL9
+sa_sdm_Mso96
+MsoCommandBarDock
+MSO Generic Control Container
+f&9E2u
+&9G<t0
+&9G<t0
+&9G<t0
+&9G<t0
+&9G<t0
+&9G<t0
+&9G<t0
+&9G<t0
+&9G<t0
+&9G<t"f&
+&9G<t"f&
+&9G<t"f&
+&9G<t"f&
+&9G<tYf&
+&9G<tRf&
+&9G<t=f&
+&9G<tLf&
+Alt-Tab
+Desktop
+ComboBox
+ListBox
+ScrollBar
+Static
+SysTabControl32
+msctls_trackbar32
+SysListView32
+SysTreeView32
+u2%(0.%
+=J%Z=N%
+Pb%&Pf%
+On%pNr%
+Mv%LMz%
+Dl(LDp(RDt(
+!x($#|(f!
+q4ht1h
+#32768
+* 9v609
+uD9(0@9
+=\9Z=`9
+Pt9&Px9
+SQfXfYf
+:hn=RP
+%u %s %u
+V>":~>
+P.>&P2>
+O:>pN>>
+MB>LMF>
+LJ>(LN>
+KR>DK^>
+vj>^Rb>
+Rf>6Sn>
+Sr>jSv>vTz>
+@Ph57hZ
+RPfXfYf
+T T&T:TBTj>
+HHtNHt
+Qh9LhH
+F&ormat
+Sp&ecial
+&Create
+&Get Data
+Bullets and Numbering
+&Bulleted
+&Numbered
+M&ultilevel
+Unknown
+Find and Replace
+Mail Merge Helper
+Heading Numbering
+Organizer
+Envelopes and Labels
+Define Name
+bosa_sdm_XL8
+bosa_sdm_Microsoft Word 6.0
+excp.dic
+char.chr
+keylab.key
+graphic.gra
+WinEyes Set File
+NMButton
+%s %d %s
+hQ.hL6
+hP3hR6
+parity
+handshake
+driverpath
+sapimanufacturer
+sapiproduct
+sapispeaker
+D47LD87RD<7
+!@7$#D7f!H7
+(h7r#l7
+SysTabControl
+vdA^R$A
+R(A6S0A0;@A
+S4AjS8AvT<A
+ULAfVPA
+WXAjX\A<[`A@[U?NghA
+lBP!pB
+TCDK C
+H@JQ$C^R(C
+R,C6S0CdS4C
+S8CjS<CvT@C
+UPCfV`C
+dC<[@@Z
+drPShmShP&f
+"r\Sjn
+Sh#ThP&f
+r/Th[ThP&f
+reUhDShP&f
+WhYUhP&
+ZsZYRP
+80uvFG
+Zs&_RP
+tBhJ`hP&
+h"ahP&
+h'bhP&
+h\bhP&
+tBhAehP&
+h}khP&
+Rh(whP&
+PhBwhP&
+Ph;xhP&
+Ph}xhP&
+yRPhzvhP&
+"rUzfj
+t*HHt,
+t1HHt3
+t1HHt3
+R%d G%d B%d
+msctls_trackbar
+%lu %s %lu
+7h[vVVVV
+5h]vVfj
+7h[vVVVV
+5h]vVfj
+SysTreeView
+%s %s %u
+msctls_updown
+%s %u %s %u
+%s %c - %s
+MPRSERV
+GWMExternalControl
+External Control
+u~9W$uy
+Progman init1
+weassist.dll
+wekmm.dll
+wedec32.dll
+wesapi.dll
+wessil.dll
+TraceEnabled
+WE*.DLL
+wetool.dll
+t"HtKHtzH
+t.h%)h
+Ht0HtM
+Program Manager
+SHELL32
+(@`r#D`
+<\`2=``\=
+{2|<|F|P|
+~ ~*~*~3
+R~d~j~p~v~|~|~
+t	Ht$HtM
+PPPPfh
+RichEdit20W
+OfficeDropdown
+isaviewcmptclass
+list view
+Afx:%x
+Afx:%x:%x:%x:%x
+StayDisabled
+STATIC
+BUTTON
+LISTBOX
+COMBOBOX
+SCROLLBAR
+Qkkbal
+_C_FILE_INFO=
+``````
+ppxxxx
+(null)
+         (((((                  H
+?K>K>d>K>
+1#SNAN
+1#QNAN
+<<NMSG>>
+- stack overflow
+- integer divide by 0
+- not enough space for environment
+- unexpected heap error
+- unexpected QuickWin error
+- not enough space for arguments
+- no main procedure
+run-time error 
+- floating-point support not loaded
+ABNORMAL PROGRAM TERMINATION
+- pure virtual function call
+_DOMAIN error
+_SING error
+_TLOSS error
+M6101: MATH
+- floating-point error: invalid
+M6102: MATH
+- floating-point error: denormal
+M6103: MATH
+- floating-point error: divide by 0
+M6104: MATH
+- floating-point error: overflow
+M6105: MATH
+- floating-point error: underflow
+M6106: MATH
+- floating-point error: inexact
+M6107: MATH
+- floating-point error: unemulated
+M6108: MATH
+- floating-point error: square root
+M6109: MATH
+- floating-point error: integer overflow
+M6110: MATH
+- floating-point error: stack overflow
+M6111: MATH
+- floating-point error: stack underflow
+M6100: MATH
+- floating-point error: explicitly generated
+&Set file
+&Character Dictionary
+&Key Label Dictionary
+&Exception Dictionary
+&Graphic Dictionary
+&Close
+&Set File Association
+&Character Dictionary
+&Key Label Dictionary
+&Exception Dictionary
+&Graphic Dictionary
+&Set File
+Set File and &All Dictionaries
+&Character Dictionary
+All C&haracter Dictionaries
+&Exception Dictionary
+All E&xception Dictionaries
+&Graphic Dictionary
+All G&raphic Dictionaries
+&Key Label Dictionary
+All Ke&y Label Dictionaries
+Save &As..
+&Set File
+&Character Dictionary
+&Exception Dictionary
+&Graphic Dictionary
+&Key Label Dictionary
+Edit &Dictionaries
+&Character Dictionary...
+&Key Label Dictionary...
+&Exception Dictionary...
+&Window Information...
+Acti&ve File List...
+S&et To Text
+&Text To Set
+Select Set &File...
+Select S&ynthesizer...
+Load Before Startup
+E&xit...
+&Screen
+Volume
+P&unctuation
+&Textual
+M&ath 
+&Miscellaneous
+&Space
+&Control
+&Enhanced
+Numbers 
+Capitalization Alert
+Format Alert
+L&ine Filter
+&Status
+&Position
+&Characters
+Repeat Filter 
+Repeat Value
+Blank Lines
+Signal Caret Position
+Attribute Changes
+&Keyboard
+Volume
+P&unctuation 
+&Textual
+&Miscellaneous
+&Space
+&Control
+&Enhanced
+&Special Keys
+&Function Keys
+&Toggle Keys
+&Cursor Movement
+&Key Enhancements
+E&SCAPE Key
+E&NTER Key
+Capitals
+Interruptibility
+Word Mode
+&Mouse
+Volume
+Mouse Boundary
+Mouse Buttons 
+Pointer Up Delta
+Pointer Down Delta
+Pointer Left Delta
+Pointer Right Delta
+Pointer Identification
+Interruptibility
+Trac&k Mouse with Focus
+Up Down &Speak
+&Attribute Search Selection...
+Specify Mouse &Highlight Window...
+H&otkeys...
+&Cursoring...
+&General
+Hot Keys
+Cursor Keys
+Bar Track
+I&nclude Box in Light Bar
+Include User Window with Box
+Marked Text
+Character Dictionary
+Key Label Dictionary
+Exception Dictionary
+Graphic Dictionary
+Allow Speak Windows In Edit Boxes
+Cursor Delay
+Trigger Delay
+Space Threshold
+Allow Auto Redraw
+Auto Speak ToolTips
+MSAA Application Mode
+&Initialize Synthesizer
+&Verbosity
+&Menu...
+M&ouse...
+&Activated...
+M&iscellaneous...
+&Focused...
+Attribute &Changes...
+G&lobal
+Global Settings
+&Screen
+Volume
+&Keyboard
+Volume
+&Mouse
+Volume
+&Verbosity
+&Menu...
+M&ouse...
+&Activated...
+M&iscellaneous...
+&Focused...
+Attribute &Changes...
+&Apply Settings
+Hyperactive Status
+Show User Window Outline
+Caret Blink Rate
+Minimum Graphic Size
+Maximum Graphic Size
+Use Clip Boundaries with Mouse
+&Window-Eyes Manual
+&About Window-Eyes...
+&Print...
+&Next Page
+Pre&v Page
+Zoom &In
+Zoom &Out
+&Close
+Window-Eyes
+Neutral
+dialog
+window	Activated
+Deactivated
+Edit Dictionaries
+Foe cussed
+Un foe cussed
+mouse in	mouse out
+middle
+Window-Eyes Error
+Hot Key Definitions
+MS Sans Serif
+&Capture Key
+Un&define Hot Key
+Cancel
+Execute Hot Key
+MS Sans Serif
+Cancel
+Cursor Key Definitions
+MS Sans Serif
+&Capture Key
+&First Action
+F&irst Action Info...
+S&econd Action
+Sec&ond Action Info...
+De&lay factor:
+Un&define Cursor Key
+Cancel
+General Settings
+MS Sans Serif
+Static
+Cancel
+Select Dialog
+MS Sans Serif
+Cancel
+Module, Window, and Class Information
+MS Sans Serif
+&Module Name:
+&Window Name:
+&Class Name:
+&Associate with Class
+Cancel
+Active Files
+MS Sans Serif
+&Set File:
+&Character Dictionaries:
+&Exception Dictionaries:
+&Graphic Dictionaries:
+&Key Label Dictionaries:
+Cancel
+Duplicate Key Definition
+MS Sans Serif
+Cancel
+&Replace Key
+R&eplace and Redefine Key
+Enter Graphic Description
+MS Sans Serif
+&Silence Graphic
+E&xclude From Lines
+&Associated File:
+&Current File:
+C&urrent Dictionaries:
+Cancel
+Reclass Dialog
+MS Sans Serif
+&Include Style with Class
+Cancel
+&Original Class:
+&Window Style:
+&Classes:
+About Window-Eyes
+MS Sans Serif
+June 2, 1999
+User Name:
+Organization:
+Serial Number:
+Copyright (c) 1995-99 by
+GW Micro, Inc.
+Fort Wayne, IN
+Written by:
+Douglas Geoffray
+Michael Lawler
+Ronald Parker
+William Smith
+User Window Coordinates
+MS Sans Serif
+Static
+&Left:
+Offset from Left
+Offset from Right
+Offset from Top
+Offset from Bottom
+&Right:
+Offset from Right
+Offset from Left
+&Bottom:
+Offset from Bottom
+Offset from Top
+Cancel
+Standard User Window Definition
+MS Sans Serif
+Static
+&Status:
+Window Attributes
+Match Any For&eground Color
+Match Any Bac&kground Color
+Window &foreground:
+Window &background:
+Enter &Window Attributes...
+S&peak and Spell
+Window to &chain read:
+Light bar s&tatus:
+Light bar Attributes
+Light bar f&oreground:
+Light bar b&ackground:
+Enter &Light bar Attributes...
+A&uto Determine Light Bar Color
+Cancel
+MS Sans Serif
+Fi&nd:
+Search
+Fu&ll Screen
+&Active Window
+F&ocused Window
+Us&er Window
+&Match case
+&Underlined
+&Highlighted
+&Italic
+&Strikeout
+&Forward Find
+&Reverse Find
+&Cancel
+Float Window Definition
+MS Sans Serif
+Static
+&Left:
+L&eft Value:
+Offset From Left
+Offset From Right
+T&op Value:
+Offset From Top
+Offset From Bottom
+&Right:
+R&ight Value:
+Offset From Right
+Offset From Left
+&Bottom:
+Bo&ttom Value:
+Offset From Bottom
+Offset From Top
+Cancel
+Hyperactive User Window Definition
+MS Sans Serif
+Static
+&Status:
+&Interrupt
+&Trigger
+T&rigger Info...
+&First Command
+Command Info &1
+S&econd Command
+Command Info &2
+T&hird Command
+Command Info &3
+Cancel
+Enter String
+MS Sans Serif
+Cancel
+Enter Attributes
+MS Sans Serif
+Foreground Attributes
+Background Attributes
+Cancel
+&Accept Mouse
+Menu Verbosity Settings
+MS Sans Serif
+Menu &Opened
+Menu &Closed
+O&ption
+&Shortcuts
+&Accelerators
+&Descriptions
+&Read New Pulldown
+Cancel
+Mouse Verbosity Settings
+MS Sans Serif
+Mouse &In
+Mouse &Out
+Cancel
+Activated Verbosity Settings
+MS Sans Serif
+"&Activated"
+&Window Type
+Window &Title
+Entire Window If &Message Box
+Entire Window If &Dialog
+Cancel
+Miscellaneous Verbosity Settings
+MS Sans Serif
+&Shortcuts
+&Top/Bottom Index 
+&Current Index
+Cancel
+Focused Verbosity Settings
+MS Sans Serif
+"&Focused"
+&Window Type
+Window &Type First
+Field &Name
+Field &Data
+"&Custom Control"
+Cancel
+Attribute Changes Verbosity Settings
+MS Sans Serif
+&Color Changes
+&Font Changes
+&Size Changes
+St&yle Changes
+Cancel
+Attribute Search Selection
+MS Sans Serif
+&Underlined
+&Highlighted
+&Italic
+&Strikeout
+Cancel
+Help Information
+MS Sans Serif
+&Original Overlap:
+&Current Overlap:
+&Help Overlaps:
+Associate with &Window
+Associate with &Class
+Cancel
+System Tray
+MS Sans Serif
+&Single Click
+&Double Click
+&Right
+Rec&alculate
+Cancel
+Synthesizer Selection
+MS Sans Serif
+&Synthesizers:
+&Ports:
+&Baud Rate:
+&Data Bits:
+&Stop Bits:
+P&arity:
+&Flow Control:
+&Miscellaneous:
+S&ynthesizer Location:
+SAPI &Engine:
+Cancel
+Include User Window with Box
+MS Sans Serif
+Cancel
+User Window:
+Drag and Drop
+MS Sans Serif
+Cancel
+Enter Pointer Description
+MS Sans Serif
+&Silence Pointer
+S&ave as System Pointer
+Cancel
+Setting
+MS Sans Serif
+Cancel
+Static
+Dictionary Selection Dialog
+MS Sans Serif
+&Exception Dictionary
+&Character Dictionary
+&Key Label Dictionary
+Cancel
+Edit Character Dictionary
+MS Sans Serif
+&Original:
+&Replacement:
+&Font:
+&Include Font
+&Associated File:
+&Current File:
+C&urrent Dictionaries:
+&Dictionary Contents:
+Re&move Entry
+Cancel
+Edit Exception Dictionary
+MS Sans Serif
+&Original:
+&Replacement:
+&Associated File:
+&Current File:
+C&urrent Dictionaries:
+&Dictionary Contents:
+Re&move Entry
+Cancel
+Edit Key Label Dictionary
+MS Sans Serif
+Ca&pture Key
+&Original:
+&Replacement:
+&Associated File:
+&Current File:
+C&urrent Dictionaries:
+&Dictionary Contents
+Re&move Entry
+Cancel
+Available Links
+MS Sans Serif
+&Activate Link
+&Focus Link
+Cancel
+Sorting Order
+A&lphabetic
+&Web Page
+Lin&ks
+Select Set File to Copy
+MS Sans Serif
+Cancel
+Cancel
+Printing
+on the
+Cancel
+Create a new document
+Open an existing document
+Close the active document
+Save the active document(Save the active document with a new name
+Change the printing options'Change the printer and printing options
+Print the active document
+Display full pages
+9Display program information, version number and copyright/Quit the application; prompts to save documents
+Open this document
+Open this document
+Open this document
+Open this document
+Switch to the next window pane'Switch back to the previous window pane
+Erase the selection
+Erase everything.Copy the selection and put it on the Clipboard-Cut the selection and put it on the Clipboard
+Find the specified text
+Insert Clipboard contents
+Repeat the last action)Replace specific text with different text
+Select the entire document
+Undo the last action!Redo the previously undone action
+Change the window size
+Change the window position
+Reduce the window to an icon
+Enlarge the window to full size"Switch to the next document window&Switch to the previous document window9Close the active window and prompts to save the documents	minimized	maximized
+!Restore the window to normal size
+Activate Task List&Please Enter a value between %d and %d
+Key already defined at %1.
+Invalid Set File Name
+Key already defined.Amenu items are not spoken with this temporary copy of window eyes
+auto offsets
+height
+position
+Default Button
+Sys Tray
+m s a a control
+hot key field%Please Enter a value between 0 and 99
+Voice and Verbosity	Verbosity
+Select Global Settings Mode
+reclassing 
+Window-Eyes 3.1
+Silent
+control
+insert
+delete
+Select Window Number
+standard window
+temp window
+Definition
+Mouse Up
+num lock
+center
+command
+overlap
+button
+checkbox	combo box
+custom control
+edit box	group box
+list box
+radio button
+scroll bar
+static box
+Select Bar Track Mode	clipboard
+m s dos box
+m d i frame
+multi document window
+control
+disabled
+equals
+checked
+	unchecked
+beginning of line	pull down
+selected
+tab control$Key Label Dictionary (*.key)|*.key||$Exception Dictionary (*.dic)|*.dic||"Graphic Dictionary (*.gra)|*.gra||	%d spaces
+repeats %d times
+eleven
+twelve
+thirteen
+fourteen
+october
+november
+december
+Enter User Window Number
+Speak Summary
+Delay (0-9) :
+Read Active Window
+Full Screen
+Constant
+Bottom Right
+Top Left
+Beginning of Light Bar
+End of Light Bar
+Caret plus Constant
+Caret minus Constant Read Title/Status of Current App
+o acute accent
+o circumflex
+o tilde
+o umlaut
+divides
+lowercase o slash
+u accent grave
+u acute accent
+u circumflex
+u umlaut
+y acute accent
+lowercase funny p
+y umlaut
+Beginning of Focus Window
+End of Focus Window
+Voice Selection Rotor
+Save Set(Beginning of Focus Window Minus Constant"End of Focus Window Minus Constant!End of Focus Window Plus Constant'Beginning of Focus Window Plus Constant
+menu expanded
+downloading page
+copy to clipboard
+edit box
+frame untitled Line %6d of %6d frame %6d of %6d
+list box
+Window-Eyes
+windowSettings
+page up	page down
+left arrow
+right arrow
+print screen
+scroll lock
+up arrow
+down arrow
+set file saved
+Window Redraw
+Read Menu Bar
+Caret plus Attribute
+Caret minus Attribute	bar track
+Set Format Alert Offset
+Constant plus Attribute
+Constant minus Attribute
+bottom
+Hyperactive
+Any change
+messages on
+triggering
+Select Hyperactive Status
+Driver
+HardwarePresent
+DriverName
+WINEYES.INI
+right brace
+Mouse Top Left
+Window &Type = %s
+attribute changes
+Mouse to Caret
+Mouse Pitch
+fifteen
+sixteen	seventeen
+eighteen
+nineteen
+twenty
+thirty
+seventy
+eighty
+ninety
+hundred
+top level menu
+thousand
+million
+All Bars
+First Bar Only
+Last Bar Only
+Shortest Bar Only
+Longest Bar Only%Character Dictionary (*.chr) |*.chr||
+To End Of Line
+billion
+To Next Different Attribute
+Normal
+trillion
+dollars
+o clock
+Dump OSM
+Read Active User Window
+Say Control
+ass key
+hyperactive status
+Reclass on Create
+Xon/Xoff
+RTS/CTS
+DSR/DTR
+Base Add&ress:
+&Miscellaneous:
+Toshiba Model"Include User &Window with Box = %s
+Select Enhanced Puntuation Mode
+Describe
+Enhanced	ascii 128	ascii 129
+single open quote
+&Marked Text = %s
+Mouse to Window
+On with Numbers
+Select Word Mode
+Maximum Graphic Size (100-300)
+Ma&ximum Graphic Size = %d
+MaximumGraphicSize
+Global Minimum Graphic Size
+Global Maximum Graphic Size
+SS&IL Driver Name:
+S&ynthesizer Location:
+M S A A mode on
+	word mode	FieldName
+Enter Field Name
+Enter Line Filter Characters
+Read To End Off
+Select Blank Lines Mode
+SETS.INI
+sets	directory
+keyboard
+screen
+all voices down
+all voices up
+Voice Parameter Rotor
+M S A A mode off
+MSAA Application Mode
+MSAA A&pplication Mode = %s
+MSAA Application Mode Toggle
+UseClipBoundaries$&Use Clip Boundaries with Mouse = %s
+Sh&ow User Window Outline = %s
+please wait unable to refresh M S A A cursor
+loading page
+quick launch
+P&itch
+SAPIManufacturer
+SAPIProduct
+SAPISpeaker
+picture link
+/function not available in demonstration version
+Language
+m d i client'&Allow Speak Windows In Edit Boxes = %s
+end of line
+feature not implemented
+volume
+Dictionary Only
+&Trigger Delay = %d
+bottom
+Delayed
+Mouse Pointer Identification
+Pitch	Undefined
+Say CAP
+desk top
+property sheet
+finished
+interrupted
+Column (0-4) :
+Column
+Line Filter Column
+Select Line Filter Mode
+&Status = %s
+&Position = %d
+&Characters = %s
+&Load Before Startup = %s&outline indent like roman letter digit	rich edit
+outline indent like one point
+Execute Hotkey
+WE/Mouse Toggle
+Sync WE and Mouse
+Route to Specified Highlight
+Application Help
+Auto Label Graphics
+Ignore Speak Windows
+Windows-
+Application-
+Specified Highlight
+Specify Highlight Window4Set the window under the mouse as the search window?
+context menu
+A&uto Speak Tooltips = %s
+small round bullet
+large round bullet
+All Keys
+Cursor Keys Off
+Cursor Keys Only
+Control or ALT
+Keyboard Tone	Say Blank
+Say Repeats
+Ignore	separator
+&Rate = %d
+&Voice = %s
+&Pitch = %d
+&Tone = %c
+V&olume = %d
+&Textual = %s
+M&ath = %s
+&Miscellaneous = %s
+&Space = %s
+&Control = %s
+&Enhanced = %s
+&Numbers = %s
+&Capitalization Alert = %s
+&Format Alert = %s	Not Found
+R&epeat Filter = %s
+Repeat Va&lue = %d
+&Blank Lines = %s
+&Signal Caret Position = %s
+&Attribute Changes = %s
+Route Mouse to Window
+Space Threshold (1-9)
+General Space Threshold Value
+&Space Threshold = %d	Window 10	Window 11	Window 12	Window 13	Window 14	Window 15	Window 16	Window 17	Window 18	Window 19
+Drag and Drop
+number
+&Function Keys = %s
+&Toggle Keys = %s
+&Cursor Movement = %s
+&Key Enhancements = %s
+&ESCAPE Key = %s
+E&NTER Key = %s
+&Capitals = %s
+dollar
+&Interruptibility = %s
+&Word Mode = %s
+Mouse &Buttons = %s
+percent
+Pointer &Up Delta = %d
+Pointer &Down Delta = %d
+Pointer &Left Delta = %d
+Pointer Ri&ght Delta = %d
+Poi&nter Identification = %s
+H&ot Keys = %s
+Cursor &Keys = %s
+&Use Light Bar As Caret = %s
+Bar Track &Status = %s
+visited
+anchor
+apostrophe
+left paren
+&Bar Track = %s
+Character &Dictionary = %s
+Key &Label Dictionary = %s
+right paren
+&Hyperactive Status = %s
+period
+colon	semicolon	less than
+float window
+button
+check box checked
+greater than
+question
+hyperactive window
+silent window
+speak window
+wineyes.000
+graphic("Please enter a value between %c and %c"
+Prior Character	Character
+Next Character
+Prior Word
+Prior Line	Next Line
+Prior Sentence
+Sentence
+Next Sentence
+Prior Paragraph
+	underline
+Trigger Delay (1-99)
+Cursor Delay (1-99)
+void control
+grave accent
+left brace
+Window &Activated = %s
+Window &Deactivated = %s
+Window &Focused = %s
+Window &Unfocused = %s
+Mouse &Entered = %s
+Mouse &Left = %s
+&Shortcut = %s
+neutral window
+Prior Character Before
+Prior Character After
+Character Before
+Character After
+Previous Word
+Word	Next Word
+Sentence	Paragraph
+To End Of Line	Light Bar
+Menu A&ccelerator = %s
+Caret Position
+General Trigger Delay
+SET File (*.0*)|*.0*||
+Field Name and Data
+Activate Window
+Dialo&g Activated = %s	Undefined
+Mouse Down
+Control-
+Shift-
+Mouse Left
+Mouse Right
+Single Click Left Mouse Button Single Click Middle Mouse Button
+Single Click Right Mouse Button
+Double Click Left Mouse Button Double Click Middle Mouse Button
+Pitch (0-9) :
+Mouse Pointer Down Delta
+Delta (1-99) :
+Mouse Pointer Left Delta
+Mouse Pointer Right Delta
+Mouse Pointer Up Delta
+Mouse Rate
+Rate (0-9)
+Mouse Tone
+Tone (A-Z)
+Mouse Volume
+Volume (0-9)
+Keyboard Pitch
+Keyboard Rate
+Keyboard Volume
+Screen Pitch
+Screen Rate
+Screen Repeat Value
+Repeat (1-9)
+Screen Tone
+Screen Volume
+Settings File
+Character Dictionary
+august	september
+Confirm Disassociation
+No associated application found
+&Activated...
+Unable to save file
+System Error
+Error while loading file
+&Menu...
+M&iscellaneous...	M&ouse...
+&Activated Global...
+active accessibility control
+Attribute &Changes Global...
+Active: 
+Associated: 
+Confirm Association
+&Focused Global...
+&Menu Global...
+M&iscellaneous Global...
+M&ouse Global...
+GDIUSER.DAT
+set2text.exe
+Unable to Launch Application
+	Paragraph
+Next Paragraph	Top Caret
+Caret Bottom
+Left Caret
+Caret Right
+Window 0
+Window 1
+Window 2
+Window 3
+Window 4
+Window 5
+Window 6
+Window 7
+Window 8
+Window 9
+Read Any Window
+Key Label Dictionary
+Read To End
+Exception Dictionary
+Graphic Dictionary
+Caret to Mouse
+Highlighted
+Caret ASCII/Attribute
+unable to route w e cursor to
+Field Data
+Field Name
+Any Line
+Mouse Top Right
+Forward Sentence
+Back Sentence
+Forward Paragraph
+Back Paragraph
+Read Bar	Time/Date
+Address
+Silence
+unable to route pointer to
+Mouse Next Clip
+Bypass
+Attribute Changes Toggle
+Hyperactive Windows Rotor	Bar Rotor
+Load Set
+Select User Window
+Mouse Prior Clip!Pointer Identification D&elay= %d
+left bracket
+&Cursor Delay=%d	backslash
+Select Keyboard Capital Mode
+Select Interruptibility Mode
+Select Control Puntuation Mode Select Enhanced Punctuation Mode
+Select Math Punctuation Mode%Select Miscellaneous Punctuation Mode
+Select Space Punctuation Mode
+Select Textual Punctuation Mode
+Select Interruptibility Mode
+Window Created = %s Select Capitalization Alert Mode
+Select Repeat Filter Mode
+right bracket
+Marked text%RGB values must be between 0 and 255.3User Window coordinates must be between 0 and 9999.GYou must close all Window-Eyes dialogs
+before you can exit Window-Eyes.
+mouse accepted
+messages off
+screen redrawn
+unselected
+no visible selected item
+multi selection
+Reclass
+restore
+Redraw
+Mouse Current Clip
+speak all 
+Mouse prior control
+Mouse next control
+General Cursor Delay
+combo	read only
+CaretBlinkRate
+Caret Blink Rate (20-1200)
+Global Caret Blink Rate
+&Caret Blink Rate = %d
+Left To Mouse
+Mouse To Right
+Top To Mouse
+Mouse To Bottom
+ button up
+Original Class
+unable to reclass standard 
+Window-Eyes Exit This will shut down Window-Eyes.
+unable to route caret
+pointer routed to
+Mouse Beginning of Line
+Mouse End of Line
+Title/Status
+MinimumGraphicSize
+Mouse Up Down Speak
+Up Down &Speak = %s
+Select Mouse Up Down Speak Mode
+&Global Settings = %s
+general picture
+maximize
+minimize
+formatted text
+sa_sdm_
+horizontal lock
+vertical lock
+Mouse Bottom Left
+Mouse Bottom Right
+top left	top right
+bottom left
+bottom right
+User Window Coordinates
+edit box	title bar
+tool bar
+ 	tree view
+tool tip
+help balloon
+property page	indicator
+diagram	animation
+equation
+white space
+tab control
+Minimum Graphic Size (2-10)
+start menu
+M&inimum Graphic Size = %d
+Allow Auto &Redraw = %s	animation
+Windows
+Application
+default
+w e cursor
+mouse pointer"w e cursor routed to mouse pointer
+mouse routed to w e cursor
+Hyperactive Window Coordinates
+Temporary Window Coordinates
+User Window Coordinates
+drag list box
+hot key control
+charlie
+foxtrot
+juliet
+november
+quebec
+sierra
+uniform
+victor
+whiskey
+yankee
+I&nclude Box in Light Bar = %s	backspace
+Window
+Mouse prior character
+Mouse next character
+Mouse prior word
+Mouse next word
+Double Click Right Mouse Button
+Toggle Left Mouse Button
+Toggle Middle Mouse Button
+Toggle Right Mouse Button	icon text
+Enter Line Number
+Read Any Line
+Standard Window
+Toggle All Voices
+%d %s %s on %s %d
+january
+february
+Mouse prior line
+Mouse next line
+Mouse prior sentence
+Mouse next sentence
+Mouse prior paragraph
+Mouse next paragraph
+Mouse horizontal lock
+Mouse vertical lock
+Trac&k Mouse with Focus = %s
+Mouse position
+Mouse search
+Mouse prior icon
+Mouse current icon
+Mouse next icon
+Mouse Pointer ID Delay
+Continue mouse search
+	track bar	list view
+Contains Focus
+Does not contain Focus
+Contains Attribute
+Does not contain Attribute
+Contains string
+Does not contain string
+Contains caret
+Does not contain caret
+Speak Window
+Speak String
+Speak Light Bar
+Activate Window
+no selected item
+Temporary Window
+extended window
+Extended Window
+Read Entire Screen
+unused
+Hyperactive Window
+F17-You must select a user window ID (0-49, A-Z).
+Speak User Window
+Enter a user window ID
+MousePointers
+Click Buttons
+Move Or Click Buttons
+italic
+bold	struckout
+underlined
+Enter String
+Enter Set File Name
+Speak Window
+caret routed
+check box unchecked
+For&mat Alert Offset = %d
+indented %.1lf inches
+Format Alert Offset
+Describe Pointer
+Capture Pointer
+Read Marked Block unable to re sync M S A A cursor
+&Exception Dictionary = %s
+Speak all toggle
+&Graphic Dictionary = %s
+w e cursor routed to
+select
+Insert-
+Numpad-
+system
+menu activated
+menu closed
+Dialog
+Global
+Attribute &Changes...
+&Focused...
+&Rate = %s
+&Pitch = %s
+&Tone = %s
+V&olume = %s
+Mouse current character
+Mouse current word
+Mouse current line
+Mouse current sentence
+Mouse current paragraph
+AllowAutoRedraw
+Press a key
+escape
+format offset set
+window set for
+light bar set for 
+Active Window
+Focused Window
+Mouse Boundar&y = %s
+Select Mouse Boundary Mode
+Mouse Boundary Rotor
+Mouse Boundary
+User Window
+bitmap
+tab control
+User Window Top Left
+User Window Bottom Right
+User Window Definition
+Read User Window Coordinates
+Read Temporary Window
+Select Hyperactive Window
+Hyperactive Window Coordinates
+Hyperactive Window Top Left
+Hyperactive Window Bottom Right
+Hyperactive Window Definition#Read Hyperactive Window Coordinates
+Set Bar Color
+Set User Window Color
+Mouse ASCII/Attribute
+numpad
+pointer
+Next Character	combo box
+User Name:
+Company Name:
+Demonstration Copy
+wepath
+wetool.dll& your demonstration time has expired. 
+negative
+Specify Caret
+caret found
+no caret detected
+determining caret.  please wait
+Autodetect Caret
+uses system caret
+setspath
+wecharfont
+synthesizer re initialized
+Mouse next attribute
+Mouse prior attribute
+Graphic Only
+Select Graphic Dictionary Mode
+ button down
+text2set.exe
+tab control
+list box
+application main window
+window border
+ list drop down button
+grid drop down button
+menu drop down button
+chart	check box
+window client area
+column
+column header	combo box
+cursor
+dialog box
+document window
+drop down list box
+picture
+grouping object
+hot key field
+menu bar	menu item
+popup menu
+outline
+outline item
+progress bar
+button
+radio button
+row header
+scroll bar	separator
+slider
+spin button
+static text
+status bar
+image list
+progress bar
+property sheet
+status window
+tool bar
+tool tip
+up down control
+between
+Context Sensitive Help
+up down
+unknown
+expanded
+closed
+task bar
+items selected
+solid diamond bullet
+arrow bullet
+numbered like number point numbered like number parenthesis
+numbered like roman number#numbered like capital letter period#multilevel like number letter roman#multilevel like roman letter number#multilevel like number bullet blank0multilevel indent like number point number point
+outline like one
+chapter word
+chapter number
+appendix letter
+open diamond bullet(numbered like capital letter parenthesis
+*multilevel indent like number point number
+star bullet#numbered like lowercase parenthesis)multilevel like number point number point
+scanning system tray
+sys tray scan
+Lpt4	synth.ini
+synthesizers
+	script ef
+double open quote
+elipsis
+dagger
+double dagger
+circumflex
+per thousand
+capital funny es
+left single bracket
+capital oh ee	ascii 141	ascii 142	ascii 143	ascii 144
+single open quote
+single close quote
+double open quote
+double close quote
+bullet
+en dash
+em dash
+tilde	trademark
+lowercase funny es
+single right bracket
+lowercase oh ee	ascii 157	ascii 158
+capital y umlaut	backspace
+upside down exclamation point
+pound sterling
+vertical bar
+section
+umlaut	copyright
+double left bracket
+registered
+overbar
+degrees
+plus or minus
+squared
+acute accent
+mu	paragraph
+bullet
+cedilla
+first power
+oh bar
+double right bracket
+one quarter
+one half
+three quarters
+upside down question mark
+capital a accent grave
+capital a acute accent
+capital a circumflex
+capital a tilde
+capital a umlaut
+capital a circle
+capital aye ee
+capital c cedilla
+capital e accent grave
+capital e acute accent
+capital e circumflex
+capital e umlaut
+capital i accent grave
+capital i acute accent
+capital i circumflex
+capital i umlaut
+capital d bar
+capital n tilde
+capital o accent grave
+capital o acute accent
+capital  o circumflex
+capital o tilde
+capital o umlaut
+capital o slash
+capital u accent grave
+capital u acute accent
+capital u circumflex
+capital u umlaut
+capital y acute accent
+capital funny p
+ess zed
+a accent grave
+a acute accent
+a circumflex
+a tilde
+a umlaut
+lowercase aye ee	c cedilla
+e accent grave
+e acute accent
+e circumflex
+e umlaut
+i accent grave
+i acute accent
+i circumflex
+i umlaut
+lowercase d bar
+n tilde
+o accent grave
+no such dictionary entry
+Voice Down
+Voice Up
+Numbers Toggle
+Word Mode Rotor
+Format Alert Toggle
+Capitalization Alert Rotor
+Signal Caret Position Toggle
+Line Filter Status Rotor
+Read Status Line
+Label Field Name
+capitalization alert
+format alert
+line filter status
+numbers
+signal caret position
+	list item	load done
+load done has frames
+loading page
+looking for visible line
+untitled
+no text selected
+line %6d of %6d no frames
+no previous position
+not a link
+previous position found
+button
+radio button checked
+radio button unchecked
+select all
+ loading page
+unable to copy to clipboard
+untitled frame
+unselected selected
+visited link
+visible line found
+bottom
+tool tip
+	File Open
+File Save As
+All Files (*.*)
+Untitled
+Invalid filename.
+Failed to open document.
+Failed to save document.
+Save Changes to %1? Failed to create empty document.
+The file is too large to open.
+Could not start print job.
+Failed to launch help.
+Internal application error.
+Command failed.)Insufficient memory to perform operation.@VBX control called a VB 2.0 API
+Unpredictable actions may occur.
+#Unable to read write-only property.#Unable to write read-only property.
+Unexpected file format.V%1
+Cannot find this file.
+Please verify that the correct path and file name are given.
+Destination disk drive is full.5Unable to read from %1, it is opened by someone else.AUnable to write to %1, it is read-only or opened by someone else..An unexpected error occurred while reading %1..An unexpected error occurred while writing %1.
+Please enter an integer.
+Please enter a number.*Please enter an integer between %1 and %2.(Please enter a number between %1 and %2.(Please enter no more than %1 characters.
+Please select a button.
+50	Cancel
+50	&Apply
+#Unable to load mail system support.
+Mail system DLL is invalid.!Send Mail failed to send message.
+on %1	&One Page	&Two Page
+Page %u
+Page %u
+Pages %u-%u
+VS_VERSION_INFO
+StringFileInfo
+040904E4
+CompanyName
+FileDescription
+VEWIN MFC Application
+FileVersion
+1.0.001
+InternalName
+LegalCopyright
+LegalTrademarks
+OriginalFilename
+VEWIN.EXE
+ProductName
+ProductVersion
+1.0.001
+VarFileInfo
+Translation
+wwDDDDDDDDDDwwp
+DDDDDDDDDDw
+wwDDDDDDDDDDp
+wwDDDDDDDDDDwwp

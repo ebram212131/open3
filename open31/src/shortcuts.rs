@@ -37,6 +37,11 @@ pub struct DesktopEntry {
     pub path: PathBuf,
     /// Desktop-file id (file name), used for de-duplication.
     pub id: String,
+    /// v0.4.3: `Categories=` values (lowercased, split on `;`). Used to
+    /// sort every Linux application into its Program Manager group
+    /// (Linux Games, Linux Office, …) — project-owner request: ALL Linux
+    /// categories become prefixed groups, empty ones are dropped.
+    pub categories: Vec<String>,
 }
 
 /// `$XDG_DATA_HOME` (default `~/.local/share`).
@@ -96,6 +101,7 @@ fn parse_desktop_file(path: &std::path::Path) -> Option<DesktopEntry> {
     let mut exec = String::new();
     let mut icon = String::new();
     let mut try_exec = String::new();
+    let mut categories: Vec<String> = Vec::new();
     let mut in_entry = false;
     for line in text.lines() {
         let line = line.trim();
@@ -121,6 +127,13 @@ fn parse_desktop_file(path: &std::path::Path) -> Option<DesktopEntry> {
                 "Exec" => exec = v.to_string(),
                 "Icon" => icon = v.to_string(),
                 "TryExec" => try_exec = v.to_string(),
+                "Categories" => {
+                    categories = v
+                        .split(';')
+                        .map(|c| c.trim().to_ascii_lowercase())
+                        .filter(|c| !c.is_empty())
+                        .collect();
+                }
                 "Type" => {
                     if !v.eq_ignore_ascii_case("application") {
                         return None;
@@ -157,6 +170,7 @@ fn parse_desktop_file(path: &std::path::Path) -> Option<DesktopEntry> {
         icon,
         path: path.to_path_buf(),
         id,
+        categories,
     })
 }
 

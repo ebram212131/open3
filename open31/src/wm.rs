@@ -39,6 +39,7 @@
 
 use std::collections::HashSet;
 
+use gtk4::glib;
 use x11rb::connection::Connection as _;
 use x11rb::errors::ReplyError;
 use x11rb::protocol::Event;
@@ -60,6 +61,9 @@ struct Atoms {
     net_request_frame_extents: u32,
     net_frame_extents: u32,
     net_wm_name: u32,
+    net_wm_pid: u32,
+    net_wm_window_type: u32,
+    net_wm_window_type_dialog: u32,
     utf8_string: u32,
     wm_protocols: u32,
     wm_delete_window: u32,
@@ -81,6 +85,9 @@ impl Atoms {
             net_request_frame_extents: one("_NET_REQUEST_FRAME_EXTENTS")?,
             net_frame_extents: one("_NET_FRAME_EXTENTS")?,
             net_wm_name: one("_NET_WM_NAME")?,
+            net_wm_pid: one("_NET_WM_PID")?,
+            net_wm_window_type: one("_NET_WM_WINDOW_TYPE")?,
+            net_wm_window_type_dialog: one("_NET_WM_WINDOW_TYPE_DIALOG")?,
             utf8_string: one("UTF8_STRING")?,
             wm_protocols: one("WM_PROTOCOLS")?,
             wm_delete_window: one("WM_DELETE_WINDOW")?,
@@ -157,45 +164,48 @@ fn run_inner() -> Result<(), String> {
     );
 
     // v0.4 accessibility: grab Alt+Tab / Shift+Alt+Tab on the root so the
-    // blind user can cycle real top-level windows (the shell + every
-    // program launched from Run / File Manager / groups). Only when we
-    // own the WM selection (i.e. Open31 IS the session window manager).
-    let tab_keycode = if we_are_the_wm {
-        match find_tab_keycode(&conn) {
-            Some(kc) => {
-                for mods in [
-                    xproto::ModMask::M1,
-                    xproto::ModMask::M1 | xproto::ModMask::M2,
-                    xproto::ModMask::M1 | xproto::ModMask::LOCK,
-                    xproto::ModMask::M1 | xproto::ModMask::M2 | xproto::ModMask::LOCK,
-                ] {
-                    let _ = conn.grab_key(
-                        false,
-                        root,
-                        mods,
-                        kc,
-                        xproto::GrabMode::ASYNC,
-                        xproto::GrabMode::ASYNC,
-                    );
-                    let _ = conn.grab_key(
-                        false,
-                        root,
-                        mods | xproto::ModMask::SHIFT,
-                        kc,
-                        xproto::GrabMode::ASYNC,
-                        xproto::GrabMode::ASYNC,
-                    );
-                }
-                let _ = conn.flush();
-                Some(kc)
-            }
-            None => {
-                eprintln!("open31-wm: Tab keycode not found; Alt+Tab grab skipped");
-                None
+    // blind user can cycle windows. v0.4.3 (project-owner request): ALSO
+    // grab Alt+F4 — it must close the active window, and when Program
+    // Manager is active it must open the classic Exit Windows dialog.
+    // Only when we own the WM selection (i.e. Open31 IS the session WM).
+    let (tab_keycode, f4_keycode) = if we_are_the_wm {
+        let tab = find_keycode(&conn, 0xFF09); // XK_Tab
+        let f4 = find_keycode(&conn, 0xFFBE); // XK_F4
+        for kc in [tab, f4].into_iter().flatten() {
+            for mods in [
+                xproto::ModMask::M1,
+                xproto::ModMask::M1 | xproto::ModMask::M2,
+                xproto::ModMask::M1 | xproto::ModMask::LOCK,
+                xproto::ModMask::M1 | xproto::ModMask::M2 | xproto::ModMask::LOCK,
+            ] {
+                let _ = conn.grab_key(
+                    false,
+                    root,
+                    mods,
+                    kc,
+                    xproto::GrabMode::ASYNC,
+                    xproto::GrabMode::ASYNC,
+                );
+                let _ = conn.grab_key(
+                    false,
+                    root,
+                    mods | xproto::ModMask::SHIFT,
+                    kc,
+                    xproto::GrabMode::ASYNC,
+                    xproto::GrabMode::ASYNC,
+                );
             }
         }
+        let _ = conn.flush();
+        if tab.is_none() {
+            eprintln!("open31-wm: Tab keycode not found; Alt+Tab grab skipped");
+        }
+        if f4.is_none() {
+            eprintln!("open31-wm: F4 keycode not found; Alt+F4 grab skipped");
+        }
+        (tab, f4)
     } else {
-        None
+        (None, None)
     };
 
     // Re-parent / map pre-existing windows.
@@ -236,19 +246,33 @@ fn run_inner() -> Result<(), String> {
         };
         match event {
             Event::KeyPress(ev) => {
-                // Alt+Tab (Shift+Alt+Tab = reverse). The passive grabs only
-                // exist when we are the session WM.
-                if let Some(kc) = tab_keycode {
-                    if ev.detail == kc && ev.state.contains(xproto::KeyButMask::MOD1) {
-                        let backward = ev.state.contains(xproto::KeyButMask::SHIFT);
-                        cycle_active_window(
-                            &conn,
-                            root,
-                            &atoms,
-                            &order,
-                            &mut active,
-                            backward,
-                        );
+                // v0.4.3 Alt+Tab / Alt+Shift+Tab and Alt+F4. The passive
+                // grabs only exist when we are the session WM. When the
+                // active window is Open31's own MAIN shell window, the
+                // keys are forwarded into the GTK shell so Alt+Tab cycles
+                // the MDI children (group + program windows — the real
+                // Windows 3.1 behaviour) and Alt+F4 closes the active
+                // window / opens Exit Windows. For dialogs and external
+                // programs the WM acts on the X top-level windows itself.
+                let alt = ev.state.contains(xproto::KeyButMask::MOD1);
+                let shift = ev.state.contains(xproto::KeyButMask::SHIFT);
+                if alt {
+                    if let Some(kc) = tab_keycode {
+                        if ev.detail == kc {
+                            handle_alt_tab(
+                                &conn,
+                                root,
+                                &atoms,
+                                &order,
+                                &mut active,
+                                shift,
+                            );
+                        }
+                    }
+                    if let Some(kc) = f4_keycode {
+                        if ev.detail == kc {
+                            handle_alt_f4(&conn, root, &atoms, active);
+                        }
                     }
                 }
             }
@@ -311,8 +335,9 @@ fn run_inner() -> Result<(), String> {
     }
 }
 
-/// v0.4: locate the keycode whose first keysym is XK_Tab (0xFF09).
-fn find_tab_keycode(conn: &RustConnection) -> Option<u8> {
+/// v0.4: locate the keycode whose first keysym is `keysym`
+/// (0xFF09 = XK_Tab, 0xFFBE = XK_F4, …).
+fn find_keycode(conn: &RustConnection, keysym: u32) -> Option<u8> {
     let setup = conn.setup();
     let min = setup.min_keycode;
     let max = setup.max_keycode;
@@ -330,11 +355,103 @@ fn find_tab_keycode(conn: &RustConnection) -> Option<u8> {
         return None;
     }
     for (i, chunk) in reply.keysyms.chunks(per).enumerate() {
-        if chunk.first() == Some(&0xFF09) {
+        if chunk.first() == Some(&keysym) {
             return Some(min + i as u8);
         }
     }
     None
+}
+
+/// v0.4.3: is `w` a window of OUR OWN process? GTK/GDK stamps every
+/// toplevel it maps with `_NET_WM_PID`; compare against our pid.
+fn window_is_ours(conn: &RustConnection, atoms: &Atoms, w: Window) -> bool {
+    if w == NONE {
+        return false;
+    }
+    let pid = conn
+        .get_property(false, w, atoms.net_wm_pid, u32::from(xproto::AtomEnum::CARDINAL), 0, 1)
+        .ok()
+        .and_then(|c| c.reply().ok())
+        .and_then(|r| r.value32().and_then(|mut it| it.next()));
+    pid == Some(std::process::id())
+}
+
+/// v0.4.3: does `w` carry the EWMH dialog window type? GTK marks every
+/// GtkDialog toplevel `_NET_WM_WINDOW_TYPE_DIALOG` — the WM uses this to
+/// tell Open31's main Program Manager window apart from its own dialogs
+/// (Run, Task List, Exit Windows…) which share our pid.
+fn window_is_dialog(conn: &RustConnection, atoms: &Atoms, w: Window) -> bool {
+    if w == NONE {
+        return false;
+    }
+    conn.get_property(
+        false,
+        w,
+        atoms.net_wm_window_type,
+        u32::from(xproto::AtomEnum::ATOM),
+        0,
+        8,
+    )
+    .ok()
+    .and_then(|c| c.reply().ok())
+    .map(|r| {
+        r.value32()
+            .map(|mut it| it.any(|a| a == atoms.net_wm_window_type_dialog))
+            .unwrap_or(false)
+    })
+    .unwrap_or(false)
+}
+
+/// v0.4.3 Alt+Tab routing (project-owner request: "fix Alt+Tab and
+/// Alt+Shift+Tab").
+///   * active = Open31's main shell window (or nothing focused):
+///     forward into the GTK shell → `Win31Window::cycle_windows` cycles
+///     the MDI children (group windows + program windows) — the real
+///     Windows 3.1 task switch, with Orca announcing each window.
+///   * active = a dialog of ours or an external program:
+///     cycle the X top-level windows (dialog ↔ shell ↔ Firefox…).
+fn handle_alt_tab(
+    conn: &RustConnection,
+    root: Window,
+    atoms: &Atoms,
+    order: &[Window],
+    active: &mut Window,
+    backward: bool,
+) {
+    let in_shell = match *active {
+        NONE => true,
+        w => window_is_ours(conn, atoms, w) && !window_is_dialog(conn, atoms, w),
+    };
+    if in_shell {
+        glib::MainContext::default().invoke(move || {
+            crate::shell::Win31Window::cycle_windows(backward);
+        });
+    } else {
+        cycle_active_window(conn, root, atoms, order, active, backward);
+    }
+}
+
+/// v0.4.3 Alt+F4 routing (project-owner request: "Alt+F4 closes windows;
+/// on Program Manager it brings the Exit Windows dialog").
+///   * active = Open31's main shell window: forward into the GTK shell →
+///     `Win31Window::alt_f4()` closes the focused MDI child, or opens the
+///     classic Exit Windows dialog when Program Manager itself is active.
+///   * active = a dialog of ours or an external program: graceful
+///     WM_DELETE_WINDOW to that top-level (closes it).
+fn handle_alt_f4(conn: &RustConnection, root: Window, atoms: &Atoms, active: Window) {
+    let _ = root;
+    let in_shell = match active {
+        NONE => true,
+        w => window_is_ours(conn, atoms, w) && !window_is_dialog(conn, atoms, w),
+    };
+    if in_shell {
+        glib::MainContext::default().invoke(|| {
+            crate::shell::Win31Window::alt_f4();
+        });
+    } else {
+        send_wm_delete(conn, active, atoms);
+        let _ = conn.flush();
+    }
 }
 
 /// v0.4: focus the next (or previous) managed top-level window and update

@@ -6,6 +6,7 @@ use gtk4::prelude::*;
 use gtk4::*;
 use gtk4::glib;
 use std::cell::RefCell;
+use std::collections::HashSet;
 use std::rc::Rc;
 
 use crate::shell::{icon_path, Win31Window};
@@ -84,7 +85,7 @@ thread_local! {
 }
 
 pub fn groups() -> Vec<GroupDef> {
-    vec![
+    let mut v = vec![
         GroupDef {
             title: "Main",
             icon: "cabinet",
@@ -117,125 +118,254 @@ pub fn groups() -> Vec<GroupDef> {
                 ItemDef { title: "Minesweeper", icon: "sol", kind: ItemKind::Placeholder("Minesweeper is not included in this build.") },
             ],
         },
-        GroupDef {
-            title: "Linux Internet",
-            icon: "linux",
-            items: linux_apps_in_category(&[
-                ("Firefox", "firefox"),
-                ("Chromium", "chromium"),
-                ("Epiphany (GNOME Web)", "epiphany"),
-                ("Thunderbird", "thunderbird"),
-                ("Transmission (BT)", "transmission-gtk"),
-                ("FileZilla (FTP)", "filezilla"),
-                ("Pidgin (IM)", "pidgin"),
-                ("HexChat (IRC)", "hexchat"),
-                ("Liferea (RSS)", "liferea"),
-                ("Discord", "discord"),
-                ("Telegram", "telegram-desktop"),
-                ("Signal", "signal-desktop"),
-            ]),
-        },
-        GroupDef {
-            title: "Linux Games",
-            icon: "linux",
-            items: linux_apps_in_category(&[
-                ("Mines (gnome-mines)", "gnome-mines"),
-                ("Solitaire (AisleRiot)", "sol"),
-                ("Mahjongg", "gnome-mahjongg"),
-                ("Tetravex", "gnome-tetravex"),
-                ("Sudoku", "gnome-sudoku"),
-                ("Nibbles", "gnome-nibbles"),
-                ("Robots", "gnome-robots"),
-                ("Tali", "gnome-tali"),
-                ("Steam", "steam"),
-                ("0 A.D.", "0ad"),
-                ("SuperTuxKart", "supertuxkart"),
-                ("Minecraft", "minecraft-launcher"),
-            ]),
-        },
-        GroupDef {
-            title: "Linux Programming",
-            icon: "linux",
-            items: linux_apps_in_category(&[
-                ("VS Code", "code"),
-                ("VSCodium", "codium"),
-                ("Geany", "geany"),
-                ("Eclipse", "eclipse"),
-                ("IntelliJ IDEA", "idea"),
-                ("PyCharm", "pycharm"),
-                ("Godot Engine", "godot"),
-                ("Qt Creator", "qtcreator"),
-                ("Glade (UI designer)", "glade"),
-                ("DBeaver (SQL)", "dbeaver"),
-                ("GDB Frontend", "gdb"),
-                ("Git GUI (gitg)", "gitg"),
-            ]),
-        },
-        GroupDef {
-            title: "Linux Preferences",
-            icon: "linux",
-            items: linux_apps_in_category(&[
-                ("GNOME Settings", "gnome-control-center"),
-                ("Tweaks", "gnome-tweaks"),
-                ("KDE System Settings", "systemsettings"),
-                ("XFCE Settings", "xfce4-settings-manager"),
-                ("LXQt Configuration Center", "lxqt-config"),
-                ("MATE Control Center", "mate-control-center"),
-                ("Display (arandr)", "arandr"),
-                ("Network Connections", "nm-connection-editor"),
-                ("Bluetooth", "blueman-manager"),
-                ("Sound (pavucontrol)", "pavucontrol"),
-                ("Users (gnome-users)", "gnome-user-accounts-panel"),
-                ("Power Statistics", "gnome-power-statistics"),
-            ]),
-        },
-        GroupDef {
-            title: "Linux Office",
-            icon: "linux",
-            items: linux_apps_in_category(&[
-                ("LibreOffice Writer", "libreoffice --writer"),
-                ("LibreOffice Calc", "libreoffice --calc"),
-                ("LibreOffice Impress", "libreoffice --impress"),
-                ("LibreOffice Draw", "libreoffice --draw"),
-                ("LibreOffice Base", "libreoffice --base"),
-                ("LibreOffice Math", "libreoffice --math"),
-                ("AbiWord", "abiword"),
-                ("Gnumeric", "gnumeric"),
-                ("Evince (PDF)", "evince"),
-                ("Okular (PDF)", "okular"),
-                ("GIMP", "gimp"),
-                ("Inkscape", "inkscape"),
-                ("Blender", "blender"),
-            ]),
-        },
-        GroupDef {
-            title: "Linux Multimedia",
-            icon: "linux",
-            items: linux_apps_in_category(&[
-                ("VLC", "vlc"),
-                ("mpv", "mpv"),
-                ("Totem", "totem"),
-                ("Audacity", "audacity"),
-                ("Brasero (CD/DVD)", "brasero"),
-                ("Cheese (Webcam)", "cheese"),
-                ("OBS Studio", "obs"),
-                ("Kdenlive", "kdenlive"),
-                ("Rhythmbox", "rhythmbox"),
-                ("Spotify", "spotify"),
-            ]),
-        },
-        GroupDef {
-            title: "Linux Apps",
-            icon: "linux",
-            items: linux_items(),
-        },
-        GroupDef {
-            title: "Desktop Shortcuts",
-            icon: "windows",
-            items: desktop_shortcut_items(),
-        },
-        GroupDef { title: "StartUp", icon: "windows", items: vec![] },
-    ]
+    ];
+    // v0.4.3 (project-owner request): ALL Linux desktop categories become
+    // Program Manager groups named with the LINUX prefix (Linux Games,
+    // Linux Office, …). Groups whose item list came out EMPTY are NOT
+    // created at all — no more empty group windows.
+    v.extend(linux_category_groups());
+    v.push(GroupDef {
+        title: "Desktop Shortcuts",
+        icon: "windows",
+        items: desktop_shortcut_items(),
+    });
+    v.push(GroupDef { title: "StartUp", icon: "windows", items: vec![] });
+    v
+}
+
+// ---------------------------------------------------------------------------
+// v0.4.3: every Linux desktop category as its own "Linux …" group
+// ---------------------------------------------------------------------------
+// The freedesktop.org main categories (Network, Game, Development, Office,
+// AudioVideo, Education, Science, Settings, System, Utility…) are mapped to
+// Program Manager groups. Items come from two sources:
+//   1. the built-in curated candidates below (kept so the groups still fill
+//      on systems without .desktop files), and
+//   2. a FULL scan of the machine's `.desktop` launchers — this is what
+//      "add ALL of them" means: every installed Linux application lands in
+//      the right group.
+// Empty groups are dropped entirely (owner request: only keep them if they
+// are not empty).
+const LINUX_BUCKETS: &[(&str, &[&str])] = &[
+    (
+        "Linux Internet",
+        &[
+            "network", "webbrowser", "email", "instantmessaging", "chat",
+            "ircclient", "filetransfer", "p2p", "news", "hamradio",
+            "x-remote-access",
+        ],
+    ),
+    ("Linux Games", &["game"]),
+    (
+        "Linux Programming",
+        &[
+            "development", "programming", "ide", "debugger",
+            "revisioncontrol", "webdevelopment", "guidesigner",
+        ],
+    ),
+    (
+        "Linux Office",
+        &[
+            "office", "wordprocessor", "wordprocessing", "spreadsheet",
+            "presentation", "projectmanagement", "database", "finance",
+            "calendar", "chart", "flowchart", "pim", "texteditor",
+        ],
+    ),
+    (
+        "Linux Multimedia",
+        &[
+            "audiovideo", "audio", "video", "music", "graphics", "scanning",
+            "tv", "audiovideoediting", "player", "recorder", "discburning",
+            "midi", "mixer", "sequencer", "tuner", "videocapture",
+        ],
+    ),
+    ("Linux Education", &["education"]),
+    ("Linux Science", &["science"]),
+    ("Linux Preferences", &["settings", "hardwaresettings"]),
+    (
+        "Linux System",
+        &[
+            "system", "filesystem", "monitor", "packagemanager", "security",
+            "emulator",
+        ],
+    ),
+    // catch-all: Utility and every unrecognised category
+    ("Linux Apps", &[]),
+];
+
+/// Built-in curated candidates per bucket. Each tuple is (title, command).
+/// A candidate is only added when its first binary is installed AND the
+/// .desktop scan did not already bring the same application in.
+const LINUX_STATIC: &[&[(&str, &str)]] = &[
+    // Linux Internet
+    &[
+        ("Firefox", "firefox"), ("Chromium", "chromium"),
+        ("Epiphany (GNOME Web)", "epiphany"), ("Thunderbird", "thunderbird"),
+        ("Transmission (BT)", "transmission-gtk"), ("FileZilla (FTP)", "filezilla"),
+        ("Pidgin (IM)", "pidgin"), ("HexChat (IRC)", "hexchat"),
+        ("Liferea (RSS)", "liferea"), ("Discord", "discord"),
+        ("Telegram", "telegram-desktop"), ("Signal", "signal-desktop"),
+    ],
+    // Linux Games
+    &[
+        ("Mines (gnome-mines)", "gnome-mines"), ("Solitaire (AisleRiot)", "sol"),
+        ("Mahjongg", "gnome-mahjongg"), ("Tetravex", "gnome-tetravex"),
+        ("Sudoku", "gnome-sudoku"), ("Nibbles", "gnome-nibbles"),
+        ("Robots", "gnome-robots"), ("Tali", "gnome-tali"),
+        ("Steam", "steam"), ("0 A.D.", "0ad"),
+        ("SuperTuxKart", "supertuxkart"), ("Minecraft", "minecraft-launcher"),
+    ],
+    // Linux Programming
+    &[
+        ("VS Code", "code"), ("VSCodium", "codium"), ("Geany", "geany"),
+        ("Eclipse", "eclipse"), ("IntelliJ IDEA", "idea"), ("PyCharm", "pycharm"),
+        ("Godot Engine", "godot"), ("Qt Creator", "qtcreator"),
+        ("Glade (UI designer)", "glade"), ("DBeaver (SQL)", "dbeaver"),
+        ("GDB Frontend", "gdb"), ("Git GUI (gitg)", "gitg"),
+    ],
+    // Linux Office
+    &[
+        ("LibreOffice Writer", "libreoffice --writer"),
+        ("LibreOffice Calc", "libreoffice --calc"),
+        ("LibreOffice Impress", "libreoffice --impress"),
+        ("LibreOffice Draw", "libreoffice --draw"),
+        ("LibreOffice Base", "libreoffice --base"),
+        ("LibreOffice Math", "libreoffice --math"),
+        ("AbiWord", "abiword"), ("Gnumeric", "gnumeric"),
+        ("Evince (PDF)", "evince"), ("Okular (PDF)", "okular"),
+        ("GIMP", "gimp"), ("Inkscape", "inkscape"), ("Blender", "blender"),
+    ],
+    // Linux Multimedia
+    &[
+        ("VLC", "vlc"), ("mpv", "mpv"), ("Totem", "totem"),
+        ("Audacity", "audacity"), ("Brasero (CD/DVD)", "brasero"),
+        ("Cheese (Webcam)", "cheese"), ("OBS Studio", "obs"),
+        ("Kdenlive", "kdenlive"), ("Rhythmbox", "rhythmbox"),
+        ("Spotify", "spotify"),
+    ],
+    // Linux Education
+    &[
+        ("GCompris", "gcompris-qt"), ("KStars", "kstars"),
+        ("Kanagram", "kanagram"), ("Celestia", "celestia"),
+    ],
+    // Linux Science
+    &[
+        ("Stellarium", "stellarium"), ("Kalzium", "kalzium"),
+        ("Qalculate!", "qalculate-gtk"),
+    ],
+    // Linux Preferences
+    &[
+        ("GNOME Settings", "gnome-control-center"), ("Tweaks", "gnome-tweaks"),
+        ("KDE System Settings", "systemsettings"),
+        ("XFCE Settings", "xfce4-settings-manager"),
+        ("LXQt Configuration Center", "lxqt-config"),
+        ("MATE Control Center", "mate-control-center"),
+        ("Display (arandr)", "arandr"), ("Network Connections", "nm-connection-editor"),
+        ("Bluetooth", "blueman-manager"), ("Sound (pavucontrol)", "pavucontrol"),
+        ("Users (gnome-users)", "gnome-user-accounts-panel"),
+        ("Power Statistics", "gnome-power-statistics"),
+    ],
+    // Linux System
+    &[
+        ("GNOME Disks", "gnome-disks"), ("System Monitor", "gnome-system-monitor"),
+        ("GNOME Software", "gnome-software"), ("Synaptic", "synaptic"),
+        ("Disk Usage (Baobab)", "baobab"), ("Info Center", "kinfocenter"),
+        ("Partition Manager", "partitionmanager"), ("GParted", "gparted"),
+    ],
+    // Linux Apps (catch-all)
+    &[
+        ("Firefox", "firefox"), ("Chromium", "chromium"), ("GIMP", "gimp"),
+        ("Files (Nautilus)", "nautilus"), ("Text Editor (gedit)", "gedit"),
+        ("Terminal (xterm)", "xterm"), ("Terminal (GNOME)", "gnome-terminal"),
+        ("LibreOffice Writer", "libreoffice --writer"), ("VLC", "vlc"),
+        ("VS Code", "code"),
+    ],
+];
+
+/// First whitespace-separated token of a command line (the binary name).
+fn first_token(cmd: &str) -> &str {
+    cmd.split_whitespace().next().unwrap_or("")
+}
+
+/// Index into LINUX_BUCKETS for a parsed Categories list; last bucket is
+/// the catch-all (Linux Apps) when nothing matches.
+fn bucket_of(cats: &[String]) -> usize {
+    for (i, (_, wanted)) in LINUX_BUCKETS.iter().enumerate() {
+        if wanted.iter().any(|w| cats.iter().any(|c| c == w)) {
+            return i;
+        }
+    }
+    LINUX_BUCKETS.len() - 1
+}
+
+/// Build the "Linux …" groups: scan every installed .desktop launcher into
+/// its category bucket, merge in the curated candidates, and return ONLY
+/// the non-empty groups.
+fn linux_category_groups() -> Vec<GroupDef> {
+    let entries = crate::shortcuts::collect_entries();
+
+    // scanned[bucket] = (name, exec) pairs
+    let mut scanned: Vec<Vec<(String, String)>> = vec![Vec::new(); LINUX_BUCKETS.len()];
+    let mut scanned_tokens: HashSet<String> = HashSet::new();
+    let mut seen_exec: HashSet<String> = HashSet::new();
+    let mut seen_name: HashSet<String> = HashSet::new();
+    for e in &entries {
+        let key_exec = e.exec.to_lowercase();
+        let key_name = e.name.to_lowercase();
+        if seen_exec.contains(&key_exec) || seen_name.contains(&key_name) {
+            continue;
+        }
+        seen_exec.insert(key_exec);
+        seen_name.insert(key_name);
+        scanned_tokens.insert(first_token(&e.exec).to_string());
+        let b = bucket_of(&e.categories);
+        scanned[b].push((e.name.clone(), e.exec.clone()));
+    }
+
+    let mut groups = Vec::new();
+    for (i, (title, _)) in LINUX_BUCKETS.iter().enumerate() {
+        let mut items: Vec<ItemDef> = Vec::new();
+        let mut have: HashSet<String> = HashSet::new();
+
+        // 1. curated candidates — only when the scan did not already bring
+        //    the same binary in (avoids duplicate Firefox entries)
+        for (title_c, cmd) in LINUX_STATIC[i] {
+            let tok = first_token(cmd).to_string();
+            if scanned_tokens.contains(&tok) {
+                continue;
+            }
+            if !command_exists(first_token(cmd)) {
+                continue;
+            }
+            if have.insert(title_c.to_lowercase()) {
+                items.push(ItemDef {
+                    title: title_c,
+                    icon: "linux",
+                    kind: ItemKind::Linux(cmd.to_string()),
+                });
+            }
+        }
+
+        // 2. everything the .desktop scan found for this bucket
+        for (name, exec) in &scanned[i] {
+            if have.insert(name.to_lowercase()) {
+                let title: &'static str =
+                    std::boxed::Box::leak(name.clone().into_boxed_str());
+                let cmd: &'static str =
+                    std::boxed::Box::leak(exec.clone().into_boxed_str());
+                items.push(ItemDef {
+                    title,
+                    icon: "linux",
+                    kind: ItemKind::Linux(cmd.to_string()),
+                });
+            }
+        }
+
+        if !items.is_empty() {
+            groups.push(GroupDef { title, icon: "linux", items });
+        }
+    }
+    groups
 }
 
 /// The v0.3 "Desktop Shortcuts" group = **real `.desktop` files**:
@@ -296,47 +426,9 @@ fn desktop_shortcut_items() -> Vec<ItemDef> {
     v
 }
 
-/// Detected Linux applications brought into a Program Manager group, for
-/// the small "Linux Apps" catch-all bucket.
-fn linux_items() -> Vec<ItemDef> {
-    const CANDIDATES: &[(&str, &str)] = &[
-        ("Firefox", "firefox"),
-        ("Chromium", "chromium"),
-        ("GIMP", "gimp"),
-        ("Files (Nautilus)", "nautilus"),
-        ("Text Editor (gedit)", "gedit"),
-        ("Terminal (xterm)", "xterm"),
-        ("Terminal (GNOME)", "gnome-terminal"),
-        ("LibreOffice Writer", "libreoffice --writer"),
-        ("VLC", "vlc"),
-        ("VS Code", "code"),
-    ];
-    CANDIDATES
-        .iter()
-        .filter(|(_, cmd)| command_exists(cmd.split_whitespace().next().unwrap()))
-        .map(|(title, cmd)| ItemDef {
-            title,
-            icon: "linux",
-            kind: ItemKind::Linux((*cmd).to_string()),
-        })
-        .collect()
-}
-
-/// Build a GroupDef items list from candidates, keeping only those whose
-/// command is actually installed (`which`). This is the mechanism behind
-/// the "Linux Internet" / "Linux Games" / "Linux Programming" /
-/// "Linux Preferences" / "Linux Office" / "Linux Multimedia" groups.
-fn linux_apps_in_category(candidates: &[(&'static str, &'static str)]) -> Vec<ItemDef> {
-    candidates
-        .iter()
-        .filter(|(_, cmd)| command_exists(cmd.split_whitespace().next().unwrap()))
-        .map(|(title, cmd)| ItemDef {
-            title,
-            icon: "linux",
-            kind: ItemKind::Linux((*cmd).to_string()),
-        })
-        .collect()
-}
+// The old hard-coded linux_items()/linux_apps_in_category() helpers were
+// replaced by LINUX_BUCKETS + linux_category_groups() (v0.4.3) — every
+// installed .desktop launcher is scanned and sorted into its group.
 
 fn command_exists(bin: &str) -> bool {
     std::process::Command::new("which")
@@ -353,6 +445,40 @@ pub fn launch_external(cmd: &str) {
         crate::a11y::announce(&format!("Failed to start {}: {}", cmd, e));
         shell_message(&format!("Cannot run {}.\n{}", cmd, e));
     }
+}
+
+/// v0.4.3 (project-owner request): **Ctrl+Tab / Ctrl+Shift+Tab** cycle the
+/// Program Manager GROUP windows — exactly the Windows 3.1 MDI behaviour.
+/// Orca reads the newly focused group's contents on arrival (no extra
+/// announcement — verbosity fix).
+pub fn cycle_groups(backward: bool) {
+    GLOBAL_PM.with(|pm| {
+        let pm = match pm.borrow().as_ref() {
+            Some(pm) => pm.clone(),
+            None => return,
+        };
+        let groups = pm.groups_ui.borrow().clone();
+        if groups.is_empty() {
+            return;
+        }
+        let cur = groups.iter().position(|w| w.focused.get());
+        let n = groups.len();
+        let next = match cur {
+            None => 0,
+            Some(i) => {
+                if backward {
+                    (i + n - 1) % n
+                } else {
+                    (i + 1) % n
+                }
+            }
+        };
+        groups[next].focus_window();
+        // v0.4.3 (Window-Eyes REA evidence, "Window Activated" verbosity
+        // model): announce which group the user just landed on.
+        let t = groups[next].title.text().to_string();
+        crate::a11y::announce(&format!("{} activated", t));
+    });
 }
 
 fn shell_message(text: &str) {
@@ -461,7 +587,8 @@ impl ProgramManager {
                 activate_group_item(&flow2, idx);
             });
         }
-        win.set_content(&flow);
+        let content = wrap_group_scroll(&flow);
+        win.set_content(&content);
         win
     }
 }
@@ -477,7 +604,7 @@ fn build_group_flowbox(g: &GroupDef) -> gtk4::FlowBox {
     flow.set_selection_mode(SelectionMode::Single);
     flow.set_valign(Align::Start);
     flow.set_hexpand(true);
-    crate::a11y::set_label(&flow, &format!("Program items of group {}", g.title));
+    crate::a11y::set_label(&flow, &format!("Group {}", g.title));
     for item in &g.items {
         let child = make_group_item(item);
         flow.insert(&child, -1);
@@ -515,6 +642,18 @@ fn build_group_flowbox(g: &GroupDef) -> gtk4::FlowBox {
     flow
 }
 
+/// v0.4.3: group content scrolls. The "Linux Apps" / "Linux System" /
+/// "Linux Office" groups can hold dozens of items now (the full .desktop
+/// scan); without scrolling the extras were clipped away.
+fn wrap_group_scroll(flow: &gtk4::FlowBox) -> gtk4::ScrolledWindow {
+    let sc = gtk4::ScrolledWindow::new();
+    sc.set_child(Some(flow));
+    sc.set_policy(PolicyType::Automatic, PolicyType::Automatic);
+    sc.set_hexpand(true);
+    sc.set_vexpand(true);
+    sc
+}
+
 fn make_group_item(item: &ItemDef) -> FlowBoxChild {
     let child = FlowBoxChild::new();
     child.add_css_class("item31");
@@ -527,7 +666,11 @@ fn make_group_item(item: &ItemDef) -> FlowBoxChild {
     lbl.set_ellipsize(gtk4::pango::EllipsizeMode::End);
     b.append(&img);
     b.append(&lbl);
-    crate::a11y::set_label(&child, &format!("Program item {}: press Enter or double-click to start", item.title));
+    // v0.4.3 (project-owner request): Orca says ONLY the program name —
+    // the old "press Enter or double-click to start" tail was noise the
+    // user already knows how to act on. The icon stays sighted-only
+    // decoration; the name is carried by the label text itself.
+    crate::a11y::set_label(&child, item.title);
     child.set_child(Some(&b));
     child
 }
@@ -559,7 +702,8 @@ pub fn refresh_desktop_shortcuts_group() {
                         activate_group_item(&flow2, idx);
                     });
                 }
-                win.set_content(&flow);
+                let content = wrap_group_scroll(&flow);
+                win.set_content(&content);
             }
         }
     });
