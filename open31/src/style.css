@@ -306,3 +306,30 @@ popover.menu modelbutton:selected {
 .list31 checkbutton {
   padding: 2px;
 }
+
+/* ---- v0.4.4: Alt+Space system menu (non-focusable items) ---- */
+.sysmenu31 {
+  background-color: #c0c0c0;
+  padding: 2px;
+}
+
+.sysmenuitem31 {
+  background-color: #c0c0c0;
+  color: #000000;
+  font-size: 11px;
+  padding: 3px 18px 3px 10px;
+  border: none;
+  box-shadow: none;
+}
+
+.sysmenuitem31:hover {
+  background-color: #000080;
+  color: #ffffff;
+}
+
+.dark31 .sysmenu31 { background-color: #2a2a2a; }
+.dark31 .sysmenuitem31 { background-color: #2a2a2a; color: #e0e0e0; }
+.dark31 .sysmenuitem31:hover { background-color: #1f6feb; color: #ffffff; }
+.hc31 .sysmenu31 { background-color: #000000; }
+.hc31 .sysmenuitem31 { background-color: #000000; color: #ffff00; }
+.hc31 .sysmenuitem31:hover { background-color: #ffff00; color: #000000; }

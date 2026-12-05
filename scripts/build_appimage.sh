@@ -297,6 +297,25 @@ cat > "$APPDIR/usr/share/metainfo/open31.appdata.xml" <<'APPDATA'
     <binary>open31</binary>
   </provides>
   <releases>
+    <release version="0.4.4" date="2026-12-05">
+      <description>
+        <p>Accessibility round two plus real display settings.
+           Minimize / Maximize / Close are now NOT focusable - the
+           title-bar buttons and the Alt+Space system-menu items are
+           visual-only; the blind user drives the system menu with the
+           Win 3.1 letters (R = Restore, N = Minimize, X = Maximize,
+           C = Close) and Orca announces the menu and the result of
+           every action. Alt+Tab is fixed with a 180 ms repeat gate,
+           minimized windows are skipped, and the groups are out of the
+           window cycle - Ctrl+Tab / Ctrl+Shift+Tab is now the ONLY way
+           to move between the Program Manager groups. Orca reads each
+           program name exactly once. Focus moves to a remaining window
+           after minimize so the screen reader never goes silent.
+           Display settings can now really change the screen
+           resolution: the Desktop Area list is filled from xrandr and
+           Apply runs "xrandr --output &lt;name&gt; --mode &lt;size&gt;".</p>
+      </description>
+    </release>
     <release version="0.4.3" date="2026-12-05">
       <description>
         <p>Orca is now started exactly like the shell command

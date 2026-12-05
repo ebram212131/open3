@@ -119,25 +119,37 @@ impl Win31Window {
         title_label.set_xalign(0.0);
         title_label.set_halign(Align::Start);
         title_label.set_ellipsize(gtk4::pango::EllipsizeMode::End);
-        crate::a11y::set_label(&title_label, &format!("Window title: {}", title));
+        // v0.4.4 (project-owner request, "accessibility better"): the
+        // visible title text is DECORATION — the window root already
+        // carries the title as its AT-SPI name, so Orca read the label
+        // a second time ("Program Manager, Program Manager"). Make the
+        // label presentational: one clean announcement per window.
+        title_label.set_accessible_role(AccessibleRole::Presentation);
 
-        // ---- v0.4.3: Minimize / Maximize buttons get real PNG glyphs too
-        // (the authentic solid triangles). They KEEP their accessible
-        // labels — unlike the control-menu button they stay useful to
-        // screen-reader users who tab to them.
+        // ---- v0.4.3: Minimize / Maximize buttons get real PNG glyphs
+        // (the authentic solid triangles).
+        // v0.4.4 (project-owner request, verbatim: "make minimize,
+        // maximize, close NOT FOCUSABLE"): they are now purely visual /
+        // mouse targets — presentation role, never in the Tab chain,
+        // never announced by Orca. Blind users do everything with
+        // **Alt+Space** (the keyboard system menu below), exactly the
+        // model the owner described: "the icons only for sighted users,
+        // only the Alt+Space shortcut for the blind".
         let minbtn = gtk4::Button::new();
         minbtn.add_css_class("titlebtn");
         let minimg = gtk4::Image::from_file(icon_path("minbtn"));
         minimg.set_pixel_size(12);
         minbtn.set_child(Some(&minimg));
-        crate::a11y::set_label(&minbtn, &format!("Minimize {}", title));
+        minbtn.set_accessible_role(AccessibleRole::Presentation);
+        minbtn.set_can_focus(false);
 
         let maxbtn = gtk4::Button::new();
         maxbtn.add_css_class("titlebtn");
         let maximg = gtk4::Image::from_file(icon_path("maxbtn"));
         maximg.set_pixel_size(12);
         maxbtn.set_child(Some(&maximg));
-        crate::a11y::set_label(&maxbtn, &format!("Maximize {}", title));
+        maxbtn.set_accessible_role(AccessibleRole::Presentation);
+        maxbtn.set_can_focus(false);
 
         titlebar.append(&sysmenu);
         titlebar.append(&title_label);
@@ -275,6 +287,25 @@ impl Win31Window {
             Some(l) if !l.is_empty() => l,
             _ => return,
         };
+        // v0.4.4 (project-owner request): Alt+Tab switches WINDOWS only —
+        // program windows and Task-List-reachable tasks. The Program
+        // Manager GROUP windows are NOT in this cycle any more: the ONLY
+        // way to move between groups is **Ctrl+Tab** / Ctrl+Shift+Tab
+        // (progman::cycle_groups). Minimized windows are skipped (they
+        // would silently swallow the switch); Alt+Tab to a minimized
+        // task is still possible from the Ctrl+Esc Task List, which
+        // restores it.
+        let groups = crate::progman::group_roots();
+        let list: Vec<Rc<Win31Window>> = list
+            .into_iter()
+            .filter(|w| !groups.contains(&w.root) && !w.minimized.get())
+            .collect();
+        if list.is_empty() {
+            // v0.4.4: never leave the blind user in silence — say WHY
+            // nothing switched.
+            crate::a11y::announce("No other windows. Only the Program Manager groups are open; press Ctrl+Tab to move between groups.");
+            return;
+        }
         // currently focused window (last raised)
         let cur = list.iter().position(|w| w.focused.get());
         let n = list.len();
@@ -484,6 +515,23 @@ impl Win31Window {
         }
         self.minimized.set(true);
         self.root.set_visible(false);
+        // v0.4.4 (project-owner bug report: "everything has bugs"): when
+        // the minimized window owned keyboard focus, focus used to die on
+        // the invisible window — Orca went silent and Tab did nothing.
+        // Hand focus to the most recently opened remaining window (a
+        // group window if that is all there is) BEFORE touching the icon.
+        if self.focused.get() {
+            self.focused.set(false);
+            if let Some(list) = window_list() {
+                if let Some(next) = list
+                    .iter()
+                    .rev()
+                    .find(|w| !w.minimized.get() && w.root != self.root)
+                {
+                    next.focus_window();
+                }
+            }
+        }
         let iconbox = gtk4::Box::new(Orientation::Vertical, 2);
         let img = gtk4::Image::from_file(icon_path(&self.icon_name.borrow()));
         img.set_pixel_size(32);
@@ -539,64 +587,136 @@ impl Win31Window {
         self.root.set_size_request(wpx, hpx);
     }
 
+    /// v0.4.3 (project-owner request): Alt+Space opens the classic
+    /// Windows 3.1 system menu of THIS window — Restore / Minimize /
+    /// Maximize / Close.
+    ///
+    /// v0.4.4 rewrite (project-owner request, verbatim: "make Minimize /
+    /// Maximize / Close NOT FOCUSABLE"): the old PopoverMenu made every
+    /// menu item a focusable modelbutton, so the popover grabbed the
+    /// focus chain and Orca started reading menu widgets instead of the
+    /// user's work. The menu is now a plain popover of **non-focusable**
+    /// buttons — mouse users click; the blind user drives it with the
+    /// authentic Win 3.1 system-menu LETTERS (the underlined keys of the
+    /// real Control menu): **R**=Restore, **N**=Minimize (uNdline),
+    /// **X**=Maximize, **C**=Close, Escape closes. On open we announce
+    /// the menu once (Window-Eyes "Menu Mode" model: read the menu, wait
+    /// for the letter) and after every action we announce the RESULT —
+    /// so Orca never falls silent and no focus is ever trapped.
     pub fn open_sysmenu(self: &Rc<Self>, rel: &gtk4::Button) {
-        let menu = gio::Menu::new();
-        menu.append(Some("Restore"), Some("win31.restore"));
-        menu.append(Some("Minimize"), Some("win31.minimize"));
-        menu.append(Some("Maximize"), Some("win31.maximize"));
-        menu.append(Some("Close"), Some("win31.close"));
-        let pop = PopoverMenu::from_model(Some(&menu));
+        let pop = Popover::new();
         pop.set_has_arrow(false);
+        pop.set_autohide(true);
+        let boxv = gtk4::Box::new(Orientation::Vertical, 0);
+        boxv.add_css_class("sysmenu31");
+
+        let mk_item = |text: &str| -> gtk4::Button {
+            let b = gtk4::Button::with_label(text);
+            b.add_css_class("sysmenuitem31");
+            // the whole point of v0.4.4: clickable but NEVER focusable —
+            // the Tab chain and Orca's focus tracker must not see it.
+            b.set_can_focus(false);
+            b.set_focusable(false);
+            b
+        };
+        let b_restore = mk_item("Restore   (R)");
+        let b_min = mk_item("Minimize   (N)");
+        let b_max = mk_item("Maximize   (X)");
+        let b_close = mk_item("Close   (C)");
+        for b in [&b_restore, &b_min, &b_max, &b_close] {
+            boxv.append(b);
+        }
+        pop.set_child(Some(&boxv));
+
+        // ---- actions (shared by clicks and letter keys) ----
+        {
+            let w = self.clone();
+            let pop2 = pop.clone();
+            b_restore.connect_clicked(move |_| {
+                pop2.popdown();
+                w.restore();
+            });
+        }
+        {
+            let w = self.clone();
+            let pop2 = pop.clone();
+            b_min.connect_clicked(move |_| {
+                pop2.popdown();
+                w.minimize();
+            });
+        }
+        {
+            let w = self.clone();
+            let pop2 = pop.clone();
+            b_max.connect_clicked(move |_| {
+                pop2.popdown();
+                w.toggle_maximize();
+            });
+        }
+        {
+            let w = self.clone();
+            let pop2 = pop.clone();
+            b_close.connect_clicked(move |_| {
+                pop2.popdown();
+                w.close();
+            });
+        }
+
+        // ---- letter shortcuts (Win 3.1 system menu mnemonics) ----
+        {
+            let pop2 = pop.clone();
+            let br = b_restore.clone();
+            let bn = b_min.clone();
+            let bx = b_max.clone();
+            let bc = b_close.clone();
+            let key = EventControllerKey::new();
+            key.set_propagation_phase(PropagationPhase::Capture);
+            key.connect_key_pressed(move |_, key, _code, _mod| {
+                let name = key
+                    .name()
+                    .map(|n| n.to_ascii_lowercase())
+                    .unwrap_or_default();
+                match name.as_str() {
+                    "r" => {
+                        pop2.popdown();
+                        br.emit_clicked();
+                        glib::Propagation::Stop
+                    }
+                    "n" | "m" => {
+                        pop2.popdown();
+                        bn.emit_clicked();
+                        glib::Propagation::Stop
+                    }
+                    "x" => {
+                        pop2.popdown();
+                        bx.emit_clicked();
+                        glib::Propagation::Stop
+                    }
+                    "c" => {
+                        pop2.popdown();
+                        bc.emit_clicked();
+                        glib::Propagation::Stop
+                    }
+                    "escape" => {
+                        pop2.popdown();
+                        glib::Propagation::Stop
+                    }
+                    _ => glib::Propagation::Proceed,
+                }
+            });
+            pop.add_controller(key);
+        }
+
         let rect = gtk4::gdk::Rectangle::new(0, 0, 1, 1);
         pop.set_pointing_to(Some(&rect));
         pop.set_parent(rel);
         pop.popup();
-
-        let group = gio::SimpleActionGroup::new();
-
-        {
-            let w = self.clone();
-            let pop2 = pop.clone();
-            let act = gio::SimpleAction::new("restore", None);
-            act.connect_activate(move |_, _| {
-                w.restore();
-                pop2.popdown();
-            });
-            group.add_action(&act);
-        }
-        {
-            let w = self.clone();
-            let pop2 = pop.clone();
-            let act = gio::SimpleAction::new("minimize", None);
-            act.connect_activate(move |_, _| {
-                w.minimize();
-                pop2.popdown();
-            });
-            group.add_action(&act);
-        }
-        {
-            let w = self.clone();
-            let pop2 = pop.clone();
-            let act = gio::SimpleAction::new("maximize", None);
-            act.connect_activate(move |_, _| {
-                w.toggle_maximize();
-                pop2.popdown();
-            });
-            group.add_action(&act);
-        }
-        {
-            let w = self.clone();
-            let pop2 = pop.clone();
-            let act = gio::SimpleAction::new("close", None);
-            act.connect_activate(move |_, _| {
-                pop2.popdown();
-                w.close();
-            });
-            group.add_action(&act);
-        }
-
-        pop.insert_action_group("win31", Some(&group));
         pop.connect_closed(move |p| p.unparent());
+        // Window-Eyes menu mode: when the menu opens, SAY it (once) and
+        // tell the user the letters — no focusable widgets needed.
+        crate::a11y::announce(
+            "System menu: Restore R, Minimize N, Maximize X, Close C. Press the letter or Escape.",
+        );
     }
 }
 

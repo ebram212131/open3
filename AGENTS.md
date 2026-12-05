@@ -11,21 +11,21 @@ included or distributed** — only observable facts and extracted UI
 assets (icons, sounds) from the retail disks, used as permitted by the
 project owner for personal study.
 
-**Current version: v0.4.3** — Accessibility release for blind users: every
-program window is a real AT-SPI dialog announced by Orca, opening a
-program moves keyboard focus into it, **Alt+Tab** cycles windows (WM
-key-grab in the Open31 session + in-shell fallback) and **Ctrl+Esc**
-opens the authentic Windows 3.1 Task List. Still ships the v0.3
-features: Desktop Shortcuts group powered by real `.desktop` files,
-File→New… creates `.desktop` files, Run dialog + File Manager offer
-**Run with NVIDIA GPU** (only when `nvidia-smi` exists), the AppImage
-embeds the official **FUSE 3 runtime** (type2-runtime `continuous`,
-static libfuse 3.15.0), and the installer handles
-install/uninstall/update with an automatic user-mode fallback. The
-v0.4.1/v0.4.2 refinements (verbosity policy, Ctrl cuts speech, tray
-buttons, no speech-dispatcher, the built-in WM stays) live in §9.1/§9.2;
-since v0.4.2 the GitHub release also ships a one-file offline bundle
-(current release: `Open31-v0.4.3-bundle-x86_64.zip`: AppImage +
+**Current version: v0.4.4** — Accessibility round two + real display
+settings: Minimize / Maximize / Close are **not focusable** any more
+(title-bar buttons AND the Alt+Space system-menu items are visual-only;
+blind users drive the system menu with the Win 3.1 letters R / N / X / C
+and Orca announces the menu and every result), **Alt+Tab is fixed** with
+a 180 ms repeat gate + minimized windows skipped, and the group windows
+are out of the window cycle — **Ctrl+Tab / Ctrl+Shift+Tab is the ONLY
+way to move between groups**. Orca reads each program name exactly once
+and focus moves to a remaining window after minimize. The Display panel
+now **really changes the screen resolution** (`xrandr --output … --mode
+…`). Still ships everything from v0.4.3 (Alt+F4 → Exit Windows,
+`orca --replace &` start, LINUX-prefixed groups from a full `.desktop`
+scan, no empty groups, no emoji), v0.3 (Desktop Shortcuts group, File→New…,
+Run with NVIDIA GPU), the FUSE 3 AppImage runtime and the offline bundle
+(current release: `Open31-v0.4.4-bundle-x86_64.zip`: AppImage +
 install.sh + uninstall.sh + update.sh + session entry + icon + Persian
 README).
 ---
@@ -644,13 +644,64 @@ Keyboard cheat sheet (v0.4):
 | Enter (on a program icon)  | open the program (double-click too)           |
 | Ctrl                       | cut off screen-reader speech (v0.4.2)         |
 | Ctrl+C / X / V             | "copied / cut / pasted from clipboard" labels (v0.4.3, Window-Eyes Key Label Dictionary) |
-| Alt+Space                  | system menu of the active window (v0.4.3)     |
+| Alt+Space                  | system menu of the active window (v0.4.3; since v0.4.4 non-focusable — blind users press the letters R / N / X / C) |
 | Alt+F4                     | close active window; Exit Windows dialog on Program Manager (v0.4.3) |
-| Alt+Tab (± Shift)          | cycle open windows, announces "<title> activated" (reverse with Shift) |
-| Ctrl+Tab (± Shift)         | cycle Program Manager group windows (v0.4.3)  |
+| Alt+Tab (± Shift)          | cycle PROGRAM windows, announces "<title> activated" (v0.4.4: repeat gate + groups excluded + minimized skipped) |
+| Ctrl+Tab (± Shift)         | cycle Program Manager group windows — since v0.4.4 the ONLY way to move between groups |
 | Ctrl+Esc                   | Windows 3.1 Task List                         |
 | Win+Space                  | cycle keyboard layouts (announced)            |
 | Win+Alt+S                  | toggle Orca screen reader                     |
+
+### 9.4 v0.4.4 — non-focusable window controls, Alt+Tab fixed, Ctrl+Tab is the only group path, real resolution change
+
+Project-owner requests (translated from the Persian message):
+
+* **"Make Minimize / Maximize / Close NOT focusable."** The title-bar
+  Minimize/Maximize buttons and every item of the Alt+Space system menu
+  now have the `presentation` AT-SPI role and `can_focus == false`: they
+  are clickable by mouse, but Tab never lands on them and Orca never
+  announces them. The blind user's path is the keyboard menu — Alt+Space
+  opens it, the Win 3.1 Control-menu letters act:
+  **R** = Restore, **N** = Minimize, **X** = Maximize, **C** = Close,
+  Escape closes the menu. On open Orca says the menu once ("System menu:
+  Restore R, Minimize N, Maximize X, Close C…") and every action is
+  announced by its RESULT ("X minimized", "X restored", …) — the
+  Window-Eyes Menu-Mode model (read the menu, wait for the letter) with
+  no focusable widgets to trap the focus chain.
+* **Alt+Tab bug fixed.** The WM thread used to fire a full window switch
+  on EVERY Alt+Tab KeyPress — with XKB detectable auto-repeat that meant
+  ~30 switches/second while held, so one tap landed on a random window.
+  The WM now gates Alt+Tab and Alt+F4 at **180 ms** (a hold cycles ~5
+  windows/s like the real Win 3.1 switcher, a tap switches exactly once),
+  minimized windows are skipped (they silently swallowed switches), and
+  Alt+Tab with nothing else open announces WHY ("No other windows…")
+  instead of staying silent.
+* **Ctrl+Tab is the ONLY way to move between groups.** The group windows
+  are removed from the Alt+Tab window cycle (`progman::group_roots()`
+  filter in `Win31Window::cycle_windows`): Alt+Tab = program windows,
+  **Ctrl+Tab / Ctrl+Shift+Tab = group windows** (announced per group).
+  The two cycles can no longer fight each other.
+* **Orca reads each program name EXACTLY ONCE.** The FlowBox item's
+  icon and visible label are `presentation` widgets now — the
+  FlowBoxChild's accessible label (the program name) is the only thing
+  AT-SPI sees. Same treatment for the window title text (the window
+  root already carries the title as its accessible name).
+* **Focus never dies after Minimize.** The minimized window hands
+  keyboard focus to the most recently opened remaining window before it
+  hides, so Orca keeps talking and Tab keeps working.
+* **Display Settings really changes the resolution** (owner: "یک کاری
+  کن رزولوشن را بتونیم تغییر بدیم"). The Desktop Area list is parsed
+  from `xrandr --query` (per-output mode list, current mode
+  preselected, deduplicated per size with the highest refresh rate)
+  and Apply runs `xrandr --output <name> --mode <WxH> [--rate <rr>]`,
+  announcing success or the xrandr error. UI scaling + colour scheme
+  unchanged. On Wayland / without xrandr the panel degrades to the
+  read-only info note.
+* The LINUX-prefixed group titles are now UPPERCASE
+  (LINUX INTERNET, LINUX GAMES, LINUX PROGRAMMING, LINUX OFFICE,
+  LINUX MULTIMEDIA, LINUX EDUCATION, LINUX SCIENCE, LINUX PREFERENCES,
+  LINUX SYSTEM, LINUX APPS) — matching the owner's "LINUX GAMES"
+  example; empty groups still are not created.
 
 ---
 

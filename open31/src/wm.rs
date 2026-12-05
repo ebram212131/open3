@@ -38,6 +38,7 @@
 //! session: shell + WM + apps.
 
 use std::collections::HashSet;
+use std::time::{Duration, Instant};
 
 use gtk4::glib;
 use x11rb::connection::Connection as _;
@@ -236,6 +237,16 @@ fn run_inner() -> Result<(), String> {
     // v0.4: creation order of managed clients (stable Alt+Tab cycle order).
     let mut order: Vec<Window> = Vec::new();
     let mut active: Window = NONE;
+    // v0.4.4 Alt+Tab bug fix (project owner: "Alt+Tab has bugs"): with XKB
+    // detectable auto-repeat the X server sends a KeyPress every ~30 ms
+    // while Alt+Tab is held, and each one used to fire a full window
+    // switch — one tap landed on a RANDOM window 20 steps away and Orca
+    // spammed "… activated". The 180 ms gate turns a hold into a smooth
+    // ~5 switches/second cycle (like the real Win 3.1 switcher) and a
+    // tap into exactly ONE switch. The same gate protects Alt+F4 from
+    // opening repeated Exit Windows dialogs while held.
+    let mut last_tab = Instant::now() - Duration::from_secs(1);
+    let mut last_f4 = last_tab;
     loop {
         let event = match conn.wait_for_event() {
             Ok(e) => e,
@@ -258,7 +269,8 @@ fn run_inner() -> Result<(), String> {
                 let shift = ev.state.contains(xproto::KeyButMask::SHIFT);
                 if alt {
                     if let Some(kc) = tab_keycode {
-                        if ev.detail == kc {
+                        if ev.detail == kc && last_tab.elapsed() >= Duration::from_millis(180) {
+                            last_tab = Instant::now();
                             handle_alt_tab(
                                 &conn,
                                 root,
@@ -270,7 +282,8 @@ fn run_inner() -> Result<(), String> {
                         }
                     }
                     if let Some(kc) = f4_keycode {
-                        if ev.detail == kc {
+                        if ev.detail == kc && last_f4.elapsed() >= Duration::from_millis(180) {
+                            last_f4 = Instant::now();
                             handle_alt_f4(&conn, root, &atoms, active);
                         }
                     }

@@ -148,23 +148,23 @@ pub fn groups() -> Vec<GroupDef> {
 // are not empty).
 const LINUX_BUCKETS: &[(&str, &[&str])] = &[
     (
-        "Linux Internet",
+        "LINUX INTERNET",
         &[
             "network", "webbrowser", "email", "instantmessaging", "chat",
             "ircclient", "filetransfer", "p2p", "news", "hamradio",
             "x-remote-access",
         ],
     ),
-    ("Linux Games", &["game"]),
+    ("LINUX GAMES", &["game"]),
     (
-        "Linux Programming",
+        "LINUX PROGRAMMING",
         &[
             "development", "programming", "ide", "debugger",
             "revisioncontrol", "webdevelopment", "guidesigner",
         ],
     ),
     (
-        "Linux Office",
+        "LINUX OFFICE",
         &[
             "office", "wordprocessor", "wordprocessing", "spreadsheet",
             "presentation", "projectmanagement", "database", "finance",
@@ -172,25 +172,25 @@ const LINUX_BUCKETS: &[(&str, &[&str])] = &[
         ],
     ),
     (
-        "Linux Multimedia",
+        "LINUX MULTIMEDIA",
         &[
             "audiovideo", "audio", "video", "music", "graphics", "scanning",
             "tv", "audiovideoediting", "player", "recorder", "discburning",
             "midi", "mixer", "sequencer", "tuner", "videocapture",
         ],
     ),
-    ("Linux Education", &["education"]),
-    ("Linux Science", &["science"]),
-    ("Linux Preferences", &["settings", "hardwaresettings"]),
+    ("LINUX EDUCATION", &["education"]),
+    ("LINUX SCIENCE", &["science"]),
+    ("LINUX PREFERENCES", &["settings", "hardwaresettings"]),
     (
-        "Linux System",
+        "LINUX SYSTEM",
         &[
             "system", "filesystem", "monitor", "packagemanager", "security",
             "emulator",
         ],
     ),
     // catch-all: Utility and every unrecognised category
-    ("Linux Apps", &[]),
+    ("LINUX APPS", &[]),
 ];
 
 /// Built-in curated candidates per bucket. Each tuple is (title, command).
@@ -487,6 +487,26 @@ fn shell_message(text: &str) {
     }
 }
 
+/// v0.4.4 (project-owner request: "the ONLY way to move between groups
+/// must be Ctrl+Tab"): the root widgets of the group windows. Alt+Tab
+/// (shell::Win31Window::cycle_windows) filters these OUT — group windows
+/// are no longer part of the window cycle, so the two navigation systems
+/// can never fight each other: **Ctrl+Tab = groups, Alt+Tab = windows**.
+pub fn group_roots() -> Vec<gtk4::Box> {
+    GLOBAL_PM.with(|pm| {
+        pm.borrow()
+            .as_ref()
+            .map(|p| {
+                p.groups_ui
+                    .borrow()
+                    .iter()
+                    .map(|w| w.root.clone())
+                    .collect()
+            })
+            .unwrap_or_default()
+    })
+}
+
 pub struct ProgramManager {
     pub desktop: gtk4::Fixed,
     pub groups_ui: RefCell<Vec<Rc<Win31Window>>>,
@@ -664,6 +684,14 @@ fn make_group_item(item: &ItemDef) -> FlowBoxChild {
     lbl.add_css_class("iconlabel31");
     lbl.set_justify(Justification::Center);
     lbl.set_ellipsize(gtk4::pango::EllipsizeMode::End);
+    // v0.4.4 (project-owner request, "accessibility better"): the icon
+    // is sighted-only decoration and the visible label repeats the name
+    // the child already carries — both were READABLE, so Orca said the
+    // program name twice ("Firefox, Firefox"). Presentation role makes
+    // them invisible to AT: the FlowBoxChild below announces the name
+    // EXACTLY ONCE. Icons for the sighted, the name for Orca.
+    img.set_accessible_role(AccessibleRole::Presentation);
+    lbl.set_accessible_role(AccessibleRole::Presentation);
     b.append(&img);
     b.append(&lbl);
     // v0.4.3 (project-owner request): Orca says ONLY the program name —
