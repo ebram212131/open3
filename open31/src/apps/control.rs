@@ -72,7 +72,7 @@ pub fn open(fixed: &gtk4::Fixed, title: &str) -> Rc<crate::shell::Win31Window> {
 
     snd.connect_toggled(move |b| {
         crate::settings::with_mut(|st| st.sounds = b.is_active());
-        crate::a11y::announce(&format!("System sounds {}", if b.is_active() { "enabled" } else { "disabled" }));
+        // no announce: Orca reads the check-box state; the DING below is the audible confirmation
         if b.is_active() {
             crate::audio::play(crate::audio::DING);
         }

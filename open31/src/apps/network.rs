@@ -445,7 +445,8 @@ fn active_con_name() -> Option<String> {
 }
 
 fn trigger_connect(ssid: &str, pwd: &str, status: &gtk4::Label) {
-    crate::a11y::announce(&format!("Connecting to Wi-Fi {}", ssid));
+    // no "Connecting…" announce: the result below is what matters; the
+    // status label text is read by Orca when focused (verbosity fix)
     status.set_text(&format!("Connecting to {}…", ssid));
     let ssid_c = ssid.to_string();
     let pwd_c = pwd.to_string();

@@ -150,9 +150,9 @@ fn main() {
         app.add_action(&act_net);
         let act_wifi_c = gio::SimpleAction::new("wifi-connect", None);
         act_wifi_c.connect_activate(|_, _| {
-            // Reuse the Network panel as the Wi-Fi picker.
+            // Reuse the Network panel as the Wi-Fi picker. No extra speech:
+            // the panel opens, gets focus and Orca reads it (verbosity fix).
             let _ = apps::launch(apps::App::NetworkSettings, "Network");
-            a11y::announce("Open the Wi-Fi list in the Network panel and click Connect");
         });
         app.add_action(&act_wifi_c);
         let act_wifi_d = gio::SimpleAction::new("wifi-disconnect", None);
@@ -200,7 +200,7 @@ fn main() {
 
         let act_arrange = gio::SimpleAction::new("arrange-icons", None);
         act_arrange.connect_activate(|_, _| {
-            a11y::announce("Arranging program item icons");
+            // icon arrangement is automatic; nothing to announce (verbosity fix)
         });
         app.add_action(&act_arrange);
 
@@ -222,7 +222,8 @@ fn main() {
                         "save-on-exit" => s.save_on_exit = on,
                         _ => {}
                     });
-                    a11y::announce(&format!("Option {}", if on { "checked" } else { "unchecked" }));
+                    // no announce: Orca reads the check-box state of the
+                    // menu item itself (verbosity fix)
                 }
             });
             app.add_action(&act);
@@ -256,6 +257,16 @@ fn main() {
             let keys = EventControllerKey::new();
             keys.set_propagation_phase(PropagationPhase::Capture);
             keys.connect_key_pressed(move |_, key, _code, mod_| {
+                // v0.4.2 (project-owner request): the Ctrl key cuts off
+                // speech. Orca stops the current utterance on any key
+                // press; here we also flush the live region and drop the
+                // stale follow-up announcement. The key is NEVER consumed
+                // so Ctrl+C / Ctrl+X / Ctrl+Esc keep working.
+                if mod_.contains(gtk4::gdk::ModifierType::CONTROL_MASK)
+                    || key.name().map(|n| n.starts_with("Control")).unwrap_or(false)
+                {
+                    a11y::interrupt();
+                }
                 match key.name().as_deref() {
                     Some("Tab") if mod_.contains(gtk4::gdk::ModifierType::ALT_MASK) => {
                         let back = mod_.contains(gtk4::gdk::ModifierType::SHIFT_MASK);
@@ -286,10 +297,9 @@ fn main() {
         // ---- startup sound (CHIMES per Win 3.1 event map) ----
         glib::timeout_add_local_once(std::time::Duration::from_millis(400), move || {
             audio::play(audio::STARTUP);
+            // short one-time orientation message (verbosity fix)
             a11y::announce(
-                "Open31 desktop started. Use arrow keys and Tab to move between \
-                 program groups and icons; Enter opens the selected program; \
-                 Alt+Tab or Ctrl+Esc reaches any open window.",
+                "Open31 ready. Tab navigates, Enter opens, Ctrl stops speech, Ctrl+Esc lists windows.",
             );
         });
 
@@ -353,7 +363,7 @@ fn run_dialog() {
             &nvidia_cb,
             "Run with NVIDIA GPU using PRIME render offload",
         );
-        crate::a11y::announce("NVIDIA GPU detected; Run with NVIDIA available");
+        // no announce: Orca reads the check-box when it gets focus
         boxv.append(&nvidia_cb);
     }
     content.set_margin_top(10);
@@ -560,11 +570,11 @@ fn about_dialog() {
             DialogFlags::MODAL,
             MessageType::Info,
             ButtonsType::Ok,
-            "Open31 0.4.0\n\nA Windows 3.1-style desktop for Linux, built from real\nreverse engineering of the Windows 3.11 retail binaries\n(PROGMAN.EXE, WINFILE.EXE, KRNL386.EXE, CARDFILE.EXE,\nWRITE.EXE) using REA, rizin and Ghidra.\n\nRust + GTK4 (gtk4-rs) - sounds and icons extracted\nfrom the original floppy images.\n\nNew in 0.4: accessibility for blind users - program\nwindows are real AT-SPI dialogs announced by Orca,\nopening a program moves focus into its window,\nAlt+Tab cycles windows (WM grab + in-shell fallback),\nnew Windows 3.1 Task List on Ctrl+Esc (Switch To /\nEnd Task / Cascade / Tile), startup focus on the first\nprogram icon, Orca --replace + NO_AT_BRIDGE fix.\n\nNew in 0.3: Desktop Shortcuts group shows the .desktop\nfiles of GNOME/KDE/MATE and friends, new shortcuts are\nsaved as real .desktop files (File - New...), Run dialog\nand File Manager gain Run with NVIDIA GPU (when nvidia-smi\nis present), FUSE 3 AppImage packaging, installer with\ninstall/uninstall/update and automatic user fallback.\n\nNew in 0.2: Display/Keyboard/Mouse/Network panels,\nCardfile (.CRD) + Write (.WRI) ports, system tray\nwith network status, Win+Space layout announcement,\nfile associations + Open With, Linux program groups\n(Internet / Games / Programming / Preferences / Office /\nMultimedia), Desktop Shortcuts group, Log Off menu.",
+            "Open31 0.4.2\n\nA Windows 3.1-style desktop for Linux, built from real\nreverse engineering of the Windows 3.11 retail binaries\n(PROGMAN.EXE, WINFILE.EXE, KRNL386.EXE, CARDFILE.EXE,\nWRITE.EXE) using REA, rizin and Ghidra.\n\nRust + GTK4 (gtk4-rs) - sounds and icons extracted\nfrom the original floppy images.\n\nNew in 0.4.2: the Ctrl key cuts off speech (project\nowner request) - press Ctrl any time to stop the\nscreen reader; screen-reader verbosity fix (Orca\nreads focused widgets, forced announcements cut to\nonly meaningful events); tray items are real buttons\nwith live AT-SPI state; focus moves to a remaining\nwindow when one closes; AppImage is built with the\nappimagetool continuous release. The built-in EWMH\nwindow manager stays - no external WM and no\nspeech-dispatcher dependency.\n\nNew in 0.4: accessibility for blind users - program\nwindows are real AT-SPI dialogs announced by Orca,\nopening a program moves focus into its window,\nAlt+Tab cycles windows (WM grab + in-shell fallback),\nnew Windows 3.1 Task List on Ctrl+Esc (Switch To /\nEnd Task / Cascade / Tile), startup focus on the first\nprogram icon, Orca --replace + NO_AT_BRIDGE fix.\n\nNew in 0.3: Desktop Shortcuts group shows the .desktop\nfiles of GNOME/KDE/MATE and friends, new shortcuts are\nsaved as real .desktop files (File - New...), Run dialog\nand File Manager gain Run with NVIDIA GPU (when nvidia-smi\nis present), FUSE 3 AppImage packaging, installer with\ninstall/uninstall/update and automatic user fallback.\n\nNew in 0.2: Display/Keyboard/Mouse/Network panels,\nCardfile (.CRD) + Write (.WRI) ports, system tray\nwith network status, Win+Space layout announcement,\nfile associations + Open With, Linux program groups\n(Internet / Games / Programming / Preferences / Office /\nMultimedia), Desktop Shortcuts group, Log Off menu.",
         );
         dlg.set_title(Some("About Open31"));
         dlg.connect_response(|d, _r| d.destroy());
         dlg.show();
-        a11y::announce("About Open31. A Windows 3.1 style desktop for Linux built from reverse engineering.");
+        // no announce: Orca reads the About dialog text (verbosity fix)
     }
 }

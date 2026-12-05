@@ -183,7 +183,8 @@ impl Win31Window {
     }
 
     /// Bring this window to front, restore it if minimized, move keyboard
-    /// focus inside and announce the switch to the screen reader.
+    /// focus inside. No forced speech: Orca reads the newly focused widget
+    /// (and the window title label in its ancestor chain) on focus change.
     pub fn focus_window(self: &Rc<Self>) {
         if self.minimized.get() {
             self.restore();
@@ -191,7 +192,6 @@ impl Win31Window {
             self.raise();
         }
         self.focus_first();
-        crate::a11y::announce(&format!("Switched to {}", self.title.text()));
     }
 
     /// v0.4 Alt+Tab inside the shell: cycle the MDI child windows.
@@ -261,17 +261,10 @@ impl Win31Window {
         content.set_margin_end(10);
         content.append(&sc);
 
-        // announce every row as it is focused so Orca reads the window list
-        lb.connect_row_selected(move |_lb, row| {
-            if let Some(r) = row {
-                if let Some(l) = r.child().and_then(|c| c.downcast::<gtk4::Label>().ok()) {
-                    crate::a11y::announce(&format!("Task: {}", l.text()));
-                }
-            }
-        });
+        // no per-row announce: Orca reads ListBox rows on selection change
+        // (verbosity fix — every arrow key used to speak twice)
 
         let d2 = dlg.clone();
-        let l2 = lb.clone();
         let list2 = list.clone();
         lb.connect_row_activated(move |_lb, row| {
             let idx = row.index().max(0) as usize;
@@ -364,6 +357,7 @@ impl Win31Window {
     }
 
     pub fn close(self: &Rc<Self>) {
+        let was_focused = self.focused.get();
         if let Some(f) = self.on_close.borrow().as_ref() {
             f();
         }
@@ -372,6 +366,15 @@ impl Win31Window {
             self.fixed.remove(&iconw);
         }
         unregister(self);
+        // a11y: when the focused window closes, hand keyboard focus to a
+        // remaining window so the screen reader never goes silent.
+        if was_focused {
+            if let Some(list) = window_list() {
+                if let Some(last) = list.last() {
+                    last.focus_window();
+                }
+            }
+        }
     }
 
     pub fn minimize(self: &Rc<Self>) {

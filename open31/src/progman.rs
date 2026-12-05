@@ -632,11 +632,8 @@ pub fn new_item_dialog() {
             } else {
                 match crate::shortcuts::create_desktop_file(&n3.text(), &c3.text()) {
                     Ok(path) => {
-                        crate::a11y::announce(&format!(
-                            "Shortcut {} created as {}",
-                            n3.text(),
-                            path.display()
-                        ));
+                        println!("[open31] shortcut written: {}", path.display());
+                        crate::a11y::announce(&format!("Shortcut {} created", n3.text()));
                         refresh_desktop_shortcuts_group();
                     }
                     Err(e) => {
@@ -659,7 +656,8 @@ fn activate_group_item(flow: &FlowBox, idx: i32) {
                 it = w.next_sibling();
                 if let Some(lbl) = w.downcast_ref::<gtk4::Label>() {
                     let t = lbl.text().to_string();
-                    crate::a11y::announce(&format!("Starting {}", t));
+                    // no announce here: built-in apps open a window and move
+                    // focus into it; Orca reads the new window directly
                     for g in groups() {
                         for item in g.items {
                             if item.title == t {

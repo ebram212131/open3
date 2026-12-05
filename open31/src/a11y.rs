@@ -4,11 +4,14 @@
 use gtk4::prelude::*;
 use gtk4::prelude::AccessibleExtManual;
 use gtk4::AccessibleRole;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::process::Child;
 
 thread_local! {
     static STATE: RefCell<A11yState> = RefCell::new(A11yState::default());
+    /// v0.4.2: set by the Ctrl key (speech interrupt). The next announce()
+    /// — the tail of a queue that was already speaking — is dropped.
+    static INTERRUPTED: Cell<bool> = Cell::new(false);
 }
 
 struct A11yState {
@@ -131,7 +134,29 @@ pub fn apply_saved() {
     }
 }
 
+/// v0.4.2 (project-owner request): the Ctrl key cuts off speech.
+///
+/// Orca itself stops the current utterance on any key press; this clears
+/// the live region text (so nothing queued at AT-SPI is left to read) and
+/// arms a one-shot suppression so the stale follow-up announcement is
+/// dropped as well. Bound to every Ctrl-modified key press at the window
+/// level — the key is never consumed, Ctrl+C / Ctrl+X still work.
+pub fn interrupt() {
+    INTERRUPTED.with(|c| c.set(true));
+    STATE.with(|s| {
+        if let Some(l) = &s.borrow().announce {
+            l.set_text("");
+        }
+    });
+    println!("[open31-a11y] speech interrupted (Ctrl)");
+}
+
 pub fn announce(text: &str) {
+    // Ctrl was just pressed: drop the stale follow-up announcement
+    if INTERRUPTED.with(|c| c.replace(false)) {
+        println!("[open31-a11y] dropped after Ctrl interrupt: {text}");
+        return;
+    }
     STATE.with(|s| {
         if let Some(l) = &s.borrow().announce {
             l.set_text(text);

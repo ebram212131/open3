@@ -517,10 +517,60 @@ there was no way to reach it. What changed (all verified in the source):
   double-click to start", minimized windows announce "click to
   restore", and so on.
 - A hidden `Label` with role `Alert` is the live region for spoken
-  announcements (`a11y::announce(text)`): startup instructions, window
-  opened/switched/minimized/restored, keyboard layout changes, sound
-  toggles, connect/disconnect, file-open, task list usage, all
-  announce.
+  announcements (`a11y::announce(text)`).
+
+### 9.1 v0.4.1 — the verbosity fix (project-owner decision)
+
+After using v0.4 the owner reported **"پرگوییش زیاده"** — the screen
+reader talked far too much. Root cause: v0.4 forced an announcement for
+every event, including ones Orca already speaks itself (focus changes,
+check-box toggles, list-box row selection), so the user heard everything
+twice. The v0.4.1 policy, which agents MUST keep:
+
+1. **Orca reads focus — never duplicate it.** No `announce()` in
+   `focus_window()`, in the Task List row selection, in menu check-box
+   toggles, or right before opening a built-in app window. If a focus
+   change follows an action, say nothing; Orca reads the focused widget
+   and the `Dialog` label of its ancestor MDI child.
+2. **Announce only what has no focus feedback**: network state change
+   (Online ↔ Offline, only on change — never on the 5 s poll), window
+   minimized/restored, "Ending task <x>", keyboard layout switch
+   (Win+Space), screen-reader on/off, external-command start/failure,
+   file saved, card added/deleted, settings applied, "Shortcut <x>
+   created". The startup orientation message is one short sentence.
+3. **No speech-dispatcher / spd-say** — the owner explicitly removed
+   this dependency; speech output goes through Orca + the AT-SPI live
+   region only.
+4. **The built-in EWMH window manager (`wm.rs`) stays.** Do not swap it
+   for marco/mutter/openbox — it is what makes Open31 a self-contained
+   session (MapRequest/ConfigureRequest granting, `_NET_ACTIVE_WINDOW`,
+   Alt+Tab grab) with zero external WM dependencies.
+5. **Focus never goes silent**: closing the focused MDI child moves
+   keyboard focus to the last remaining window (`Win31Window::close`).
+6. Tray items (`systray.rs`) are real `Button`s (keyboard-reachable),
+   and each AT-SPI label always reflects the live state, e.g.
+   "Network status: connected. Enter opens Network settings…".
+
+### 9.2 v0.4.2 — Ctrl cuts speech; deb-free a11y; appimagetool continuous
+
+Project-owner decisions for 0.4.2 (agents MUST keep these):
+
+1. **The Ctrl key cuts off speech.** Any Ctrl-modified key press (or a
+   bare Ctrl press) calls `a11y::interrupt()` at the window capture
+   phase: the live region is cleared and the one stale follow-up
+   announcement is dropped. The key is never consumed — Ctrl+C,
+   Ctrl+X, Ctrl+Esc keep working. Orca stops the current utterance on
+   the key press itself.
+2. **Accessibility is fixed WITHOUT deb packages** — no at-spi2-core,
+   no python3-gi test harness. Everything ships inside the app: GTK4's
+   own AT-SPI backend (standard on every desktop session), AT-SPI
+   labels on every widget, real `Button`s for tray items, keyboard
+   focus management, and the Ctrl interrupt. Verification is the
+   Xvfb smoke test (app + built-in WM run, screenshot) plus the
+   user's real Orca session.
+3. **AppImage packaging uses the appimagetool `continuous` release**
+   from GitHub (AppImage/appimagetool) with the type2-runtime
+   `continuous` (static libfuse 3) — see `scripts/build_appimage.sh`.
 
 Keyboard cheat sheet (v0.4):
 
@@ -528,6 +578,7 @@ Keyboard cheat sheet (v0.4):
 |----------------------------|-----------------------------------------------|
 | Arrows / Tab               | move between program icons and group windows  |
 | Enter (on a program icon)  | open the program                              |
+| Ctrl                       | cut off screen-reader speech (v0.4.2)         |
 | Alt+Tab (± Shift)          | cycle open windows (reverse with Shift)       |
 | Ctrl+Esc                   | Windows 3.1 Task List                         |
 | Win+Space                  | cycle keyboard layouts (announced)            |

@@ -25,7 +25,7 @@ PREFIX="$BUILD_ROOT/prefix"
 TOOLS="${APPIMAGETOOL_DIR:-$BUILD_ROOT/tools}"
 OPEN31_DIR="$ROOT/open31"
 
-VERSION="${1:-v0.4.0}"
+VERSION="${1:-v0.4.2}"
 OUT_DIR="$ROOT/download"
 APPDIR="$BUILD_ROOT/Open31.AppDir"
 APPIMAGE_NAME="Open31-${VERSION}-x86_64.AppImage"
@@ -297,6 +297,22 @@ cat > "$APPDIR/usr/share/metainfo/open31.appdata.xml" <<'APPDATA'
     <binary>open31</binary>
   </provides>
   <releases>
+    <release version="0.4.2" date="2026-12-05">
+      <description>
+        <p>The Ctrl key now cuts off screen-reader speech (press Ctrl
+           any time to stop the announcement); screen-reader verbosity
+           fix — Orca reads focused widgets directly and forced
+           announcements are limited to meaningful events (network
+           state change, window minimize/restore, layout switch,
+           errors); tray items are real keyboard-reachable buttons
+           whose AT-SPI names always show the live state; closing the
+           focused window moves focus to a remaining window; the
+           AppImage is built with the appimagetool continuous release
+           and the FUSE 3 type2-runtime. Accessibility needs NO extra
+           deb packages — everything is in the app itself. The built-in
+           EWMH window manager stays.</p>
+      </description>
+    </release>
     <release version="0.4.0" date="2026-12-05">
       <description>
         <p>Accessibility release for blind users (Orca/AT-SPI): every

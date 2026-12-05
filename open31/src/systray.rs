@@ -1,12 +1,18 @@
 //! System tray for Open31 — a 1995-style status strip pinned to the
 //! bottom-right of the desktop, showing the clock, the current keyboard
-//! layout, and a network status indicator (connected / disconnected).
+//! layout, and a network status indicator (connected / not connected).
 //!
-//! The tray is its own group in the Program Manager desktop area; right-
-//! click anywhere on the tray opens the classic context menu (Open Control
-//! Panel, Connect to Wi-Fi…, Cycle Keyboard Layout, About, Logout, Shut
-//! Down). Right-click on the network indicator opens only the network
-//! submenu.
+//! Accessibility (v0.4.1): every tray item is a real, keyboard-focusable
+//! Button with an AT-SPI label that always reflects its current state:
+//!   * Network indicator — Enter opens the Network settings panel,
+//!     right-click opens only the Wi-Fi submenu.
+//!   * Keyboard layout indicator — Enter cycles to the next layout
+//!     (same code path as Win+Space, which announces the change).
+//!   * Clock — read-only label, read by Orca on Tab.
+//!
+//! Verbosity policy: the network state is announced ONLY when it actually
+//! changes (Online ↔ Offline), never on the periodic poll. The first poll
+//! after startup records the state silently.
 //!
 //! Implementation notes:
 //!   - We don't use GtkStatusIcon because that's GTK3-only and broken on
@@ -18,7 +24,7 @@
 
 use gtk4::prelude::*;
 use gtk4::*;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 thread_local! {
@@ -36,59 +42,87 @@ pub fn build() -> gtk4::Box {
     bar.set_margin_top(2);
     bar.set_margin_start(2);
 
-    // network indicator
-    let net_box = gtk4::Box::new(Orientation::Horizontal, 4);
+    // ---- network indicator: a real Button so keyboard users can reach it --
+    let net_btn = gtk4::Button::new();
+    net_btn.add_css_class("flat");
+    net_btn.add_css_class("trayitem31");
+    let net_inner = gtk4::Box::new(Orientation::Horizontal, 4);
     let net_icon = gtk4::Image::from_icon_name("network-wired-symbolic");
     net_icon.set_pixel_size(16);
     let net_lbl = gtk4::Label::new(Some("Offline"));
-    net_box.append(&net_icon);
-    net_box.append(&net_lbl);
-    net_box.add_css_class("trayitem31");
-    crate::a11y::set_label(&net_box, "Network status; right-click for options");
+    net_inner.append(&net_icon);
+    net_inner.append(&net_lbl);
+    net_btn.set_child(Some(&net_inner));
+    crate::a11y::set_label(
+        &net_btn,
+        "Network status: not connected. Enter opens Network settings, right-click for Wi-Fi options",
+    );
 
-    // keyboard layout indicator
+    // ---- keyboard layout indicator: Button that cycles the layout --------
+    let kbd_btn = gtk4::Button::new();
+    kbd_btn.add_css_class("flat");
+    kbd_btn.add_css_class("trayitem31");
     let kbd_lbl = gtk4::Label::new(Some("EN"));
-    kbd_lbl.add_css_class("trayitem31");
-    crate::a11y::set_label(&kbd_lbl, "Active keyboard layout");
+    kbd_btn.set_child(Some(&kbd_lbl));
+    crate::a11y::set_label(
+        &kbd_btn,
+        "Active keyboard layout. Enter switches to the next layout",
+    );
+    kbd_btn.connect_clicked(|_| crate::kbdlayout::cycle_next());
 
-    // clock
+    // ---- clock: read-only label ------------------------------------------
     let clock_lbl = gtk4::Label::new(Some("--:--"));
     clock_lbl.add_css_class("trayitem31");
     crate::a11y::set_label(&clock_lbl, "System clock");
 
-    bar.append(&net_box);
-    bar.append(&kbd_lbl);
+    bar.append(&net_btn);
+    bar.append(&kbd_btn);
     bar.append(&clock_lbl);
 
     TRAY_BAR.with(|t| *t.borrow_mut() = Some(bar.clone()));
 
-    // ---- right-click anywhere on the tray ----
+    // ---- Enter / left-click on the network indicator -> Network settings --
+    net_btn.connect_clicked(|_| {
+        crate::apps::launch(crate::apps::App::NetworkSettings, "Network");
+    });
+
+    // ---- right-click handling ---------------------------------------------
+    // The network indicator opens ONLY the Wi-Fi submenu; a right-click
+    // anywhere else on the tray opens the full context menu. A shared flag
+    // stops the bar-level handler from firing twice for the same press.
+    let skip_bar_menu: Rc<Cell<bool>> = Rc::new(Cell::new(false));
+    {
+        let nb: gtk4::Widget = net_btn.clone().upcast();
+        let skip = skip_bar_menu.clone();
+        let rc = GestureClick::new();
+        rc.set_button(3);
+        rc.connect_released(move |g, _n, x, y| {
+            if g.current_button() != 3 {
+                return;
+            }
+            skip.set(true);
+            open_net_submenu(&nb, x, y);
+        });
+        net_btn.add_controller(rc);
+    }
     {
         let bar_c: gtk4::Widget = bar.clone().upcast();
+        let skip = skip_bar_menu.clone();
         let click = GestureClick::new();
-        click.set_button(0);
+        click.set_button(3);
         click.connect_released(move |g, _n, x, y| {
-            if g.current_button() == 3 {
-                open_tray_menu(&bar_c, x, y);
-            } else if g.current_button() == 1 {
-                // left click on tray -> open control panel
-                crate::apps::launch(crate::apps::App::ControlPanel, "Control Panel");
+            if g.current_button() != 3 {
+                return;
             }
+            if skip.replace(false) {
+                return; // the network indicator already showed its submenu
+            }
+            open_tray_menu(&bar_c, x, y);
         });
         bar.add_controller(click);
     }
-    // ---- right-click on the network indicator -> network submenu ----
-    {
-        let nb: gtk4::Widget = net_box.clone().upcast();
-        let rc = GestureClick::new();
-        rc.set_button(3);
-        rc.connect_released(move |_g, _n, x, y| {
-            open_net_submenu(&nb, x, y);
-        });
-        net_box.add_controller(rc);
-    }
 
-    // ---- periodic refresh (5s for net status, 1s for clock, 1s for kbd) ----
+    // ---- periodic refresh (1s for clock + layout, 5s for net status) ------
     glib::timeout_add_local(std::time::Duration::from_secs(1), move || {
         if let Ok(now) = chrono_now_hhmm() {
             clock_lbl.set_text(&now);
@@ -104,16 +138,35 @@ pub fn build() -> gtk4::Box {
         kbd_lbl.set_text(&short);
         glib::ControlFlow::Continue
     });
+    let last_online: Rc<Cell<Option<bool>>> = Rc::new(Cell::new(None));
     glib::timeout_add_local(std::time::Duration::from_secs(5), move || {
-        let (t, online) = crate::apps::network::refresh_status();
+        let (_t, online) = crate::apps::network::refresh_status();
         if online {
             net_icon.set_icon_name(Some("network-wired-symbolic"));
         } else {
             net_icon.set_icon_name(Some("network-wireless-off-symbolic"));
         }
         net_lbl.set_text(if online { "Online" } else { "Offline" });
-        // also announce major status changes via the live region (subtle)
-        let _ = t;
+        // keep the AT-SPI name in sync so Orca always reads the live state
+        crate::a11y::set_label(
+            &net_btn,
+            &format!(
+                "Network status: {}. Enter opens Network settings, right-click for Wi-Fi options",
+                if online { "connected" } else { "not connected" }
+            ),
+        );
+        // announce ONLY on a real state change (verbosity fix); the very
+        // first poll records the initial state silently.
+        let prev = last_online.get();
+        if prev.is_some() && prev != Some(online) {
+            crate::a11y::announce(if online {
+                "Network connected"
+            } else {
+                "Network not connected"
+            });
+        }
+        last_online.set(Some(online));
+        let _ = _t;
         glib::ControlFlow::Continue
     });
 
