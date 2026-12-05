@@ -11,7 +11,7 @@ included or distributed** — only observable facts and extracted UI
 assets (icons, sounds) from the retail disks, used as permitted by the
 project owner for personal study.
 
-**Current version: v0.4.2** — Accessibility release for blind users: every
+**Current version: v0.4.3** — Accessibility release for blind users: every
 program window is a real AT-SPI dialog announced by Orca, opening a
 program moves keyboard focus into it, **Alt+Tab** cycles windows (WM
 key-grab in the Open31 session + in-shell fallback) and **Ctrl+Esc**
@@ -25,8 +25,9 @@ install/uninstall/update with an automatic user-mode fallback. The
 v0.4.1/v0.4.2 refinements (verbosity policy, Ctrl cuts speech, tray
 buttons, no speech-dispatcher, the built-in WM stays) live in §9.1/§9.2;
 since v0.4.2 the GitHub release also ships a one-file offline bundle
-(`Open31-v0.4.2-bundle-x86_64.zip`: AppImage + install.sh + uninstall.sh
-+ update.sh + session entry + icon + Persian README).
+(current release: `Open31-v0.4.3-bundle-x86_64.zip`: AppImage +
+install.sh + uninstall.sh + update.sh + session entry + icon + Persian
+README).
 ---
 
 ## 1. Repository layout
@@ -34,7 +35,7 @@ since v0.4.2 the GitHub release also ships a one-file offline bundle
 ```
 open3/
 ├── open31/                     ← Rust + GTK4 desktop shell (the binary)
-│   ├── Cargo.toml              ← open31 v0.4.2 (gtk4, vte4, rodio, x11rb)
+│   ├── Cargo.toml              ← open31 v0.4.3 (gtk4, vte4, rodio, x11rb)
 │   ├── src/
 │   │   ├── main.rs             ← Application entry, actions, Run dialog (+NVIDIA checkbox), spawns WM
 │   │   ├── wm.rs               ← Built-in EWMH window manager (pure Rust x11rb) — MapRequest/ConfigureRequest/_NET_*
@@ -577,6 +578,24 @@ Project-owner decisions for 0.4.2 (agents MUST keep these):
    from GitHub (AppImage/appimagetool) with the type2-runtime
    `continuous` (static libfuse 3) — see `scripts/build_appimage.sh`.
 
+### 9.3 v0.4.3 — `orca --replace &` detached + Alt+Space system menu
+
+Project-owner decisions for 0.4.3 (agents MUST keep these):
+
+1. **Orca is started exactly like the shell command `orca --replace &`.**
+   `a11y.rs` runs `sh -c "orca --replace >/dev/null 2>&1 &"` with stdio
+   to /dev/null — Orca is fully detached from open31 and is NOT a tracked
+   Child process any more (the old direct spawn with an inherited Child
+   handle is why Orca never started on the owner's machine). Orca is
+   detected via `sh -c "command -v orca"` (not `which`, which is missing
+   on some systems) and stopped with `orca --quit` + pkill fallback.
+2. **Alt+Space opens the classic Windows 3.1 system menu of the active
+   window.** A per-window capture-phase `EventControllerKey` on each
+   `Win31Window::root` pops the same Restore / Minimize / Maximize /
+   Close `PopoverMenu` that the ≡ title-bar button opens — until now
+   that menu was mouse-only and invisible to blind users. Arrow keys
+   navigate, Enter activates, Escape closes; Orca reads every item.
+
 Keyboard cheat sheet (v0.4):
 
 | Keys                       | Action                                        |
@@ -584,6 +603,7 @@ Keyboard cheat sheet (v0.4):
 | Arrows / Tab               | move between program icons and group windows  |
 | Enter (on a program icon)  | open the program                              |
 | Ctrl                       | cut off screen-reader speech (v0.4.2)         |
+| Alt+Space                  | system menu of the active window (v0.4.3)     |
 | Alt+Tab (± Shift)          | cycle open windows (reverse with Shift)       |
 | Ctrl+Esc                   | Windows 3.1 Task List                         |
 | Win+Space                  | cycle keyboard layouts (announced)            |
@@ -630,15 +650,15 @@ Run it on any x86_64 Linux with the fuse3 helper (present by default on
 current distros):
 
 ```bash
-chmod +x Open31-v0.4.2-x86_64.AppImage
-./Open31-v0.4.2-x86_64.AppImage
+chmod +x Open31-v0.4.3-x86_64.AppImage
+./Open31-v0.4.3-x86_64.AppImage
 ```
 
 ### install/ — install / uninstall / update (v0.3; offline bundle since v0.4.2)
 
 **Offline bundle:** the GitHub release ships
-`Open31-v0.4.2-bundle-x86_64.zip` — unzip it and you get the
-`Open31-v0.4.2-x86_64.AppImage` plus `install.sh`, `uninstall.sh`,
+`Open31-v0.4.3-bundle-x86_64.zip` — unzip it and you get the
+`Open31-v0.4.3-x86_64.AppImage` plus `install.sh`, `uninstall.sh`,
 `update.sh`, the `open31-session` entry script, `open31.png` and the
 Persian `README.fa.md` in one folder; `./install.sh` does everything
 (system install if root, otherwise automatic `~/.local` user install).
@@ -693,7 +713,7 @@ AppImage mounted):
 ```bash
 Xvfb :99 -screen 0 1024x768x24 &
 export DISPLAY=:99
-./Open31-v0.4.2-x86_64.AppImage &
+./Open31-v0.4.3-x86_64.AppImage &
 OPEN31_PID=$!
 sleep 2
 

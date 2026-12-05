@@ -5,7 +5,6 @@ use gtk4::prelude::*;
 use gtk4::prelude::AccessibleExtManual;
 use gtk4::AccessibleRole;
 use std::cell::{Cell, RefCell};
-use std::process::Child;
 
 thread_local! {
     static STATE: RefCell<A11yState> = RefCell::new(A11yState::default());
@@ -16,7 +15,6 @@ thread_local! {
 
 struct A11yState {
     enabled: bool,
-    orca: Option<Child>,
     announce: Option<gtk4::Label>,
 }
 
@@ -24,7 +22,6 @@ impl Default for A11yState {
     fn default() -> Self {
         Self {
             enabled: crate::settings::get().screen_reader,
-            orca: None,
             announce: None,
         }
     }
@@ -46,42 +43,58 @@ pub fn set_label<W: IsA<gtk4::Accessible>>(w: &W, text: &str) {
 }
 
 fn find_orca() -> bool {
-    std::process::Command::new("which")
-        .arg("orca")
-        .output()
-        .map(|o| o.status.success())
+    // v0.4.3: some systems ship without `which`; use sh + `command -v`.
+    std::process::Command::new("sh")
+        .arg("-c")
+        .arg("command -v orca >/dev/null 2>&1")
+        .status()
+        .map(|s| s.success())
         .unwrap_or(false)
+}
+
+/// v0.4.3 (project-owner request): start Orca exactly like the shell
+/// command **`orca --replace &`** — detached through `sh`, stdio to
+/// /dev/null, NOT a tracked child of open31. The old code spawned
+/// `orca --replace` directly and kept the Child handle, which is what
+/// broke Orca on the project owner's machine (Orca never came up).
+fn start_orca() -> bool {
+    use std::process::Stdio;
+    std::process::Command::new("sh")
+        .arg("-c")
+        .arg("orca --replace >/dev/null 2>&1 &")
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .is_ok()
+}
+
+/// Stop a running Orca: `orca --quit` asks the live instance to exit;
+/// pkill is the fallback for builds without --quit.
+fn stop_orca() {
+    use std::process::Stdio;
+    let _ = std::process::Command::new("sh")
+        .arg("-c")
+        .arg("orca --quit >/dev/null 2>&1; pkill -f /usr/bin/orca >/dev/null 2>&1; true")
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn();
 }
 
 /// Toggle screen-reader mode. Persisted; announces the new state.
 pub fn set_enabled(on: bool) {
     crate::settings::with_mut(|s| s.screen_reader = on);
     let mut orca_started = false;
-    STATE.with(|s| {
-        let mut s = s.borrow_mut();
-        if on {
-            // v0.4: make sure GTK's AT-SPI backend is never disabled (some
-            // environments export NO_AT_BRIDGE=1) before starting Orca.
-            std::env::remove_var("NO_AT_BRIDGE");
-            orca_started = find_orca()
-                && match std::process::Command::new("orca")
-                    .arg("--replace")
-                    .spawn()
-                {
-                    Ok(child) => {
-                        s.orca = Some(child);
-                        true
-                    }
-                    Err(_) => false,
-                };
-        } else {
-            if let Some(mut child) = s.orca.take() {
-                let _ = child.kill();
-            }
-            orca_started = false;
-        }
-        s.enabled = on;
-    });
+    if on {
+        // v0.4: make sure GTK's AT-SPI backend is never disabled (some
+        // environments export NO_AT_BRIDGE=1) before starting Orca.
+        std::env::remove_var("NO_AT_BRIDGE");
+        orca_started = find_orca() && start_orca();
+    } else {
+        stop_orca();
+    }
+    STATE.with(|s| s.borrow_mut().enabled = on);
     // restyle every open window
     if let Some(list) = crate::shell::window_list() {
         for w in list {
@@ -115,16 +128,7 @@ pub fn apply_saved() {
     if on {
         std::env::remove_var("NO_AT_BRIDGE");
         if find_orca() {
-            STATE.with(|s| {
-                let mut s = s.borrow_mut();
-                match std::process::Command::new("orca")
-                    .arg("--replace")
-                    .spawn()
-                {
-                    Ok(child) => s.orca = Some(child),
-                    Err(_) => {}
-                }
-            });
+            start_orca();
         }
         if let Some(list) = crate::shell::window_list() {
             for w in list {

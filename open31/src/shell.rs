@@ -36,6 +36,9 @@ pub struct Win31Window {
     pub win_title: RefCell<String>,
     pub root: gtk4::Box,
     pub titlebar: gtk4::Box,
+    /// v0.4.3: the ≡ system-menu button — Alt+Space pops the same menu
+    /// from it, so keyboard users get the classic Windows control menu.
+    pub sysmenu: gtk4::Button,
     pub title: gtk4::Label,
     pub content: gtk4::Box,
     pub fixed: gtk4::Fixed,
@@ -105,6 +108,7 @@ impl Win31Window {
             win_title: RefCell::new(title.to_string()),
             root,
             titlebar,
+            sysmenu: sysmenu.clone(),
             title: title_label,
             content,
             fixed: fixed.clone(),
@@ -155,6 +159,27 @@ impl Win31Window {
                 }
             });
             w.titlebar.add_controller(click);
+        }
+
+        // ---- v0.4.3 (project-owner request): Alt+Space opens the classic
+        // Windows 3.1 system menu of THIS window — Restore / Minimize /
+        // Maximize / Close — with full keyboard navigation and Orca
+        // announcement of every item. The ≡ button stays for mouse users;
+        // until now the menu was mouse-only, invisible to blind users.
+        {
+            let wc = w.clone();
+            let key = EventControllerKey::new();
+            key.set_propagation_phase(PropagationPhase::Capture);
+            key.connect_key_pressed(move |_, key, _code, mod_| {
+                let alt = mod_.contains(gtk4::gdk::ModifierType::ALT_MASK);
+                if alt && key.name().as_deref() == Some("space") {
+                    wc.open_sysmenu(&wc.sysmenu);
+                    glib::Propagation::Stop
+                } else {
+                    glib::Propagation::Proceed
+                }
+            });
+            w.root.add_controller(key);
         }
 
         // ---- buttons ----
@@ -438,7 +463,7 @@ impl Win31Window {
         self.root.set_size_request(wpx, hpx);
     }
 
-    fn open_sysmenu(self: &Rc<Self>, rel: &gtk4::Button) {
+    pub fn open_sysmenu(self: &Rc<Self>, rel: &gtk4::Button) {
         let menu = gio::Menu::new();
         menu.append(Some("Restore"), Some("win31.restore"));
         menu.append(Some("Minimize"), Some("win31.minimize"));

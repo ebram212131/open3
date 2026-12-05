@@ -25,7 +25,7 @@ PREFIX="$BUILD_ROOT/prefix"
 TOOLS="${APPIMAGETOOL_DIR:-$BUILD_ROOT/tools}"
 OPEN31_DIR="$ROOT/open31"
 
-VERSION="${1:-v0.4.2}"
+VERSION="${1:-v0.4.3}"
 OUT_DIR="$ROOT/download"
 APPDIR="$BUILD_ROOT/Open31.AppDir"
 APPIMAGE_NAME="Open31-${VERSION}-x86_64.AppImage"
@@ -297,6 +297,17 @@ cat > "$APPDIR/usr/share/metainfo/open31.appdata.xml" <<'APPDATA'
     <binary>open31</binary>
   </provides>
   <releases>
+    <release version="0.4.3" date="2026-12-05">
+      <description>
+        <p>Orca is now started exactly like the shell command
+           "orca --replace &amp;" - detached via sh with stdio to
+           /dev/null, not a tracked child process - which fixes
+           Orca not starting on the project owner's machine.
+           Alt+Space opens the classic Windows 3.1 system menu of
+           the active window (Restore / Minimize / Maximize /
+           Close), fully keyboard driven and announced by Orca.</p>
+      </description>
+    </release>
     <release version="0.4.2" date="2026-12-05">
       <description>
         <p>The Ctrl key now cuts off screen-reader speech (press Ctrl
