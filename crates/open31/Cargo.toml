@@ -1,0 +1,16 @@
+[package]
+name = "open31"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Open31 Program Manager — the Windows 3.1 shell (MDI program groups, Run dialog, Task List, system-tray group). marco is the window manager; every built-in program runs as its own open31-* binary."
+
+[[bin]]
+name = "open31"
+path = "src/main.rs"
+
+[dependencies]
+open31-common = { path = "../open31-common" }
+gtk4 = { workspace = true }
+rodio = { workspace = true }
+x11rb = { workspace = true }

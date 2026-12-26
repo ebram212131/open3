@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/open31-common",
+    "crates/open31",
+    "crates/open31-winfile",
+    "crates/open31-notepad",
+    "crates/open31-cardfile",
+    "crates/open31-control",
+    "crates/open31-calc",
+    "crates/open31-clock",
+    "crates/open31-write",
+    "crates/open31-dos",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+gtk4 = "0.10"
+vte4 = "0.9"
+rodio = "0.20"
+x11rb = "0.13"
+
+[profile.release]
+opt-level = 2
+lto = false

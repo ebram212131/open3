@@ -1,0 +1,4 @@
+/target
+/download
+nohup.out
+*.log

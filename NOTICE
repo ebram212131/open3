@@ -1,0 +1,20 @@
+Open31 — legal note
+===================
+
+The Open31 source code (Rust) is a clean-room re-implementation and is
+distributed under the MIT license.
+
+No Microsoft source code is included or compiled into this project. The
+behaviour of the Windows 3.1 programs reproduced here is derived from
+observable facts (menu structures, dialog texts, file formats, keyboard
+models) of the retail Windows 3.11 binaries.
+
+The icon PNGs under assets/icons/ and the WAV sounds under
+assets/sounds/ were extracted from the retail Windows 3.1 floppy images
+and are the property of their respective rights holders. They are shipped
+for the personal study of the project owner and redistribution may
+require permission from the rights holders.
+
+Windows, MS-DOS and the Windows 3.1 program names are trademarks of
+their respective owners; this project is not affiliated with or endorsed
+by Microsoft.

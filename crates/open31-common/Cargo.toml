@@ -1,0 +1,10 @@
+[package]
+name = "open31-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared infrastructure for the Open31 binaries: Win 3.1 chrome, theme, settings, a11y, audio, NVIDIA launch, .desktop scanning."
+
+[dependencies]
+gtk4 = { workspace = true }
+rodio = { workspace = true }

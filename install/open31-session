@@ -1,0 +1,63 @@
+#!/bin/bash
+# open31-session — display-manager entry point for Open31 v1.0.0.
+#
+# This is the script the session .desktop file runs:
+#   * Display managers (GDM / LightDM / SDDM / LXDM) look up
+#     xsessions/open31-session.desktop which calls this script.
+#   * `startx` — put `exec open31-session` in ~/.xinitrc.
+#
+# v1.0.0 architecture: **marco (MATE) is the window manager.** This script
+# does NOT start a WM itself (project-owner decision) — if none is running,
+# open31 shows a warning dialog when it starts. To run the full session by
+# hand:
+#     startx /usr/bin/marco --replace & exec open31-session
+set -e
+
+# ---- locate the AppImage ------------------------------------------------------
+OPEN31="${OPEN31_APPIMAGE:-}"
+if [ -z "$OPEN31" ]; then
+    for candidate in \
+        /opt/open31/Open31-x86_64.AppImage \
+        "$HOME/.local/share/open31/Open31-x86_64.AppImage" \
+        "$HOME/Applications/Open31-x86_64.AppImage" \
+        "$HOME/Open31-x86_64.AppImage" \
+        "$(command -v Open31-x86_64.AppImage 2>/dev/null)" \
+        "$(command -v Open31.AppImage 2>/dev/null)"; do
+        if [ -n "$candidate" ] && [ -f "$candidate" ]; then
+            OPEN31="$candidate"
+            break
+        fi
+    done
+fi
+
+if [ -z "$OPEN31" ] || [ ! -f "$OPEN31" ]; then
+    echo "open31-session: Open31 AppImage not found." >&2
+    echo "  Install it via install.sh (system: /opt/open31, user: ~/.local/share/open31)" >&2
+    echo "  or export OPEN31_APPIMAGE=/path/to/Open31-x86_64.AppImage." >&2
+    exit 1
+fi
+
+chmod +x "$OPEN31" 2>/dev/null || true
+
+# ---- environment --------------------------------------------------------------
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
+export XDG_DATA_DIRS="/usr/local/share:/usr/share:${XDG_DATA_DIRS:-}"
+
+: "${XKB_DEFAULT_LAYOUT:=us}"
+export XKB_DEFAULT_LAYOUT
+
+# Open31 is an X11 desktop; marco must be running OUTSIDE (before open31).
+export GDK_BACKEND=x11
+export QT_QPA_PLATFORM=xcb 2>/dev/null || true
+
+# ---- informational WM check (marco is started outside) ------------------------
+if ! command -v marco >/dev/null 2>&1; then
+    echo "open31-session: NOTE: marco not found on \$PATH." >&2
+    echo "  Install it (apt install marco / dnf install marco / pacman -S marco)" >&2
+    echo "  and start it before the session:  marco --replace &" >&2
+fi
+
+# ---- run -----------------------------------------------------------------------
+exec "$OPEN31" "$@"
