@@ -1,16 +1,15 @@
 #!/bin/bash
-# open31-session — display-manager entry point for Open31 v1.0.0.
+# open31-session — display-manager entry point for Open31 v1.1.0.
 #
 # This is the script the session .desktop file runs:
 #   * Display managers (GDM / LightDM / SDDM / LXDM) look up
 #     xsessions/open31-session.desktop which calls this script.
 #   * `startx` — put `exec open31-session` in ~/.xinitrc.
 #
-# v1.0.0 architecture: **marco (MATE) is the window manager.** This script
-# does NOT start a WM itself (project-owner decision) — if none is running,
-# open31 shows a warning dialog when it starts. To run the full session by
-# hand:
-#     startx /usr/bin/marco --replace & exec open31-session
+# v1.1.0 architecture: **open31 owns the session.** open31 starts marco
+# itself when no window manager is running and refuses to run inside
+# another desktop. This script only prepares the environment (X11 backend,
+# a session bus for the notifications) and execs the AppImage.
 set -e
 
 # ---- locate the AppImage ------------------------------------------------------
@@ -48,16 +47,30 @@ export XDG_DATA_DIRS="/usr/local/share:/usr/share:${XDG_DATA_DIRS:-}"
 : "${XKB_DEFAULT_LAYOUT:=us}"
 export XKB_DEFAULT_LAYOUT
 
-# Open31 is an X11 desktop; marco must be running OUTSIDE (before open31).
+# v1.1: open31 is its own desktop — mark the session so the shell never
+# mistakes itself for a guest inside another desktop.
+export XDG_CURRENT_DESKTOP="Open31"
+export XDG_SESSION_DESKTOP="open31"
+
+# Open31 is an X11 desktop; open31 starts marco itself.
 export GDK_BACKEND=x11
 export QT_QPA_PLATFORM=xcb 2>/dev/null || true
 
-# ---- informational WM check (marco is started outside) ------------------------
+# ---- informational marco check (open31 starts it itself) ----------------------
 if ! command -v marco >/dev/null 2>&1; then
     echo "open31-session: NOTE: marco not found on \$PATH." >&2
     echo "  Install it (apt install marco / dnf install marco / pacman -S marco)" >&2
-    echo "  and start it before the session:  marco --replace &" >&2
+    echo "  — open31 starts it automatically once it is installed." >&2
 fi
 
 # ---- run -----------------------------------------------------------------------
-exec "$OPEN31" "$@"
+# The notification daemon needs a D-Bus session bus. Display managers usually
+# provide one; if none exists, wrap ourselves in dbus-run-session when the
+# tool is available (notifications stay disabled otherwise).
+if [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+    exec "$OPEN31" "$@"
+elif command -v dbus-run-session >/dev/null 2>&1; then
+    exec dbus-run-session -- "$OPEN31" "$@"
+else
+    exec "$OPEN31" "$@"
+fi

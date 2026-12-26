@@ -1,10 +1,16 @@
-//! Open31 Program Manager v1.0.0 — the Windows 3.1 shell, rewritten from
+//! Open31 Program Manager v1.1.0 — the Windows 3.1 shell, rewritten from
 //! scratch.
 //!
 //! Architecture (project-owner decisions for the rewrite):
-//!   * **marco is the window manager.** No built-in WM any more — at
-//!     startup Program Manager only *checks* that a WM is running and
-//!     warns when it is not.
+//!   * **marco is the window manager and open31 OWNS the session**
+//!     (v1.1): when no WM is running open31 starts marco itself; started
+//!     inside an existing desktop it refuses with an error. See
+//!     `session.rs`.
+//!   * **Open31 is the notification daemon of its session** (v1.1): it
+//!     serves org.freedesktop.Notifications, lands every notification in
+//!     the Notifications group, shows a toast bottom-right and lets
+//!     Orca read it — unless Do Not Disturb is on. See
+//!     `dbusdaemon.rs` / `notifications.rs`.
 //!   * **Every built-in program is its own binary** (open31-winfile,
 //!     open31-notepad, open31-cardfile, open31-control, open31-calc,
 //!     open31-clock, open31-write, open31-dos) launched as a separate
@@ -23,9 +29,12 @@
 //!   * **Accessibility labels: default only.** Orca is never confused by
 //!     extra AT-SPI noise.
 
+mod dbusdaemon;
 mod groups;
 mod kbdlayout;
 mod net;
+mod notifications;
+mod session;
 mod traygroup;
 
 use gtk4::glib;
@@ -55,9 +64,22 @@ fn main() {
         app.set_accels_for_action("app.run-dialog", &["<Ctrl>r"]);
     });
 
-    app.connect_activate(|app| build(app));
+    app.connect_activate(|app| {
+        // v1.1: open31 owns its session — start marco when none is
+        // running, refuse to run inside another desktop.
+        if let session::SessionState::Fatal = session::ensure(app) {
+            return;
+        }
+        build(app);
+    });
+
+    // stop a marco we started when the shell exits (log off / shutdown)
+    app.connect_shutdown(|_| session::shutdown());
 
     app.run();
+    if session::was_fatal() {
+        std::process::exit(1);
+    }
 }
 
 fn build(app: &Application) {
@@ -68,7 +90,8 @@ fn build(app: &Application) {
     // Program Manager body: menu bar + the MDI desktop with all groups
     let (root_box, mgr) = groups::ProgramManager::build();
 
-    // The System Tray lives as its own group window in the MDI desktop.
+    // The System Tray lives as its own group window in the MDI desktop,
+    // the Notifications group sits next to it (v1.1).
     {
         let mut list = mgr.groups_ui.borrow_mut();
         traygroup::attach(&mgr.desktop, &mut list);
@@ -78,7 +101,12 @@ fn build(app: &Application) {
             let row = ((n - 1) / 4) as f64;
             last.move_to(24.0 + col * 212.0, 12.0 + row * 170.0);
         }
+        notifications::attach(app, &mgr.desktop, &mut list);
     }
+
+    // v1.1: serve org.freedesktop.Notifications — every desktop
+    // notification lands in the Notifications group.
+    dbusdaemon::spawn();
 
     aw.content.append(&root_box);
 
@@ -274,19 +302,9 @@ fn build(app: &Application) {
         aw.window.add_controller(keys);
     }
 
-    // ---- marco check: warn (do NOT start a WM) ----
-    if !net::wm_running() {
-        open31_common::play_sound(open31_common::DING);
-        let dlg = MessageDialog::builder()
-            .title("Open31")
-            .text("Open31 did not find a running window manager.\n\nStart marco (for example: marco --replace &) and run Open31 again. Open31 will keep running anyway.")
-            .buttons(ButtonsType::Ok)
-            .transient_for(&aw.window)
-            .modal(true)
-            .build();
-        dlg.connect_response(|d, _| d.destroy());
-        dlg.show();
-    }
+    // ---- session check result: marco is guaranteed running here ----
+    // (v1.1: session::ensure started it or found it — the old
+    // "no window manager" warning dialog is gone.)
 
     // ---- close → the classic Exit Windows dialog ----
     aw.window.connect_close_request(|w| {
@@ -770,7 +788,7 @@ fn about_dialog() {
             DialogFlags::MODAL,
             MessageType::Info,
             ButtonsType::Ok,
-            "Open31 1.0.0\n\nA Windows 3.1-style desktop for Linux, rewritten from\nscratch as a clean-room project. Every built-in program\nis its own binary (File Manager, Control Panel, MS-DOS\nPrompt, Notepad, Clock, Calculator, Cardfile, Write);\nmarco (MATE) is the window manager.\n\nKeyboard model: Ctrl+Tab and Page Down / Page Up switch\nbetween the Program Manager groups — plain Tab stays\ninside the current group. Ctrl+Esc opens the Task List,\nCtrl stops screen-reader speech, Win+Space cycles the\nkeyboard layout, Win+Alt+S toggles Orca.\n\nThe LINUX-prefixed groups are built from the Categories\nfield of every installed .desktop launcher. Run with\nNVIDIA GPU is available whenever nvidia-smi is present.",
+            "Open31 1.1.0\n\nA Windows 3.1-style desktop for Linux, rewritten from\nscratch as a clean-room project. Every built-in program\nis its own binary (File Manager, Control Panel, MS-DOS\nPrompt, Notepad, Clock, Calculator, Cardfile, Write);\nmarco (MATE) is the window manager — Open31 starts it\nitself and refuses to run inside another desktop.\n\nNotifications: Open31 serves org.freedesktop.Notifications.\nEvery notification lands in the Notifications group of the\nProgram Manager, pops up as a Win 3.1-style toast in the\nbottom-right corner, and Orca reads it aloud — unless Do\nNot Disturb is on (critical notifications still pass).\n\nKeyboard model: Ctrl+Tab and Page Down / Page Up switch\nbetween the Program Manager groups — plain Tab stays\ninside the current group. Ctrl+Esc opens the Task List,\nCtrl stops screen-reader speech, Win+Space cycles the\nkeyboard layout, Win+Alt+S toggles Orca.\n\nThe LINUX-prefixed groups are built from the Categories\nfield of every installed .desktop launcher. Run with\nNVIDIA GPU is available whenever nvidia-smi is present.",
         );
         dlg.set_title(Some("About Open31"));
         dlg.connect_response(|d, _r| d.destroy());

@@ -12,6 +12,7 @@ use std::io::BufReader;
 
 pub const STARTUP: &str = "CHIMES.WAV";
 pub const SHUTDOWN: &str = "CHORD.WAV";
+pub const CHORD: &str = "CHORD.WAV";
 pub const DING: &str = "DING.WAV";
 pub const RINGIN: &str = "RINGIN.WAV";
 pub const RINGOUT: &str = "RINGOUT.WAV";

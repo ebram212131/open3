@@ -283,6 +283,11 @@ popover.menu modelbutton:selected {
 .hc31 .systray31 { background-color: #000000; }
 .hc31 .trayitem31 { color: #ffff00; border-left-color: #ffff00; }
 
+/* ---- v1.1: notification toast (bottom-right message box) ---- */
+.toast31 .win31-content {
+  padding: 6px 8px;
+}
+
 /* ---- cardfile / write ---- */
 .cardtitle31 {
   background-color: #ffffff;

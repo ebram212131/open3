@@ -1,5 +1,5 @@
 #!/bin/bash
-# install.sh — installer for Open31 v1.0.0.
+# install.sh — installer for Open31 v1.1.0.
 #
 # WHAT IT DOES (all from real files — NO extract-and-run, NO smart launcher)
 #   1. Copies the AppImage to the install prefix and makes it executable.
@@ -10,8 +10,9 @@
 #   4. Registers an Application entry (applications/open31.desktop).
 #   5. Installs the icon into hicolor and refreshes caches.
 #
-# v1.0.0: marco (MATE) is the window manager. The session script checks
-# that a WM is running; open31 itself warns when it finds none.
+# v1.1.0: marco (MATE) is the window manager and open31 OWNS the session —
+# it starts marco itself when none is running, and refuses to run inside
+# another desktop with a Session Error dialog.
 #
 # NO ROOT? NO PROBLEM — without root this automatically installs for the
 # user into ~/.local.
@@ -96,7 +97,7 @@ do_install() {
     local APPIMAGE
     APPIMAGE="$(find_appimage)" || {
         echo "install: AppImage not found next to install.sh" >&2
-        echo "  Place Open31-1.0.0-x86_64.AppImage in: $HERE" >&2
+        echo "  Place Open31-1.1.0-x86_64.AppImage in: $HERE" >&2
         echo "  Or use: $0 --appimage=/path/to/Open31.AppImage" >&2
         exit 1
     }
@@ -180,7 +181,10 @@ FUSENOTE
     echo "  Launch as a normal app:   open31   (or the 'Open31' menu entry)"
     echo "  Full desktop session:     log out, pick 'Open31' in your login manager"
     echo "  startx users:             exec open31-session in ~/.xinitrc"
-    echo "  Window manager:           start marco first (marco --replace &)"
+    echo "  Window manager:           marco must be installed — open31 starts it"
+    echo ""
+    echo "  Notifications: open31 serves org.freedesktop.Notifications for the"
+    echo "  whole session — every notification lands in the Notifications group."
     echo ""
 }
 

@@ -14,7 +14,7 @@ members = [
 ]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 license = "MIT"
 
@@ -23,6 +23,7 @@ gtk4 = "0.10"
 vte4 = "0.9"
 rodio = "0.20"
 x11rb = "0.13"
+zbus = { version = "5", features = ["blocking"] }
 
 [profile.release]
 opt-level = 2

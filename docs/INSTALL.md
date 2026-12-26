@@ -1,14 +1,15 @@
 # Installing Open31 — display-manager integration
 
-## Quick start (any desktop)
+## Quick start (its own session)
 
 ```bash
-marco --replace &     # the window manager Open31 expects
-open31                # from the AppImage or target/release
+open31                # from the AppImage or target/release — starts marco itself
 ```
 
-If no window manager is running, open31 starts anyway and shows a warning
-dialog telling you to start marco.
+Since v1.1.0 Open31 owns its session: when no window manager is running
+yet it **starts marco itself** (and stops it again on log off). Started
+inside an existing desktop (GNOME, KDE, XFCE, MATE, Wayland…) it refuses
+to run with a *Session Error* dialog instead of fighting over the screen.
 
 ## GDM / LightDM / SDDM / LXDM (a real login session)
 
@@ -21,20 +22,18 @@ Run `install.sh` from the release bundle; it installs:
   manager
 - `applications/open31.desktop` — a regular menu entry
 
-**marco must be running before open31.** For display-manager setups add it
-to the session start (the session script prints a hint when marco is
-missing). Typical `~/.xinitrc` for startx users:
+**marco must be installed** (`apt install marco` / `dnf install marco` /
+`pacman -S marco`) — open31 starts it itself. Typical `~/.xinitrc` for
+startx users is now simply:
 
 ```bash
-marco --replace &
 exec open31-session
 ```
 
 ## startx
 
 ```bash
-echo 'marco --replace &
-exec open31-session' > ~/.xinitrc
+echo 'exec open31-session' > ~/.xinitrc
 startx
 ```
 

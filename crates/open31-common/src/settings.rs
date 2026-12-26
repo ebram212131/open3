@@ -14,6 +14,9 @@ pub enum Scheme {
 pub struct Settings {
     pub screen_reader: bool,
     pub sounds: bool,
+    /// Notifications: Do Not Disturb (no popup / sound / speech for new
+    /// notifications — they still land in the Notifications group)
+    pub dnd: bool,
     pub auto_arrange: bool,
     pub save_on_exit: bool,
     /// UI scaling percentage (100/125/150/200)
@@ -39,6 +42,7 @@ impl Default for Settings {
         Self {
             screen_reader: false,
             sounds: true,
+            dnd: false,
             auto_arrange: true,
             save_on_exit: true,
             scale: 100,
@@ -85,6 +89,7 @@ pub fn load() -> Settings {
                 match k.trim() {
                     "screen_reader" => s.screen_reader = on,
                     "sounds" => s.sounds = on,
+                    "dnd" => s.dnd = on,
                     "auto_arrange" => s.auto_arrange = on,
                     "save_on_exit" => s.save_on_exit = on,
                     "scale" => s.scale = val.parse().unwrap_or(100),
@@ -127,12 +132,13 @@ pub fn save() {
             Scheme::HighContrast => "hc",
         };
         let text = format!(
-            "screen_reader={}\nsounds={}\nauto_arrange={}\nsave_on_exit={}\n\
+            "screen_reader={}\nsounds={}\ndnd={}\nauto_arrange={}\nsave_on_exit={}\n\
              scale={}\nscheme={}\n\
              mouse_swapped={}\ndbl_click_ms={}\npointer_speed={}\n\
              layouts={}\nkb_rate={}\nkb_delay={}\n",
             s.screen_reader,
             s.sounds,
+            s.dnd,
             s.auto_arrange,
             s.save_on_exit,
             s.scale,

@@ -1,7 +1,8 @@
 # Open31
 
 **A Windows 3.1-style desktop for Linux** — Rust + GTK4, clean-room, rewritten
-from scratch in v1.0.0.
+from scratch in v1.0.0; v1.1.0 adds the self-managed marco session and the
+notification center.
 
 ![Open31](docs/smoke-test.png)
 
@@ -13,14 +14,14 @@ Control Panel, the Calculator, Clock, Write and an MS-DOS Prompt (a real
 Linux terminal) — all with the authentic 1992 look, sounds and keyboard
 model, and all fully usable with the Orca screen reader.
 
-## Architecture (v1.0.0 — from-scratch rewrite)
+## Architecture (v1.1.0 — from-scratch rewrite)
 
 Every Windows 3.1 program is **its own binary**, exactly like the retail
 Win 3.1 EXEs (PROGMAN.EXE launched separate processes):
 
 | Binary | Windows 3.1 equivalent |
 | --- | --- |
-| `open31` | Program Manager (the shell: MDI program groups, Run dialog, Task List, system-tray group) |
+| `open31` | Program Manager (the shell: MDI program groups, Run dialog, Task List, system-tray group, notifications) |
 | `open31-winfile` | File Manager |
 | `open31-notepad` | Notepad |
 | `open31-cardfile` | Cardfile (reads/writes the classic `.CRD` format) |
@@ -30,14 +31,29 @@ Win 3.1 EXEs (PROGMAN.EXE launched separate processes):
 | `open31-write` | Write (`.WRI` format) |
 | `open31-dos` | MS-DOS Prompt (VTE terminal running your shell) |
 
-**marco (MATE) is the window manager.** Open31 ships no built-in WM any
-more — it checks that a window manager is running at startup and warns
-otherwise. Start the session with:
+**marco (MATE) is the window manager — and Open31 owns the session.**
+When no window manager is running yet (display manager, `startx`),
+Open31 **starts marco itself** and stops it again on log off. Started
+inside an existing desktop (GNOME, KDE, XFCE, MATE, Wayland…) it refuses
+to run with a classic *Session Error* dialog, because two desktops must
+never fight over one screen:
 
 ```bash
-marco --replace &
-open31            # or: exec open31-session from your login manager
+open31            # the whole session: starts marco itself
 ```
+
+### Notifications (v1.1.0)
+
+Open31 **is the notification server of its session**: it serves
+`org.freedesktop.Notifications` on the session bus (zbus). Every
+notification — `notify-send`, GNOME apps, anything speaking the desktop
+notification spec — lands in the **Notifications group** of the Program
+Manager, pops up as a Win 3.1-style toast in the bottom-right corner, plays
+RINGIN and **is read aloud by Orca** through the live region. The System
+Tray has a notification indicator with the unread count; its right-click
+menu offers **Open Notifications**, **Do Not Disturb** (silent — the group
+still collects everything) and **Clear All Notifications**. Critical
+(urgency-2) notifications bypass Do Not Disturb, the standard behaviour.
 
 ### The keyboard model (screen-reader driven)
 
@@ -87,7 +103,7 @@ Root-less (the project-owner mandated path — dependencies come from
 scripts/apt-download-deps.sh     # apt download the GTK4/VTE/ALSA closure
 source scripts/env.sh            # PKG_CONFIG_PATH / LD_LIBRARY_PATH / …
 cargo build --release            # builds all nine binaries
-./target/release/open31          # (start marco first!)
+./target/release/open31          # starts marco itself
 ```
 
 Or natively: `libgtk-4-dev libvte-2.91-gtk4-dev libasound2-dev` and a plain
@@ -96,7 +112,7 @@ Or natively: `libgtk-4-dev libvte-2.91-gtk4-dev libasound2-dev` and a plain
 ### AppImage
 
 ```bash
-scripts/build_appimage.sh        # → download/Open31-1.0.0-x86_64.AppImage
+scripts/build_appimage.sh        # → download/Open31-1.1.0-x86_64.AppImage
 ```
 
 The AppImage embeds the official FUSE 3 runtime and bundles all nine

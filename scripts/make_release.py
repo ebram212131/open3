@@ -29,36 +29,40 @@ except ImportError:
 REPO = "ebram212131/open3"
 
 RELEASE_NOTES = """\
-Open31 v1.0.0 — the complete from-scratch rewrite.
+Open31 v1.1.0 — the session-owning shell with the notification center.
 
-**Every built-in program is its own binary** (like the retail Win 3.1 EXEs):
-Program Manager, File Manager, Notepad, Cardfile, Control Panel, Calculator,
-Clock, Write, MS-DOS Prompt — each opens a real separate window.
+**open31 owns its session.** When no window manager is running yet
+(display manager, startx), open31 **starts marco itself** and stops it
+again on log off. Started inside an existing desktop (GNOME, KDE, XFCE,
+MATE, Wayland...) it refuses with a classic Session Error dialog — two
+desktops never fight over one screen.
 
-**marco (MATE) is the window manager** — the built-in WM is deleted; open31
-only checks and warns when none is running.
+**Open31 is the notification server of its session** (zbus,
+org.freedesktop.Notifications): every notification — notify-send, GNOME
+apps, anything speaking the spec — lands in the **Notifications group**
+of the Program Manager, pops up as a **Win 3.1-style toast bottom-right**,
+plays RINGIN and **is read aloud by Orca**. The system tray has a
+notification indicator with the unread count; right-click it for **Open
+Notifications**, **Do Not Disturb** and **Clear All Notifications**.
+Critical (urgency-2) notifications bypass Do Not Disturb.
 
-**The keyboard model** (screen-reader driven):
-- Ctrl+Tab / Ctrl+Shift+Tab and Page Down / Page Up switch between the
-  Program Manager groups — only there;
-- plain Tab cycles within the current group and never escapes it;
-- Ctrl+Esc opens the Windows 3.1 Task List;
-- Ctrl cuts speech, Win+Alt+S toggles Orca, Win+Space cycles layouts.
-
-**The system tray is its own group** inside Program Manager (network
-status, keyboard layout, clock). **Accessibility labels: default only** —
-Orca is never confused. **LINUX-prefixed groups** are built from the
-Categories field of every installed .desktop launcher. **Run with NVIDIA
-GPU** appears wherever nvidia-smi is present.
+Everything from v1.0.0 stays: separate binaries per program, marco as
+the window manager, Ctrl+Tab / Page Up / Page Down as the only group
+switch keys, plain Tab locked inside the current group, default
+accessibility labels only, LINUX-prefixed groups from the .desktop scan,
+Run with NVIDIA GPU (PRIME render offload) wherever nvidia-smi is
+present.
 
 Install: unzip the bundle, `./install.sh` (root → /opt/open31, no root →
-~/.local). Start marco before open31. Enjoy 1992!
+~/.local), then log out and pick 'Open31' in your display manager —
+marco must be installed (`apt install marco`), open31 starts it itself.
+Enjoy 1992!
 """
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="v1.0.0")
+    ap.add_argument("--tag", default="v1.1.0")
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--purge", action="store_true",
                     help="delete every existing release and tag first")

@@ -1,10 +1,11 @@
 //! The System Tray as its own Program Manager group window
 //! (project-owner request: "سیستم تری هم توی گروه خودش باشه").
 //!
-//! The group shows the network status, the active keyboard layout and
-//! the clock — the classic bottom-right status strip, living inside the
-//! Program Manager MDI desktop as a group window. It takes part in group
-//! switching (Ctrl+Tab / Page Up / Page Down) like every other group.
+//! The group shows the network status, the active keyboard layout, the
+//! notification indicator (v1.1) and the clock — the classic bottom-right
+//! status strip, living inside the Program Manager MDI desktop as a
+//! group window. It takes part in group switching (Ctrl+Tab / Page Up /
+//! Page Down) like every other group.
 //!
 //! Accessibility: default labels only — each control's accessible name
 //! is exactly its visible text (Online/Offline, the layout name, the
@@ -49,12 +50,16 @@ pub fn attach(desktop: &gtk4::Fixed, mgr_groups: &mut Vec<Rc<MdiWindow>>) {
     kbd_btn.update_property(&[gtk4::accessible::Property::Label("English (US)")]);
     kbd_btn.connect_clicked(|_| crate::kbdlayout::cycle_next());
 
+    // ---- notification indicator (v1.1) ----
+    let notif_btn = crate::notifications::create_tray_button();
+
     // ---- clock ----
     let clock_lbl = Label::new(Some("--:--"));
     clock_lbl.add_css_class("trayitem31");
 
     bar.append(&net_btn);
     bar.append(&kbd_btn);
+    bar.append(&notif_btn);
     bar.append(&clock_lbl);
 
     let wrap = gtk4::Box::new(Orientation::Vertical, 0);
@@ -88,6 +93,18 @@ pub fn attach(desktop: &gtk4::Fixed, mgr_groups: &mut Vec<Rc<MdiWindow>>) {
         net_btn.add_controller(rc);
     }
     {
+        let nb2: gtk4::Widget = notif_btn.clone().upcast();
+        let rc = GestureClick::new();
+        rc.set_button(3);
+        rc.connect_released(move |g, _n, x, y| {
+            if g.current_button() != 3 {
+                return;
+            }
+            open_notification_menu(&nb2, x, y);
+        });
+        notif_btn.add_controller(rc);
+    }
+    {
         let bar_c: gtk4::Widget = bar.clone().upcast();
         let skip: Rc<Cell<bool>> = Rc::new(Cell::new(false));
         // net button sets the flag so the bar menu does not double-fire
@@ -99,6 +116,18 @@ pub fn attach(desktop: &gtk4::Fixed, mgr_groups: &mut Vec<Rc<MdiWindow>>) {
             rc.connect_released(move |g, _n, _x, _y| {
                 if g.current_button() == 3 {
                     skip2.set(true);
+                }
+            });
+            nb.add_controller(rc);
+        }
+        {
+            let skip3 = skip.clone();
+            let nb: gtk4::Widget = notif_btn.clone().upcast();
+            let rc = GestureClick::new();
+            rc.set_button(3);
+            rc.connect_released(move |g, _n, _x, _y| {
+                if g.current_button() == 3 {
+                    skip3.set(true);
                 }
             });
             nb.add_controller(rc);
@@ -164,6 +193,7 @@ fn open_tray_menu(rel: &gtk4::Widget, _x: f64, _y: f64) {
     menu.append(Some("Open Control Panel…"), Some("app.control-panel"));
     menu.append(Some("Cycle Keyboard Layout"), Some("app.kbd-cycle"));
     menu.append_section(None, &net_section());
+    menu.append_section(None, &notify_section());
     menu.append_section(None, &logout_section());
     let pop = PopoverMenu::from_model(Some(&menu));
     pop.set_has_arrow(false);
@@ -172,6 +202,17 @@ fn open_tray_menu(rel: &gtk4::Widget, _x: f64, _y: f64) {
     pop.set_parent(rel);
     pop.popup();
     pop.connect_closed(move |p| p.unparent());
+}
+
+/// The notification section of the tray menu (v1.1): Open Notifications,
+/// Do Not Disturb (checkmark) and Clear All — the project-owner's
+/// "میتونی دونات دیسترب و اینها روشن کنی".
+fn notify_section() -> gio::Menu {
+    let m = gio::Menu::new();
+    m.append(Some("Open Notifications"), Some("app.open-notifications"));
+    m.append(Some("Do Not Disturb"), Some("app.dnd"));
+    m.append(Some("Clear All Notifications"), Some("app.clear-notifications"));
+    m
 }
 
 fn net_section() -> gio::Menu {
@@ -192,6 +233,18 @@ fn logout_section() -> gio::Menu {
 
 fn open_net_submenu(rel: &gtk4::Widget, _x: f64, _y: f64) {
     let menu = net_section();
+    let pop = PopoverMenu::from_model(Some(&menu));
+    pop.set_has_arrow(false);
+    let rect = gtk4::gdk::Rectangle::new(0, 0, 1, 1);
+    pop.set_pointing_to(Some(&rect));
+    pop.set_parent(rel);
+    pop.popup();
+    pop.connect_closed(move |p| p.unparent());
+}
+
+/// Right-click menu of the notification indicator itself.
+fn open_notification_menu(rel: &gtk4::Widget, _x: f64, _y: f64) {
+    let menu = notify_section();
     let pop = PopoverMenu::from_model(Some(&menu));
     pop.set_has_arrow(false);
     let rect = gtk4::gdk::Rectangle::new(0, 0, 1, 1);

@@ -1,9 +1,9 @@
 #!/bin/bash
-# build_appimage.sh — build the Open31 v1.0.0 AppImage with the FUSE 3
+# build_appimage.sh — build the Open31 v1.1.0 AppImage with the FUSE 3
 # runtime embedded, bundling ALL NINE open31-* binaries plus the GTK4
 # runtime libraries.
 #
-# Usage:  scripts/build_appimage.sh [version]     (default v1.0.0)
+# Usage:  scripts/build_appimage.sh [version]     (default v1.1.0)
 # Output: download/Open31-<version>-x86_64.AppImage
 set -euo pipefail
 
@@ -13,7 +13,7 @@ BUILD_ROOT="${BUILD_ROOT:-$HOME/build}"
 PREFIX="${PREFIX:-$BUILD_ROOT/prefix}"
 TOOLS="${APPIMAGETOOL_DIR:-$BUILD_ROOT/tools}"
 
-VERSION="${1:-v1.0.0}"
+VERSION="${1:-v1.1.0}"
 OUT_DIR="${OUT_DIR:-$ROOT/download}"
 APPDIR="$BUILD_ROOT/Open31.AppDir"
 APPIMAGE_NAME="Open31-${VERSION}-x86_64.AppImage"
@@ -202,12 +202,16 @@ ln -sf open31.png "$APPDIR/.DirIcon" 2>/dev/null || true
 log "Writing AppRun..."
 cat > "$APPDIR/AppRun" <<'APPRUN'
 #!/bin/bash
-# AppRun for the Open31 AppImage (v1.0.0).
+# AppRun for the Open31 AppImage (v1.1.0).
 # Runs the bundled open31 (Program Manager) binary; it finds its sibling
 # open31-* binaries in the same directory.
 set -e
 
 HERE="$(dirname "$(readlink -f "$0")")"
+
+# mark the bundle so open31 can hand spawned system programs (marco) a
+# clean environment instead of the bundled library paths
+export OPEN31_APPIMAGE=1
 
 export OPEN31_ASSETS="$HERE/usr/share/open31/assets"
 
@@ -231,8 +235,8 @@ export PATH="$HERE/usr/bin:$PATH"
 : "${XKB_DEFAULT_LAYOUT:=us}"
 export XKB_DEFAULT_LAYOUT
 
-# Open31 is an X11 desktop; marco (the window manager) must be running
-# outside the AppImage — start it before open31-session if needed.
+# Open31 is an X11 desktop; open31 starts marco (the window manager)
+# itself when none is running — no manual start needed.
 export GDK_BACKEND=x11
 export QT_QPA_PLATFORM=xcb 2>/dev/null || true
 
@@ -258,7 +262,11 @@ cat > "$APPDIR/usr/share/metainfo/open31.appdata.xml" <<'APPDATA'
        Prompt), the marco window manager is used as the external window
        manager, and the groups of the Program Manager are filled from
        the Categories field of the installed .desktop launchers with
-       the LINUX prefix.</p>
+       the LINUX prefix. Since v1.1.0 open31 owns its session — it
+       starts marco itself and refuses to run inside another desktop —
+       and serves org.freedesktop.Notifications: every notification
+       lands in the Notifications group, pops up as a Win 3.1-style
+       toast and is read aloud by Orca unless Do Not Disturb is on.</p>
   </description>
   <launchable type="desktop-id">open31.desktop</launchable>
   <url type="homepage">https://github.com/ebram212131/open3</url>
@@ -274,6 +282,17 @@ cat > "$APPDIR/usr/share/metainfo/open31.appdata.xml" <<'APPDATA'
     <binary>open31-dos</binary>
   </provides>
   <releases>
+    <release version="1.1.0" date="2026-12-26">
+      <description>
+        <p>open31 owns its session: it starts marco itself and refuses
+           to run inside another desktop. It now serves
+           org.freedesktop.Notifications — every notification lands in
+           the Notifications group of the Program Manager, pops up as a
+           toast bottom-right and is read aloud by Orca, with Do Not
+           Disturb (critical notifications still pass) and a tray
+           indicator with the unread count.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-26">
       <description>
         <p>Complete from-scratch rewrite. Separate binaries per program,
